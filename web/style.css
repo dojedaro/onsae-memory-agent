@@ -127,6 +127,14 @@ footer { flex: none; border-top: 1px solid var(--line); font-size: 12px; color: 
 footer p { margin: 0; }
 footer a { color: inherit; }
 
+/* Short laptop screens: the start button must be visible without scrolling. */
+@media (max-height: 800px) and (min-width: 701px) {
+  .intro { padding-block: 14px; gap: 14px; }
+  .big { font-size: clamp(22px, 2.3vw, 30px); }
+  .thread { gap: 4px; }
+  .thread .msg.person { margin-bottom: 4px; }
+  .start { min-height: 52px; flex: none; }
+}
 @media (max-width: 1000px) {
   main { grid-template-columns: minmax(240px, 34vw) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
   .mind { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); max-height: 34vh; }
@@ -149,6 +157,8 @@ footer a { color: inherit; }
   .compare { margin-left: 0; }
   .mind { max-height: none; padding: 18px 14px; }
   .msg { max-width: 88%; }
+  .intro { padding-top: 18px; gap: 18px; overflow: visible; }
+  .start { position: fixed; left: 16px; right: 16px; bottom: 14px; z-index: 2; text-align: center; box-shadow: 0 6px 24px #0005; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before { animation: none !important; transition: none !important; }
