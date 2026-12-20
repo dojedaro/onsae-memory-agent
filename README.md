@@ -2,6 +2,8 @@
 
 **An AI singer-songwriter who remembers a month of you, and talks differently as you get closer.** Onsae is fictional and is not connected to any real artist or company.
 
+**[Watch the recorded month](https://dojedaro.github.io/onsae-memory-agent/)** (about 2 minutes, with sound)
+
 ![Onsae on day 30](docs/demo.png)
 
 Chat characters usually forget you overnight, or remember by pasting every old message into the prompt. Onsae keeps short notes instead. Each note must quote the person's own words, can be corrected or deleted, and is shown on screen. Closeness, mood and speech level (존댓말 to 반말) follow fixed rules, and the song in the background grows from bare chords to a finished melody over the month.
