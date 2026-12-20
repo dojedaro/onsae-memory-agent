@@ -17,3 +17,7 @@ pythonpath = ["."]
 testpaths = ["tests"]
 [tool.setuptools]
 packages = ["onsae"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["E402"]
+"evals/*" = ["E402"]

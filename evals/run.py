@@ -94,7 +94,7 @@ def scenario(path: Path, model: str, judge: str) -> dict:
         )  # fmt: skip
         out, speech = attempt(lambda: agent.write(prompt))
         truth = (
-            f"Task: opening message of the day. Event the person had on {event_day}: {task['answer']}"
+            f"Task: opening message of the day. Event they had on {event_day}: {task['answer']}"
             if task["type"] == "opening"
             else f"Question: {task['q']}\nTruth: {task['answer']}"
             + (f"\nOLD value: {task['stale']}" if task.get("stale") else "")

@@ -6,7 +6,7 @@ from datetime import date
 
 from .llm import LLM, LLMError, ask_json
 from .memory import MemoryStore
-from .persona import MEMORY_SYSTEM, REPLY_SYSTEM, memory_prompt, reply_prompt
+from .persona import MEMORY_SYSTEM, REPLY_SYSTEM, memory_prompt, outcome_note, reply_prompt
 from .register import speech_level
 from .relationship import Relationship
 
@@ -39,13 +39,17 @@ class Onsae:
         self.rel.observe(signals)
         return {"ops": self.store.apply(ops, message, self.today), "signals": signals}
 
-    def respond(self, message: str | None) -> dict:
-        """Write one message. `None` means the person just opened the chat."""
+    def respond(self, message: str | None, done: list[dict] | None = None) -> dict:
+        """Write one message. `None` means the person just opened the chat.
+
+        `done` is what memory just did, so the reply can confirm a deletion or a refusal truthfully.
+        """
         query = message or " ".join(c["text"] for c in self.chat[-2:])
         due = self.store.due(self.today)
         recalled = self.store.search(query, self.today, self.k)
         recalled += [m for m in due if m.id not in {r.id for r in recalled}]
         prompt = reply_prompt(self.rel, recalled, due, self.chat, message, self.today)
+        prompt += outcome_note(done or [])
         asked = self.rel.may_ask_casual
         out, check = self.write(prompt)
         shown = {m.id for m in recalled}
@@ -83,7 +87,7 @@ class Onsae:
 
     def turn(self, message: str) -> dict:
         memory = self.remember(message)
-        out = self.respond(message)
+        out = self.respond(message, memory["ops"])
         self.chat += [{"who": "person", "text": message}, {"who": "onsae", "text": out["reply"]}]
         return {**out, "memory": memory, "state": self.state()}
 

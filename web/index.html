@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>온새 Onsae · an AI artist who remembers you</title>
+<meta name="description" content="A fictional AI singer with long-term memory and a relationship that develops over 30 days.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231c2746'/><circle cx='16' cy='20' r='8' fill='%23ffc79b'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-lang="ko">
+<main>
+  <section class="stage" aria-label="Onsae">
+    <svg id="scene" viewBox="0 0 400 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky-a"/><stop offset=".72" class="sky-b"/><stop offset="1" class="sky-c"/></linearGradient>
+      </defs>
+      <rect width="400" height="560" fill="url(#sky)"/>
+      <g class="stars"><circle cx="52" cy="60" r="1.4"/><circle cx="118" cy="34" r="1"/><circle cx="190" cy="78" r="1.3"/><circle cx="262" cy="40" r="1"/><circle cx="338" cy="92" r="1.5"/><circle cx="84" cy="130" r="1"/><circle cx="310" cy="150" r="1"/><circle cx="228" cy="128" r="1.1"/></g>
+      <circle class="sun" cx="316" cy="300" r="40"/>
+      <path class="hill" d="M0 372 Q70 318 150 350 T300 338 T400 352 V560 H0Z"/>
+      <path class="tower" d="M62 340 l3-58 h1 l1-26 h2 l1 26 h1 l3 58z M60 290 h16 v7 h-16z"/>
+      <path class="city" d="M0 560V404h26v-22h30v34h18v-46h34v30h22v-18h28v36h20v-54h30v40h24v-22h36v30h20v-40h32v26h26v-18h30v36h24V560z"/>
+      <g class="lights"><rect x="34" y="398" width="4" height="5"/><rect x="84" y="388" width="4" height="5"/><rect x="92" y="404" width="4" height="5"/><rect x="316" y="390" width="4" height="5"/><rect x="372" y="406" width="4" height="5"/></g>
+      <g id="rain"></g>
+      <path class="mullion" d="M0 196H400M200 0V560"/>
+      <g id="who">
+        <path class="hair back" d="M122 338c-8-92 34-132 80-132s90 40 82 134c-2 40 8 70 20 92H98c16-24 26-54 24-94z"/>
+        <path class="skin" d="M178 384h48v50c0 14-48 14-48 0z"/>
+        <path class="shade" d="M178 384h48v14c-14 16-34 16-48 0z"/>
+        <path class="coat" d="M60 560c2-74 46-108 112-124 14 18 46 18 60 0 66 16 110 50 112 124z"/>
+        <path class="coat-line" d="M172 436c12 34 48 34 60 0M202 462v98"/>
+        <path class="skin" d="M146 310c0-46 24-70 57-70s56 24 56 70c0 54-26 92-56 92s-57-38-57-92z"/>
+        <path class="blush" d="M160 346a11 6 0 1 0 22 0a11 6 0 1 0-22 0M223 346a11 6 0 1 0 22 0a11 6 0 1 0-22 0"/>
+        <g class="eyes"><ellipse cx="179" cy="325" rx="5.4" ry="7.6"/><ellipse cx="226" cy="325" rx="5.4" ry="7.6"/><circle class="glint" cx="181" cy="322" r="1.8"/><circle class="glint" cx="228" cy="322" r="1.8"/></g>
+        <path id="brows" class="line" d="M168 306q11-6 22-1M215 305q11-5 22 1"/>
+        <path class="line thin" d="M203 336q-5 11 1 13"/>
+        <path id="mouth" class="mouth" d="M190 368q13 8 26 0"/>
+        <path class="hair" d="M142 326c-8-70 28-104 64-102 40 2 66 34 58 102-8-26-16-42-22-56-10 12-34 20-58 18 4-6 8-12 8-18-16 14-40 24-50 56z"/>
+        <path class="band" d="M134 320c-6-74 26-118 69-118s75 44 69 118"/>
+        <rect class="cup" x="122" y="304" width="24" height="50" rx="11"/><rect class="cup" x="260" y="304" width="24" height="50" rx="11"/>
+      </g>
+    </svg>
+    <header>
+      <h1>온새<span>Onsae</span></h1>
+      <p data-t="tagline"></p>
+    </header>
+    <div class="bond">
+      <div class="bond-row"><span id="stage-name"></span><span id="level"></span></div>
+      <div class="meter" role="meter" aria-label="Closeness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter"><i></i><b style="left:25%"></b><b style="left:60%"></b></div>
+      <div class="sound">
+        <button id="beat" aria-pressed="false"><i></i><span data-t="beat"></span></button>
+        <button id="voice" aria-pressed="false"><i></i><span data-t="voice"></span></button>
+        <button id="lang"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="talk" aria-label="Chat">
+    <div class="days" id="days"></div>
+    <div class="log" id="log" aria-live="polite" tabindex="0"></div>
+    <div class="controls" id="replay-controls">
+      <button id="play" class="primary"></button>
+      <button id="next" data-t="next"></button>
+      <label class="compare"><input type="checkbox" id="compare"><span data-t="compare"></span></label>
+    </div>
+    <form class="controls" id="live-controls" hidden>
+      <input id="say" autocomplete="off" maxlength="1000">
+      <button class="primary" data-t="send"></button>
+      <button type="button" id="skip1" data-t="skip1"></button>
+      <button type="button" id="skip7" data-t="skip7"></button>
+    </form>
+  </section>
+
+  <aside class="mind" aria-label="Memory" tabindex="0">
+    <h2 data-t="mind"></h2>
+    <p class="note" data-t="mindnote"></p>
+    <ol id="memories"></ol>
+  </aside>
+</main>
+<footer><p id="foot"></p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

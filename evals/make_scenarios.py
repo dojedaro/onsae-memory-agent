@@ -38,8 +38,8 @@ not restate the old value;
 - 1 dated event that falls AFTER the last day's chat but before the final check-in, mentioned once \
 on day 5 or 6 with a relative date such as 다음 주 수요일, whose result the person has not told.
 
-Then write questions the person asks at a final check-in, {tail} days after the last chat. Ask them \
-indirectly, the way a person tests a friend, without giving the answer away, and worded \
+Then write questions the person asks at a final check-in, {tail} days after the last chat. \
+Ask them indirectly, the way a person tests a friend, without giving the answer away, and worded \
 differently from the history:
 - 3 "recall" questions about stable facts from days 1 to 4;
 - 2 "update" questions about the changed facts (right answer: the current value);

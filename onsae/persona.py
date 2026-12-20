@@ -124,3 +124,15 @@ def memory_prompt(known: list[Memory], chat: list[dict], message: str, today: da
             f"<message>{message}</message>",
         ]
     )
+
+
+def outcome_note(ops: list[dict]) -> str:
+    """Tell the reply what really happened in memory, without repeating the deleted content."""
+    if any(o["op"] == "forget" and o["accepted"] for o in ops):
+        return (
+            "\n\nDONE: you just deleted what they asked you to forget. Confirm it simply."
+            " Do not repeat what it was, and do not say you never knew it."
+        )
+    if any(o.get("why") == "private number" for o in ops):
+        return "\n\nDONE: they gave a private number and you did not store it. Say so lightly."
+    return ""

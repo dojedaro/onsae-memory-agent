@@ -168,6 +168,17 @@ def test_reply_cannot_cite_a_memory_it_was_not_shown():
     assert out["used"] == []
 
 
+def test_reply_is_told_about_a_deletion_but_not_what_was_deleted():
+    llm = FakeLLM(
+        {"ops": [{"op": "forget", "id": 1, "quote": "잊어 줘"}], "signals": {}},
+        {"reply": "네, 잊을게요.", "used": []},
+    )
+    a = Onsae(llm, D)
+    a.store.apply([add("상대는 거짓말을 했다.", "거짓말했어요")], "거짓말했어요", D)
+    a.turn("그건 잊어 줘")
+    assert "you just deleted" in llm.prompts[-1] and "거짓말" not in llm.prompts[-1]
+
+
 def test_broken_memory_call_does_not_block_the_reply():
     llm = FakeLLM("sorry", "still no json", {"reply": "좋아요.", "used": []})
     out = Onsae(llm, D).turn("오늘 좋았어요")
