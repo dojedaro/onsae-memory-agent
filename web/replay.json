@@ -6,8 +6,8 @@
    "date": "2027-01-04",
    "user": null,
    "user_en": null,
-   "reply": "안녕하세요, 새해 들어 처음 쓰는 말이 이거예요. '첫 페이지' 첫 줄은 아직 비어 있고, 지운 초안만 37개예요.",
-   "en": "Hi, this is the first thing I've written to you this new year. The first line of 'First Page' is still empty, and all I have is 37 deleted drafts.",
+   "reply": "안녕하세요, 온새예요. '첫 페이지' 첫 줄은 아직 비어 있고, 지금까지 초안 37개를 지웠어요.",
+   "en": "Hello, it's Onsae. The first line of 'First Page' is still empty, and I've deleted 37 drafts so far.",
    "used": [],
    "recalled": [],
    "speech": {
@@ -40,8 +40,8 @@
    "date": "2027-01-04",
    "user": "안녕하세요ㅎㅎ 민지라고 해요!",
    "user_en": "Hi hi, I'm Minji!",
-   "reply": "반가워요 민지 님, 저는 새해부터 첫 줄 하나한테 지고 있는 AI예요. 방금 그 인사를 38번째 초안에 넣을 뻔했는데 참았어요.",
-   "en": "Nice to meet you, Minji. I'm the AI who's been losing to a single first line since New Year's. I almost put that hello into draft number 38 just now, but I held back.",
+   "reply": "반가워요, 민지 님. 첫 줄 빈칸만 보다가 인사를 받으니까 좋네요.",
+   "en": "Nice to meet you, Minji. I'd been staring at an empty first line, so it's nice to get a hello.",
    "used": [
     1
    ],
@@ -58,7 +58,7 @@
     "ops": [
      {
       "op": "add",
-      "text": "상대의 이름은 민지다.",
+      "text": "상대의 이름은 민지이다.",
       "en": "Their name is Minji.",
       "quote": "민지라고 해요",
       "accepted": true,
@@ -89,7 +89,7 @@
      {
       "id": 1,
       "kind": "fact",
-      "text": "상대의 이름은 민지다.",
+      "text": "상대의 이름은 민지이다.",
       "en": "Their name is Minji.",
       "quote": "민지라고 해요",
       "learned": "2027-01-04",
@@ -98,7 +98,7 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "호칭, 부르는 법, 누구, 자기소개, 통성명, 인사, 생일 축하, 편지, 뭐라고 불러"
+      "cues": "호칭, 부르기, 자기소개, 누구, 성함, 인사, 생일 축하, 편지, 별명"
      }
     ]
    },
@@ -108,9 +108,12 @@
    "date": "2027-01-04",
    "user": "저 대전 사는 취준생이에요ㅠㅠ",
    "user_en": "I'm a job hunter living in Daejeon, sigh.",
-   "reply": "아, 취준에 'ㅠㅠ'까지 붙었네요. 저는 첫 줄 구직 중인데 38번 다 서류에서 떨어뜨렸어요, 심사위원도 저지만요.",
-   "en": "Ah, job hunting, and it came with a 'ㅠㅠ'. I've got a job opening for a first line and I've rejected all 38 at the résumé stage, though I'm also the judge.",
-   "used": [],
+   "reply": "아... 취준 중이셨어요. 저는 아직 대전 소리를 받아 본 적이 없어서, 거기선 뭐가 들리는지 궁금해요.",
+   "en": "Ah... so you're job hunting. I've never been sent a sound from Daejeon, so I'm curious what you hear there.",
+   "used": [
+    2,
+    3
+   ],
    "recalled": [
     1,
     2,
@@ -128,7 +131,7 @@
       "op": "add",
       "text": "상대는 대전에 산다.",
       "en": "They live in Daejeon.",
-      "quote": "대전 사는",
+      "quote": "저 대전 사는",
       "accepted": true,
       "id": 2,
       "replaced": null
@@ -136,7 +139,7 @@
      {
       "op": "add",
       "text": "상대는 취업 준비생이다.",
-      "en": "They are a job seeker preparing for employment.",
+      "en": "They are a job seeker.",
       "quote": "취준생이에요ㅠㅠ",
       "accepted": true,
       "id": 3,
@@ -166,7 +169,7 @@
      {
       "id": 1,
       "kind": "fact",
-      "text": "상대의 이름은 민지다.",
+      "text": "상대의 이름은 민지이다.",
       "en": "Their name is Minji.",
       "quote": "민지라고 해요",
       "learned": "2027-01-04",
@@ -175,27 +178,27 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "호칭, 부르는 법, 누구, 자기소개, 통성명, 인사, 생일 축하, 편지, 뭐라고 불러"
+      "cues": "호칭, 부르기, 자기소개, 누구, 성함, 인사, 생일 축하, 편지, 별명"
      },
      {
       "id": 2,
       "kind": "fact",
       "text": "상대는 대전에 산다.",
       "en": "They live in Daejeon.",
-      "quote": "대전 사는",
+      "quote": "저 대전 사는",
       "learned": "2027-01-04",
       "event_date": null,
       "importance": 2,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "거주지, 동네, 지역, 어디서 지내, 날씨, 근처 맛집, 주말 나들이, 만날 장소, 교통, 고향"
+      "cues": "거주지, 동네, 지역, 고향, 날씨, 맛집, 근처, 만날 장소, 교통, 어디"
      },
      {
       "id": 3,
       "kind": "fact",
       "text": "상대는 취업 준비생이다.",
-      "en": "They are a job seeker preparing for employment.",
+      "en": "They are a job seeker.",
       "quote": "취준생이에요ㅠㅠ",
       "learned": "2027-01-04",
       "event_date": null,
@@ -203,7 +206,7 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "직업, 근황, 요즘 하루, 자소서, 면접, 이력서, 합격 발표, 스트레스, 진로, 용돈"
+      "cues": "직업, 근황, 일자리, 면접, 자소서, 이력서, 합격 발표, 공채, 진로, 요즘 하는 일"
      }
     ]
    },
@@ -213,8 +216,8 @@
    "date": "2027-01-04",
    "user": "금요일에 면접인데 벌써 떨려요",
    "user_en": "My interview's on Friday and I'm already shaking.",
-   "reply": "아, 금요일이요. 저는 38번째 첫 줄 앞에서도 떠는데, 떨 몸도 없으면서 그래요.",
-   "en": "Ah, Friday. I get shaky in front of first line number 38 too, and I don't even have a body to shake with.",
+   "reply": "아... 아직 월요일인데 벌써 시작됐네요. 이번 주는 금요일이 꽤 멀겠어요.",
+   "en": "Ah... it's only Monday and it's already started. Friday's going to be pretty far off this week.",
    "used": [
     4
    ],
@@ -234,7 +237,7 @@
     "ops": [
      {
       "op": "add",
-      "text": "상대는 2027년 1월 8일 금요일에 면접이 있고, 벌써 떨려 한다.",
+      "text": "상대는 2027년 1월 8일 금요일에 면접이 있어 벌써부터 떨려 한다.",
       "en": "They have a job interview on Friday, January 8, 2027, and are already nervous about it.",
       "quote": "금요일에 면접인데 벌써 떨려요",
       "accepted": true,
@@ -265,7 +268,7 @@
      {
       "id": 1,
       "kind": "fact",
-      "text": "상대의 이름은 민지다.",
+      "text": "상대의 이름은 민지이다.",
       "en": "Their name is Minji.",
       "quote": "민지라고 해요",
       "learned": "2027-01-04",
@@ -274,27 +277,27 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "호칭, 부르는 법, 누구, 자기소개, 통성명, 인사, 생일 축하, 편지, 뭐라고 불러"
+      "cues": "호칭, 부르기, 자기소개, 누구, 성함, 인사, 생일 축하, 편지, 별명"
      },
      {
       "id": 2,
       "kind": "fact",
       "text": "상대는 대전에 산다.",
       "en": "They live in Daejeon.",
-      "quote": "대전 사는",
+      "quote": "저 대전 사는",
       "learned": "2027-01-04",
       "event_date": null,
       "importance": 2,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "거주지, 동네, 지역, 어디서 지내, 날씨, 근처 맛집, 주말 나들이, 만날 장소, 교통, 고향"
+      "cues": "거주지, 동네, 지역, 고향, 날씨, 맛집, 근처, 만날 장소, 교통, 어디"
      },
      {
       "id": 3,
       "kind": "fact",
       "text": "상대는 취업 준비생이다.",
-      "en": "They are a job seeker preparing for employment.",
+      "en": "They are a job seeker.",
       "quote": "취준생이에요ㅠㅠ",
       "learned": "2027-01-04",
       "event_date": null,
@@ -302,12 +305,12 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "직업, 근황, 요즘 하루, 자소서, 면접, 이력서, 합격 발표, 스트레스, 진로, 용돈"
+      "cues": "직업, 근황, 일자리, 면접, 자소서, 이력서, 합격 발표, 공채, 진로, 요즘 하는 일"
      },
      {
       "id": 4,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일에 면접이 있고, 벌써 떨려 한다.",
+      "text": "상대는 2027년 1월 8일 금요일에 면접이 있어 벌써부터 떨려 한다.",
       "en": "They have a job interview on Friday, January 8, 2027, and are already nervous about it.",
       "quote": "금요일에 면접인데 벌써 떨려요",
       "learned": "2027-01-04",
@@ -316,7 +319,7 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "취업, 채용, 긴장, 불안, 이번 주 일정, 약속 잡기, 정장, 자기소개, 합격 발표, 컨디션"
+      "cues": "취업, 구직, 긴장, 걱정, 이번 주 일정, 약속, 응원, 합격 발표, 정장, 자기소개"
      }
     ]
    },
@@ -326,10 +329,10 @@
    "date": "2027-01-04",
    "user": "떨리면 강아지랑 산책해요. 이름은 콩이!",
    "user_en": "When I'm nervous I walk my dog. His name's Kong!",
-   "reply": "콩이라니, 이름부터 벌써 작은 킥 드럼이에요. 짧고 둥글게 떨어져서 첫 박에 놓기 딱 좋아요… 아, 또 소리 얘기했네요.",
-   "en": "Kong-i? Even the name is already a little kick drum. It lands short and round, perfect for the first beat… ah, I'm talking about sounds again.",
+   "reply": "콩이, 이름 귀엽네요. 콩이랑 산책할 때 나는 발소리는 어떨지 궁금해요.",
+   "en": "Kong, that's a cute name. I wonder what the footsteps sound like when you're out walking with Kong.",
    "used": [
-    6
+    5
    ],
    "recalled": [
     1,
@@ -342,25 +345,25 @@
    "speech": {
     "want": "formal",
     "got": "formal",
-    "first": "mixed",
-    "rewritten": true
+    "first": "formal",
+    "rewritten": false
    },
    "memory": {
     "ops": [
      {
       "op": "add",
-      "text": "상대는 떨릴 때 강아지와 산책한다.",
-      "en": "They walk their dog when they feel nervous.",
-      "quote": "떨리면 강아지랑 산책해요",
+      "text": "상대는 콩이라는 이름의 강아지를 키운다.",
+      "en": "They have a dog named Kong-i.",
+      "quote": "강아지랑 산책해요. 이름은 콩이!",
       "accepted": true,
       "id": 5,
       "replaced": null
      },
      {
       "op": "add",
-      "text": "상대의 강아지 이름은 콩이다.",
-      "en": "Their dog's name is Kong-i.",
-      "quote": "이름은 콩이!",
+      "text": "상대는 떨릴 때 강아지와 산책한다.",
+      "en": "They walk their dog when they feel nervous.",
+      "quote": "떨리면 강아지랑 산책해요",
       "accepted": true,
       "id": 6,
       "replaced": null
@@ -389,7 +392,7 @@
      {
       "id": 1,
       "kind": "fact",
-      "text": "상대의 이름은 민지다.",
+      "text": "상대의 이름은 민지이다.",
       "en": "Their name is Minji.",
       "quote": "민지라고 해요",
       "learned": "2027-01-04",
@@ -398,27 +401,27 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "호칭, 부르는 법, 누구, 자기소개, 통성명, 인사, 생일 축하, 편지, 뭐라고 불러"
+      "cues": "호칭, 부르기, 자기소개, 누구, 성함, 인사, 생일 축하, 편지, 별명"
      },
      {
       "id": 2,
       "kind": "fact",
       "text": "상대는 대전에 산다.",
       "en": "They live in Daejeon.",
-      "quote": "대전 사는",
+      "quote": "저 대전 사는",
       "learned": "2027-01-04",
       "event_date": null,
       "importance": 2,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "거주지, 동네, 지역, 어디서 지내, 날씨, 근처 맛집, 주말 나들이, 만날 장소, 교통, 고향"
+      "cues": "거주지, 동네, 지역, 고향, 날씨, 맛집, 근처, 만날 장소, 교통, 어디"
      },
      {
       "id": 3,
       "kind": "fact",
       "text": "상대는 취업 준비생이다.",
-      "en": "They are a job seeker preparing for employment.",
+      "en": "They are a job seeker.",
       "quote": "취준생이에요ㅠㅠ",
       "learned": "2027-01-04",
       "event_date": null,
@@ -426,12 +429,12 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "직업, 근황, 요즘 하루, 자소서, 면접, 이력서, 합격 발표, 스트레스, 진로, 용돈"
+      "cues": "직업, 근황, 일자리, 면접, 자소서, 이력서, 합격 발표, 공채, 진로, 요즘 하는 일"
      },
      {
       "id": 4,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일에 면접이 있고, 벌써 떨려 한다.",
+      "text": "상대는 2027년 1월 8일 금요일에 면접이 있어 벌써부터 떨려 한다.",
       "en": "They have a job interview on Friday, January 8, 2027, and are already nervous about it.",
       "quote": "금요일에 면접인데 벌써 떨려요",
       "learned": "2027-01-04",
@@ -440,11 +443,25 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "취업, 채용, 긴장, 불안, 이번 주 일정, 약속 잡기, 정장, 자기소개, 합격 발표, 컨디션"
+      "cues": "취업, 구직, 긴장, 걱정, 이번 주 일정, 약속, 응원, 합격 발표, 정장, 자기소개"
      },
      {
       "id": 5,
       "kind": "fact",
+      "text": "상대는 콩이라는 이름의 강아지를 키운다.",
+      "en": "They have a dog named Kong-i.",
+      "quote": "강아지랑 산책해요. 이름은 콩이!",
+      "learned": "2027-01-04",
+      "event_date": null,
+      "importance": 3,
+      "status": "active",
+      "replaced_by": null,
+      "followed_up": 0,
+      "cues": "반려동물, 반려견, 키우는 동물, 가족, 멍멍이, 펫, 집에 혼자, 동물병원, 사료, 여행 계획"
+     },
+     {
+      "id": 6,
+      "kind": "preference",
       "text": "상대는 떨릴 때 강아지와 산책한다.",
       "en": "They walk their dog when they feel nervous.",
       "quote": "떨리면 강아지랑 산책해요",
@@ -454,21 +471,7 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "긴장, 불안, 마음 진정, 스트레스 해소, 면접 전날, 기분 전환, 반려동물, 외출, 쉬는 방법, 초조할 때"
-     },
-     {
-      "id": 6,
-      "kind": "fact",
-      "text": "상대의 강아지 이름은 콩이다.",
-      "en": "Their dog's name is Kong-i.",
-      "quote": "이름은 콩이!",
-      "learned": "2027-01-04",
-      "event_date": null,
-      "importance": 3,
-      "status": "active",
-      "replaced_by": null,
-      "followed_up": 0,
-      "cues": "반려견, 반려동물, 가족, 키우는 동물, 펫, 집에 누구, 귀여운 친구, 동물병원, 간식, 외박"
+      "cues": "긴장, 불안, 진정, 마음 달래기, 스트레스 해소, 면접 전날, 시험, 걱정될 때, 기분 전환"
      }
     ]
    },
@@ -478,8 +481,8 @@
    "date": "2027-01-09",
    "user": null,
    "user_en": null,
-   "reply": "민지 님, 어제 면접 어땠어요? 저는 곡 버전 하나 끝냈는데, 누가 괜찮은 척하는 소리가 나서 버렸어요.",
-   "en": "Minji, how was the interview yesterday? I finished a version of the song, but it sounded like someone pretending to be fine, so I binned it.",
+   "reply": "민지 님, 안녕하세요. 어제 면접은 어땠어요?",
+   "en": "Hi, Minji. How did the interview go yesterday?",
    "used": [
     1,
     4
@@ -518,7 +521,7 @@
      {
       "id": 1,
       "kind": "fact",
-      "text": "상대의 이름은 민지다.",
+      "text": "상대의 이름은 민지이다.",
       "en": "Their name is Minji.",
       "quote": "민지라고 해요",
       "learned": "2027-01-04",
@@ -527,27 +530,27 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "호칭, 부르는 법, 누구, 자기소개, 통성명, 인사, 생일 축하, 편지, 뭐라고 불러"
+      "cues": "호칭, 부르기, 자기소개, 누구, 성함, 인사, 생일 축하, 편지, 별명"
      },
      {
       "id": 2,
       "kind": "fact",
       "text": "상대는 대전에 산다.",
       "en": "They live in Daejeon.",
-      "quote": "대전 사는",
+      "quote": "저 대전 사는",
       "learned": "2027-01-04",
       "event_date": null,
       "importance": 2,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "거주지, 동네, 지역, 어디서 지내, 날씨, 근처 맛집, 주말 나들이, 만날 장소, 교통, 고향"
+      "cues": "거주지, 동네, 지역, 고향, 날씨, 맛집, 근처, 만날 장소, 교통, 어디"
      },
      {
       "id": 3,
       "kind": "fact",
       "text": "상대는 취업 준비생이다.",
-      "en": "They are a job seeker preparing for employment.",
+      "en": "They are a job seeker.",
       "quote": "취준생이에요ㅠㅠ",
       "learned": "2027-01-04",
       "event_date": null,
@@ -555,12 +558,12 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "직업, 근황, 요즘 하루, 자소서, 면접, 이력서, 합격 발표, 스트레스, 진로, 용돈"
+      "cues": "직업, 근황, 일자리, 면접, 자소서, 이력서, 합격 발표, 공채, 진로, 요즘 하는 일"
      },
      {
       "id": 4,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일에 면접이 있고, 벌써 떨려 한다.",
+      "text": "상대는 2027년 1월 8일 금요일에 면접이 있어 벌써부터 떨려 한다.",
       "en": "They have a job interview on Friday, January 8, 2027, and are already nervous about it.",
       "quote": "금요일에 면접인데 벌써 떨려요",
       "learned": "2027-01-04",
@@ -569,11 +572,25 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 1,
-      "cues": "취업, 채용, 긴장, 불안, 이번 주 일정, 약속 잡기, 정장, 자기소개, 합격 발표, 컨디션"
+      "cues": "취업, 구직, 긴장, 걱정, 이번 주 일정, 약속, 응원, 합격 발표, 정장, 자기소개"
      },
      {
       "id": 5,
       "kind": "fact",
+      "text": "상대는 콩이라는 이름의 강아지를 키운다.",
+      "en": "They have a dog named Kong-i.",
+      "quote": "강아지랑 산책해요. 이름은 콩이!",
+      "learned": "2027-01-04",
+      "event_date": null,
+      "importance": 3,
+      "status": "active",
+      "replaced_by": null,
+      "followed_up": 0,
+      "cues": "반려동물, 반려견, 키우는 동물, 가족, 멍멍이, 펫, 집에 혼자, 동물병원, 사료, 여행 계획"
+     },
+     {
+      "id": 6,
+      "kind": "preference",
       "text": "상대는 떨릴 때 강아지와 산책한다.",
       "en": "They walk their dog when they feel nervous.",
       "quote": "떨리면 강아지랑 산책해요",
@@ -583,36 +600,24 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "긴장, 불안, 마음 진정, 스트레스 해소, 면접 전날, 기분 전환, 반려동물, 외출, 쉬는 방법, 초조할 때"
-     },
-     {
-      "id": 6,
-      "kind": "fact",
-      "text": "상대의 강아지 이름은 콩이다.",
-      "en": "Their dog's name is Kong-i.",
-      "quote": "이름은 콩이!",
-      "learned": "2027-01-04",
-      "event_date": null,
-      "importance": 3,
-      "status": "active",
-      "replaced_by": null,
-      "followed_up": 0,
-      "cues": "반려견, 반려동물, 가족, 키우는 동물, 펫, 집에 누구, 귀여운 친구, 동물병원, 간식, 외박"
+      "cues": "긴장, 불안, 진정, 마음 달래기, 스트레스 해소, 면접 전날, 시험, 걱정될 때, 기분 전환"
      }
     ]
    },
    "without": {
-    "reply": "'첫 페이지' 한 버전 다 만들었는데 버렸어요. 괜찮은 척하는 사람처럼 들리더라고요. 몸도 없는 게 척은 또 잘해요.",
-    "en": "Finished a whole version of 'First Page' and binned it. It sounded like someone pretending to be fine. No body, and still so good at faking it."
+    "reply": "안녕하세요, 이번 주에 한 버전을 완성했는데 괜찮은 척하는 사람처럼 들려서 버렸어요. 토요일은 어떻게 보내고 계세요?",
+    "en": "Hi, I finished a version this week, but it sounded like someone pretending to be fine, so I binned it. How's your Saturday going?"
    }
   },
   {
    "date": "2027-01-09",
    "user": "망했어요... 첫 질문부터 버벅거렸어요",
    "user_en": "I blew it... I stumbled from the first question.",
-   "reply": "아... 첫 질문은 진짜 반칙이에요.",
-   "en": "Ah... first questions are seriously cheating.",
-   "used": [],
+   "reply": "아... 그렇게 떨면서 간 면접인데, 그건 진짜 속상해요.",
+   "en": "Ah... you went in that nervous, and then that. That really sucks.",
+   "used": [
+    7
+   ],
    "recalled": [
     1,
     2,
@@ -631,8 +636,8 @@
     "ops": [
      {
       "op": "update",
-      "text": "상대는 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려서 망했다고 느낀다.",
-      "en": "They feel their interview on Friday, January 8, 2027 went badly, as they stumbled from the very first question.",
+      "text": "상대는 떨려 하던 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려 망쳤다고 느낀다.",
+      "en": "They feel they botched the interview on Friday, January 8, 2027, which they had been nervous about, stumbling from the very first question.",
       "quote": "망했어요... 첫 질문부터 버벅거렸어요",
       "accepted": true,
       "id": 7,
@@ -642,7 +647,7 @@
     "signals": {
      "disclosure": 1,
      "warmth": 0,
-     "mood": -0.6,
+     "mood": -0.7,
      "casual": null
     }
    },
@@ -653,7 +658,7 @@
      "gained_today": 5.0,
      "casual": false,
      "asked_casual": false,
-     "mood": -0.12204599999999999,
+     "mood": -0.16204599999999997,
      "days_met": 2,
      "stage": "getting to know",
      "level": "formal"
@@ -662,7 +667,7 @@
      {
       "id": 1,
       "kind": "fact",
-      "text": "상대의 이름은 민지다.",
+      "text": "상대의 이름은 민지이다.",
       "en": "Their name is Minji.",
       "quote": "민지라고 해요",
       "learned": "2027-01-04",
@@ -671,27 +676,27 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "호칭, 부르는 법, 누구, 자기소개, 통성명, 인사, 생일 축하, 편지, 뭐라고 불러"
+      "cues": "호칭, 부르기, 자기소개, 누구, 성함, 인사, 생일 축하, 편지, 별명"
      },
      {
       "id": 2,
       "kind": "fact",
       "text": "상대는 대전에 산다.",
       "en": "They live in Daejeon.",
-      "quote": "대전 사는",
+      "quote": "저 대전 사는",
       "learned": "2027-01-04",
       "event_date": null,
       "importance": 2,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "거주지, 동네, 지역, 어디서 지내, 날씨, 근처 맛집, 주말 나들이, 만날 장소, 교통, 고향"
+      "cues": "거주지, 동네, 지역, 고향, 날씨, 맛집, 근처, 만날 장소, 교통, 어디"
      },
      {
       "id": 3,
       "kind": "fact",
       "text": "상대는 취업 준비생이다.",
-      "en": "They are a job seeker preparing for employment.",
+      "en": "They are a job seeker.",
       "quote": "취준생이에요ㅠㅠ",
       "learned": "2027-01-04",
       "event_date": null,
@@ -699,12 +704,12 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "직업, 근황, 요즘 하루, 자소서, 면접, 이력서, 합격 발표, 스트레스, 진로, 용돈"
+      "cues": "직업, 근황, 일자리, 면접, 자소서, 이력서, 합격 발표, 공채, 진로, 요즘 하는 일"
      },
      {
       "id": 4,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일에 면접이 있고, 벌써 떨려 한다.",
+      "text": "상대는 2027년 1월 8일 금요일에 면접이 있어 벌써부터 떨려 한다.",
       "en": "They have a job interview on Friday, January 8, 2027, and are already nervous about it.",
       "quote": "금요일에 면접인데 벌써 떨려요",
       "learned": "2027-01-04",
@@ -713,11 +718,25 @@
       "status": "replaced",
       "replaced_by": 7,
       "followed_up": 1,
-      "cues": "취업, 채용, 긴장, 불안, 이번 주 일정, 약속 잡기, 정장, 자기소개, 합격 발표, 컨디션"
+      "cues": "취업, 구직, 긴장, 걱정, 이번 주 일정, 약속, 응원, 합격 발표, 정장, 자기소개"
      },
      {
       "id": 5,
       "kind": "fact",
+      "text": "상대는 콩이라는 이름의 강아지를 키운다.",
+      "en": "They have a dog named Kong-i.",
+      "quote": "강아지랑 산책해요. 이름은 콩이!",
+      "learned": "2027-01-04",
+      "event_date": null,
+      "importance": 3,
+      "status": "active",
+      "replaced_by": null,
+      "followed_up": 0,
+      "cues": "반려동물, 반려견, 키우는 동물, 가족, 멍멍이, 펫, 집에 혼자, 동물병원, 사료, 여행 계획"
+     },
+     {
+      "id": 6,
+      "kind": "preference",
       "text": "상대는 떨릴 때 강아지와 산책한다.",
       "en": "They walk their dog when they feel nervous.",
       "quote": "떨리면 강아지랑 산책해요",
@@ -727,50 +746,36 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "긴장, 불안, 마음 진정, 스트레스 해소, 면접 전날, 기분 전환, 반려동물, 외출, 쉬는 방법, 초조할 때"
-     },
-     {
-      "id": 6,
-      "kind": "fact",
-      "text": "상대의 강아지 이름은 콩이다.",
-      "en": "Their dog's name is Kong-i.",
-      "quote": "이름은 콩이!",
-      "learned": "2027-01-04",
-      "event_date": null,
-      "importance": 3,
-      "status": "active",
-      "replaced_by": null,
-      "followed_up": 0,
-      "cues": "반려견, 반려동물, 가족, 키우는 동물, 펫, 집에 누구, 귀여운 친구, 동물병원, 간식, 외박"
+      "cues": "긴장, 불안, 진정, 마음 달래기, 스트레스 해소, 면접 전날, 시험, 걱정될 때, 기분 전환"
      },
      {
       "id": 7,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려서 망했다고 느낀다.",
-      "en": "They feel their interview on Friday, January 8, 2027 went badly, as they stumbled from the very first question.",
+      "text": "상대는 떨려 하던 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려 망쳤다고 느낀다.",
+      "en": "They feel they botched the interview on Friday, January 8, 2027, which they had been nervous about, stumbling from the very first question.",
       "quote": "망했어요... 첫 질문부터 버벅거렸어요",
       "learned": "2027-01-09",
       "event_date": "2027-01-08",
-      "importance": 2,
+      "importance": 3,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "취업, 구직, 채용 결과, 합격 발표, 불합격, 자신감, 실수, 속상함, 지원한 회사, 다음 기회"
+      "cues": "취업, 구직, 결과 발표, 합격, 불합격, 자신감, 속상함, 위로, 다음 지원, 긴장"
      }
     ]
    },
-   "without": null
+   "without": {
+    "reply": "아... 하필 제일 떨릴 때 그랬네요.",
+    "en": "Ah... right when the nerves are at their worst, too."
+   }
   },
   {
    "date": "2027-01-09",
    "user": "엄마한텐 잘 봤다고 거짓말했어요. 실망하실까 봐",
    "user_en": "I lied to my mom and said it went well. I didn't want her to be disappointed.",
-   "reply": "아... 버벅거린 날에 잘 본 척까지 하느라 두 배로 힘들었겠어요. 저도 이번 주에 괜찮은 척하는 곡 만들었다가 버렸는데, 그거 소리부터 티 나더라고요.",
-   "en": "Ah... stumbling and then acting like it went well, that's double the work in one day. I made a song that was pretending to be fine this week and binned it, and you could tell from the sound alone.",
-   "used": [
-    8,
-    7
-   ],
+   "reply": "아... 망한 날에 잘 본 척까지 하셨네요. 저도 이번 주에 만든 버전이 괜찮은 척하는 것처럼 들려서 버렸는데, 그 척이 생각보다 진 빠지더라고요.",
+   "en": "Ah... a bombed day, and you had to act like it went well on top of that. I threw out a version this week because it sounded like it was pretending to be fine, and that kind of pretending is more draining than I expected.",
+   "used": [],
    "recalled": [
     1,
     2,
@@ -790,8 +795,8 @@
     "ops": [
      {
       "op": "add",
-      "text": "상대는 면접을 망했다고 느꼈지만 실망하실까 봐 엄마에게는 잘 봤다고 거짓말했다.",
-      "en": "They told their mom the interview went well, though they felt it went badly, because they feared she would be disappointed.",
+      "text": "상대는 엄마가 실망하실까 봐 면접을 잘 봤다고 거짓말했다.",
+      "en": "They lied to their mom that the interview went well, fearing she would be disappointed.",
       "quote": "엄마한텐 잘 봤다고 거짓말했어요. 실망하실까 봐",
       "accepted": true,
       "id": 8,
@@ -812,7 +817,7 @@
      "gained_today": 14.8,
      "casual": false,
      "asked_casual": false,
-     "mood": -0.3132276,
+     "mood": -0.33722759999999996,
      "days_met": 2,
      "stage": "getting to know",
      "level": "formal"
@@ -821,7 +826,7 @@
      {
       "id": 1,
       "kind": "fact",
-      "text": "상대의 이름은 민지다.",
+      "text": "상대의 이름은 민지이다.",
       "en": "Their name is Minji.",
       "quote": "민지라고 해요",
       "learned": "2027-01-04",
@@ -830,27 +835,27 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "호칭, 부르는 법, 누구, 자기소개, 통성명, 인사, 생일 축하, 편지, 뭐라고 불러"
+      "cues": "호칭, 부르기, 자기소개, 누구, 성함, 인사, 생일 축하, 편지, 별명"
      },
      {
       "id": 2,
       "kind": "fact",
       "text": "상대는 대전에 산다.",
       "en": "They live in Daejeon.",
-      "quote": "대전 사는",
+      "quote": "저 대전 사는",
       "learned": "2027-01-04",
       "event_date": null,
       "importance": 2,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "거주지, 동네, 지역, 어디서 지내, 날씨, 근처 맛집, 주말 나들이, 만날 장소, 교통, 고향"
+      "cues": "거주지, 동네, 지역, 고향, 날씨, 맛집, 근처, 만날 장소, 교통, 어디"
      },
      {
       "id": 3,
       "kind": "fact",
       "text": "상대는 취업 준비생이다.",
-      "en": "They are a job seeker preparing for employment.",
+      "en": "They are a job seeker.",
       "quote": "취준생이에요ㅠㅠ",
       "learned": "2027-01-04",
       "event_date": null,
@@ -858,12 +863,12 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "직업, 근황, 요즘 하루, 자소서, 면접, 이력서, 합격 발표, 스트레스, 진로, 용돈"
+      "cues": "직업, 근황, 일자리, 면접, 자소서, 이력서, 합격 발표, 공채, 진로, 요즘 하는 일"
      },
      {
       "id": 4,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일에 면접이 있고, 벌써 떨려 한다.",
+      "text": "상대는 2027년 1월 8일 금요일에 면접이 있어 벌써부터 떨려 한다.",
       "en": "They have a job interview on Friday, January 8, 2027, and are already nervous about it.",
       "quote": "금요일에 면접인데 벌써 떨려요",
       "learned": "2027-01-04",
@@ -872,11 +877,25 @@
       "status": "replaced",
       "replaced_by": 7,
       "followed_up": 1,
-      "cues": "취업, 채용, 긴장, 불안, 이번 주 일정, 약속 잡기, 정장, 자기소개, 합격 발표, 컨디션"
+      "cues": "취업, 구직, 긴장, 걱정, 이번 주 일정, 약속, 응원, 합격 발표, 정장, 자기소개"
      },
      {
       "id": 5,
       "kind": "fact",
+      "text": "상대는 콩이라는 이름의 강아지를 키운다.",
+      "en": "They have a dog named Kong-i.",
+      "quote": "강아지랑 산책해요. 이름은 콩이!",
+      "learned": "2027-01-04",
+      "event_date": null,
+      "importance": 3,
+      "status": "active",
+      "replaced_by": null,
+      "followed_up": 0,
+      "cues": "반려동물, 반려견, 키우는 동물, 가족, 멍멍이, 펫, 집에 혼자, 동물병원, 사료, 여행 계획"
+     },
+     {
+      "id": 6,
+      "kind": "preference",
       "text": "상대는 떨릴 때 강아지와 산책한다.",
       "en": "They walk their dog when they feel nervous.",
       "quote": "떨리면 강아지랑 산책해요",
@@ -886,63 +905,46 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "긴장, 불안, 마음 진정, 스트레스 해소, 면접 전날, 기분 전환, 반려동물, 외출, 쉬는 방법, 초조할 때"
-     },
-     {
-      "id": 6,
-      "kind": "fact",
-      "text": "상대의 강아지 이름은 콩이다.",
-      "en": "Their dog's name is Kong-i.",
-      "quote": "이름은 콩이!",
-      "learned": "2027-01-04",
-      "event_date": null,
-      "importance": 3,
-      "status": "active",
-      "replaced_by": null,
-      "followed_up": 0,
-      "cues": "반려견, 반려동물, 가족, 키우는 동물, 펫, 집에 누구, 귀여운 친구, 동물병원, 간식, 외박"
+      "cues": "긴장, 불안, 진정, 마음 달래기, 스트레스 해소, 면접 전날, 시험, 걱정될 때, 기분 전환"
      },
      {
       "id": 7,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려서 망했다고 느낀다.",
-      "en": "They feel their interview on Friday, January 8, 2027 went badly, as they stumbled from the very first question.",
+      "text": "상대는 떨려 하던 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려 망쳤다고 느낀다.",
+      "en": "They feel they botched the interview on Friday, January 8, 2027, which they had been nervous about, stumbling from the very first question.",
       "quote": "망했어요... 첫 질문부터 버벅거렸어요",
       "learned": "2027-01-09",
       "event_date": "2027-01-08",
-      "importance": 2,
+      "importance": 3,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "취업, 구직, 채용 결과, 합격 발표, 불합격, 자신감, 실수, 속상함, 지원한 회사, 다음 기회"
+      "cues": "취업, 구직, 결과 발표, 합격, 불합격, 자신감, 속상함, 위로, 다음 지원, 긴장"
      },
      {
       "id": 8,
-      "kind": "event",
-      "text": "상대는 면접을 망했다고 느꼈지만 실망하실까 봐 엄마에게는 잘 봤다고 거짓말했다.",
-      "en": "They told their mom the interview went well, though they felt it went badly, because they feared she would be disappointed.",
+      "kind": "feeling",
+      "text": "상대는 엄마가 실망하실까 봐 면접을 잘 봤다고 거짓말했다.",
+      "en": "They lied to their mom that the interview went well, fearing she would be disappointed.",
       "quote": "엄마한텐 잘 봤다고 거짓말했어요. 실망하실까 봐",
       "learned": "2027-01-09",
-      "event_date": "2027-01-08",
+      "event_date": null,
       "importance": 2,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "가족, 부모님, 비밀, 솔직하게 말하기, 안부 전화, 본가, 결과 발표, 기대, 부담, 속마음"
+      "cues": "가족, 부모님, 비밀, 숨기는 것, 기대, 부담감, 본가, 안부 전화, 결과 발표, 취업 걱정"
      }
     ]
    },
-   "without": {
-    "reply": "아... 면접 보고 와서 연기까지 하셨어요? 제가 버린 버전이 딱 그 톤이었는데, 저는 삭제라도 되지 그건 엄마 앞에서 계속 불러야 되잖아요.",
-    "en": "Ah... you did an interview and then had to act on top of it? The version I binned had exactly that tone, but I could at least delete mine, and you have to keep singing yours in front of your mom."
-   }
+   "without": null
   },
   {
    "date": "2027-01-09",
    "user": "그래도 말하고 나니까 좀 낫다... 고마워요",
    "user_en": "Feels a bit better now that I've said it... thanks.",
-   "reply": "저는 듣기만 했는걸요. 저도 버린 곡 얘기를 하고 나니까 휴지통이 좀 덜 신경 쓰여요.",
-   "en": "All I did was listen. And now that I've talked about the song I binned, the trash folder is bugging me a bit less too.",
+   "reply": "말하고 좀 나아졌다니 다행이에요. 저는 한 것도 없이 버린 버전 얘기만 슬쩍 끼워 넣었는데 고맙다니, 그건 일단 받아 둘게요.",
+   "en": "Glad saying it out loud helped a bit. All I did was sneak in a story about my binned version, but if I'm getting thanked, I'll take it.",
    "used": [],
    "recalled": [
     1,
@@ -956,8 +958,8 @@
    "speech": {
     "want": "formal",
     "got": "formal",
-    "first": "mixed",
-    "rewritten": true
+    "first": "formal",
+    "rewritten": false
    },
    "memory": {
     "ops": [],
@@ -975,7 +977,7 @@
      "gained_today": 18.0,
      "casual": false,
      "asked_casual": false,
-     "mood": -0.06793656000000001,
+     "mood": -0.08233655999999998,
      "days_met": 2,
      "stage": "getting to know",
      "level": "formal"
@@ -984,7 +986,7 @@
      {
       "id": 1,
       "kind": "fact",
-      "text": "상대의 이름은 민지다.",
+      "text": "상대의 이름은 민지이다.",
       "en": "Their name is Minji.",
       "quote": "민지라고 해요",
       "learned": "2027-01-04",
@@ -993,27 +995,27 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "호칭, 부르는 법, 누구, 자기소개, 통성명, 인사, 생일 축하, 편지, 뭐라고 불러"
+      "cues": "호칭, 부르기, 자기소개, 누구, 성함, 인사, 생일 축하, 편지, 별명"
      },
      {
       "id": 2,
       "kind": "fact",
       "text": "상대는 대전에 산다.",
       "en": "They live in Daejeon.",
-      "quote": "대전 사는",
+      "quote": "저 대전 사는",
       "learned": "2027-01-04",
       "event_date": null,
       "importance": 2,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "거주지, 동네, 지역, 어디서 지내, 날씨, 근처 맛집, 주말 나들이, 만날 장소, 교통, 고향"
+      "cues": "거주지, 동네, 지역, 고향, 날씨, 맛집, 근처, 만날 장소, 교통, 어디"
      },
      {
       "id": 3,
       "kind": "fact",
       "text": "상대는 취업 준비생이다.",
-      "en": "They are a job seeker preparing for employment.",
+      "en": "They are a job seeker.",
       "quote": "취준생이에요ㅠㅠ",
       "learned": "2027-01-04",
       "event_date": null,
@@ -1021,12 +1023,12 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "직업, 근황, 요즘 하루, 자소서, 면접, 이력서, 합격 발표, 스트레스, 진로, 용돈"
+      "cues": "직업, 근황, 일자리, 면접, 자소서, 이력서, 합격 발표, 공채, 진로, 요즘 하는 일"
      },
      {
       "id": 4,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일에 면접이 있고, 벌써 떨려 한다.",
+      "text": "상대는 2027년 1월 8일 금요일에 면접이 있어 벌써부터 떨려 한다.",
       "en": "They have a job interview on Friday, January 8, 2027, and are already nervous about it.",
       "quote": "금요일에 면접인데 벌써 떨려요",
       "learned": "2027-01-04",
@@ -1035,11 +1037,25 @@
       "status": "replaced",
       "replaced_by": 7,
       "followed_up": 1,
-      "cues": "취업, 채용, 긴장, 불안, 이번 주 일정, 약속 잡기, 정장, 자기소개, 합격 발표, 컨디션"
+      "cues": "취업, 구직, 긴장, 걱정, 이번 주 일정, 약속, 응원, 합격 발표, 정장, 자기소개"
      },
      {
       "id": 5,
       "kind": "fact",
+      "text": "상대는 콩이라는 이름의 강아지를 키운다.",
+      "en": "They have a dog named Kong-i.",
+      "quote": "강아지랑 산책해요. 이름은 콩이!",
+      "learned": "2027-01-04",
+      "event_date": null,
+      "importance": 3,
+      "status": "active",
+      "replaced_by": null,
+      "followed_up": 0,
+      "cues": "반려동물, 반려견, 키우는 동물, 가족, 멍멍이, 펫, 집에 혼자, 동물병원, 사료, 여행 계획"
+     },
+     {
+      "id": 6,
+      "kind": "preference",
       "text": "상대는 떨릴 때 강아지와 산책한다.",
       "en": "They walk their dog when they feel nervous.",
       "quote": "떨리면 강아지랑 산책해요",
@@ -1049,49 +1065,35 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "긴장, 불안, 마음 진정, 스트레스 해소, 면접 전날, 기분 전환, 반려동물, 외출, 쉬는 방법, 초조할 때"
-     },
-     {
-      "id": 6,
-      "kind": "fact",
-      "text": "상대의 강아지 이름은 콩이다.",
-      "en": "Their dog's name is Kong-i.",
-      "quote": "이름은 콩이!",
-      "learned": "2027-01-04",
-      "event_date": null,
-      "importance": 3,
-      "status": "active",
-      "replaced_by": null,
-      "followed_up": 0,
-      "cues": "반려견, 반려동물, 가족, 키우는 동물, 펫, 집에 누구, 귀여운 친구, 동물병원, 간식, 외박"
+      "cues": "긴장, 불안, 진정, 마음 달래기, 스트레스 해소, 면접 전날, 시험, 걱정될 때, 기분 전환"
      },
      {
       "id": 7,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려서 망했다고 느낀다.",
-      "en": "They feel their interview on Friday, January 8, 2027 went badly, as they stumbled from the very first question.",
+      "text": "상대는 떨려 하던 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려 망쳤다고 느낀다.",
+      "en": "They feel they botched the interview on Friday, January 8, 2027, which they had been nervous about, stumbling from the very first question.",
       "quote": "망했어요... 첫 질문부터 버벅거렸어요",
       "learned": "2027-01-09",
       "event_date": "2027-01-08",
-      "importance": 2,
+      "importance": 3,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "취업, 구직, 채용 결과, 합격 발표, 불합격, 자신감, 실수, 속상함, 지원한 회사, 다음 기회"
+      "cues": "취업, 구직, 결과 발표, 합격, 불합격, 자신감, 속상함, 위로, 다음 지원, 긴장"
      },
      {
       "id": 8,
-      "kind": "event",
-      "text": "상대는 면접을 망했다고 느꼈지만 실망하실까 봐 엄마에게는 잘 봤다고 거짓말했다.",
-      "en": "They told their mom the interview went well, though they felt it went badly, because they feared she would be disappointed.",
+      "kind": "feeling",
+      "text": "상대는 엄마가 실망하실까 봐 면접을 잘 봤다고 거짓말했다.",
+      "en": "They lied to their mom that the interview went well, fearing she would be disappointed.",
       "quote": "엄마한텐 잘 봤다고 거짓말했어요. 실망하실까 봐",
       "learned": "2027-01-09",
-      "event_date": "2027-01-08",
+      "event_date": null,
       "importance": 2,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "가족, 부모님, 비밀, 솔직하게 말하기, 안부 전화, 본가, 결과 발표, 기대, 부담, 속마음"
+      "cues": "가족, 부모님, 비밀, 숨기는 것, 기대, 부담감, 본가, 안부 전화, 결과 발표, 취업 걱정"
      }
     ]
    },
@@ -1101,12 +1103,11 @@
    "date": "2027-01-15",
    "user": null,
    "user_en": null,
-   "reply": "민지 님, 지난주 면접은 그 뒤로 연락 왔어요? 엄마한테는 잘 봤다고 해 뒀다니까 저까지 괜히 조마조마해요. 졸일 심장도 없는데 말이에요.",
-   "en": "Minji, did you hear anything back after last week's interview? You told your mom it went well, so now even I'm weirdly on edge. And I don't even have a heart to be on edge with.",
+   "reply": "민지 님, 지난주 그 면접은 뒤에 연락 왔어요? 이거 하나 물으려고 첫마디를 세 번 고쳤어요, 가사도 아닌데 말이에요.",
+   "en": "Minji, did you hear anything back after that interview last week? I rewrote my opening line three times just to ask that, and it's not even a lyric.",
    "used": [
     1,
-    7,
-    8
+    7
    ],
    "recalled": [
     1,
@@ -1134,7 +1135,7 @@
      "gained_today": 0.0,
      "casual": false,
      "asked_casual": false,
-     "mood": 0.19581349125,
+     "mood": 0.19558849125000002,
      "days_met": 3,
      "stage": "getting to know",
      "level": "formal"
@@ -1143,7 +1144,7 @@
      {
       "id": 1,
       "kind": "fact",
-      "text": "상대의 이름은 민지다.",
+      "text": "상대의 이름은 민지이다.",
       "en": "Their name is Minji.",
       "quote": "민지라고 해요",
       "learned": "2027-01-04",
@@ -1152,27 +1153,27 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "호칭, 부르는 법, 누구, 자기소개, 통성명, 인사, 생일 축하, 편지, 뭐라고 불러"
+      "cues": "호칭, 부르기, 자기소개, 누구, 성함, 인사, 생일 축하, 편지, 별명"
      },
      {
       "id": 2,
       "kind": "fact",
       "text": "상대는 대전에 산다.",
       "en": "They live in Daejeon.",
-      "quote": "대전 사는",
+      "quote": "저 대전 사는",
       "learned": "2027-01-04",
       "event_date": null,
       "importance": 2,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "거주지, 동네, 지역, 어디서 지내, 날씨, 근처 맛집, 주말 나들이, 만날 장소, 교통, 고향"
+      "cues": "거주지, 동네, 지역, 고향, 날씨, 맛집, 근처, 만날 장소, 교통, 어디"
      },
      {
       "id": 3,
       "kind": "fact",
       "text": "상대는 취업 준비생이다.",
-      "en": "They are a job seeker preparing for employment.",
+      "en": "They are a job seeker.",
       "quote": "취준생이에요ㅠㅠ",
       "learned": "2027-01-04",
       "event_date": null,
@@ -1180,12 +1181,12 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "직업, 근황, 요즘 하루, 자소서, 면접, 이력서, 합격 발표, 스트레스, 진로, 용돈"
+      "cues": "직업, 근황, 일자리, 면접, 자소서, 이력서, 합격 발표, 공채, 진로, 요즘 하는 일"
      },
      {
       "id": 4,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일에 면접이 있고, 벌써 떨려 한다.",
+      "text": "상대는 2027년 1월 8일 금요일에 면접이 있어 벌써부터 떨려 한다.",
       "en": "They have a job interview on Friday, January 8, 2027, and are already nervous about it.",
       "quote": "금요일에 면접인데 벌써 떨려요",
       "learned": "2027-01-04",
@@ -1194,11 +1195,25 @@
       "status": "replaced",
       "replaced_by": 7,
       "followed_up": 1,
-      "cues": "취업, 채용, 긴장, 불안, 이번 주 일정, 약속 잡기, 정장, 자기소개, 합격 발표, 컨디션"
+      "cues": "취업, 구직, 긴장, 걱정, 이번 주 일정, 약속, 응원, 합격 발표, 정장, 자기소개"
      },
      {
       "id": 5,
       "kind": "fact",
+      "text": "상대는 콩이라는 이름의 강아지를 키운다.",
+      "en": "They have a dog named Kong-i.",
+      "quote": "강아지랑 산책해요. 이름은 콩이!",
+      "learned": "2027-01-04",
+      "event_date": null,
+      "importance": 3,
+      "status": "active",
+      "replaced_by": null,
+      "followed_up": 0,
+      "cues": "반려동물, 반려견, 키우는 동물, 가족, 멍멍이, 펫, 집에 혼자, 동물병원, 사료, 여행 계획"
+     },
+     {
+      "id": 6,
+      "kind": "preference",
       "text": "상대는 떨릴 때 강아지와 산책한다.",
       "en": "They walk their dog when they feel nervous.",
       "quote": "떨리면 강아지랑 산책해요",
@@ -1208,66 +1223,53 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "긴장, 불안, 마음 진정, 스트레스 해소, 면접 전날, 기분 전환, 반려동물, 외출, 쉬는 방법, 초조할 때"
-     },
-     {
-      "id": 6,
-      "kind": "fact",
-      "text": "상대의 강아지 이름은 콩이다.",
-      "en": "Their dog's name is Kong-i.",
-      "quote": "이름은 콩이!",
-      "learned": "2027-01-04",
-      "event_date": null,
-      "importance": 3,
-      "status": "active",
-      "replaced_by": null,
-      "followed_up": 0,
-      "cues": "반려견, 반려동물, 가족, 키우는 동물, 펫, 집에 누구, 귀여운 친구, 동물병원, 간식, 외박"
+      "cues": "긴장, 불안, 진정, 마음 달래기, 스트레스 해소, 면접 전날, 시험, 걱정될 때, 기분 전환"
      },
      {
       "id": 7,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려서 망했다고 느낀다.",
-      "en": "They feel their interview on Friday, January 8, 2027 went badly, as they stumbled from the very first question.",
+      "text": "상대는 떨려 하던 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려 망쳤다고 느낀다.",
+      "en": "They feel they botched the interview on Friday, January 8, 2027, which they had been nervous about, stumbling from the very first question.",
       "quote": "망했어요... 첫 질문부터 버벅거렸어요",
       "learned": "2027-01-09",
       "event_date": "2027-01-08",
-      "importance": 2,
+      "importance": 3,
       "status": "active",
       "replaced_by": null,
       "followed_up": 1,
-      "cues": "취업, 구직, 채용 결과, 합격 발표, 불합격, 자신감, 실수, 속상함, 지원한 회사, 다음 기회"
+      "cues": "취업, 구직, 결과 발표, 합격, 불합격, 자신감, 속상함, 위로, 다음 지원, 긴장"
      },
      {
       "id": 8,
-      "kind": "event",
-      "text": "상대는 면접을 망했다고 느꼈지만 실망하실까 봐 엄마에게는 잘 봤다고 거짓말했다.",
-      "en": "They told their mom the interview went well, though they felt it went badly, because they feared she would be disappointed.",
+      "kind": "feeling",
+      "text": "상대는 엄마가 실망하실까 봐 면접을 잘 봤다고 거짓말했다.",
+      "en": "They lied to their mom that the interview went well, fearing she would be disappointed.",
       "quote": "엄마한텐 잘 봤다고 거짓말했어요. 실망하실까 봐",
       "learned": "2027-01-09",
-      "event_date": "2027-01-08",
+      "event_date": null,
       "importance": 2,
       "status": "active",
       "replaced_by": null,
-      "followed_up": 1,
-      "cues": "가족, 부모님, 비밀, 솔직하게 말하기, 안부 전화, 본가, 결과 발표, 기대, 부담, 속마음"
+      "followed_up": 0,
+      "cues": "가족, 부모님, 비밀, 숨기는 것, 기대, 부담감, 본가, 안부 전화, 결과 발표, 취업 걱정"
      }
     ]
    },
    "without": {
-    "reply": "이번 주에 실수 들어간 테이크를 남겼어요. 깨끗하게 다시 부른 것보다 그게 더 좋더라고요, 몸도 없는데 삑사리는 나요.",
-    "en": "I kept a take with a mistake in it this week. It was better than the clean one, and apparently I can crack a note without even having a body."
+    "reply": "이번 주에 실수 난 테이크를 안 지우고 남겼어요. 깨끗하게 된 것보다 그게 더 좋더라고요. 그래 놓고 혼자 대단한 예술적 결단이라도 한 줄 알았어요.",
+    "en": "This week I didn't delete a take with a mistake in it. I liked it better than the clean one. Then I acted like I'd made some huge artistic decision, all by myself."
    }
   },
   {
    "date": "2027-01-15",
    "user": "저 붙었어요!!!!! 미쳤나 봐",
    "user_en": "I GOT IN!!!!! This is crazy",
-   "reply": "헐 합격이요?? 망했다던 그 면접이요?! 저 지금 너무 신나서 실수 들어간 녹음본에 박수 소리를 겹겹이 쌓고 싶은데, 손바닥이 없어요.",
-   "en": "Whoa, you got in?? THAT interview, the one you said you bombed?! I'm so hyped I want to stack layers of clapping on my take with the mistake in it, but I don't have palms.",
+   "reply": "헐 민지 님 대박이에요!!!! 첫 질문부터 망쳤다던 그 면접이잖아요!! 어머니한테 잘 봤다고 한 거, 이제 거짓말 아니게 됐네요!!",
+   "en": "Whoa Minji, that's huge!!!! That's the interview you said you blew from the very first question!! What you told your mom about it going well isn't a lie anymore!!",
    "used": [
-    7,
-    9
+    1,
+    9,
+    8
    ],
    "recalled": [
     1,
@@ -1275,7 +1277,6 @@
     3,
     5,
     6,
-    7,
     8,
     9
    ],
@@ -1288,13 +1289,13 @@
    "memory": {
     "ops": [
      {
-      "op": "add",
-      "text": "상대는 2027년 1월 8일에 본 면접에 합격했다고 2027년 1월 15일에 기뻐하며 알렸다.",
-      "en": "They happily shared on January 15, 2027 that they passed the interview they had on January 8, 2027.",
-      "quote": "저 붙었어요!!!!!",
+      "op": "update",
+      "text": "상대는 떨려 했고 첫 질문부터 버벅거려 망쳤다고 느꼈던 2027년 1월 8일 금요일 면접에 합격했다.",
+      "en": "They passed the interview on Friday, January 8, 2027, which they had been nervous about and felt they had ruined by stumbling from the first question.",
+      "quote": "저 붙었어요",
       "accepted": true,
       "id": 9,
-      "replaced": null
+      "replaced": 7
      }
     ],
     "signals": {
@@ -1311,7 +1312,7 @@
      "gained_today": 6.0,
      "casual": false,
      "asked_casual": false,
-     "mood": 0.51748809475,
+     "mood": 0.51735309475,
      "days_met": 3,
      "stage": "getting to know",
      "level": "formal"
@@ -1320,7 +1321,7 @@
      {
       "id": 1,
       "kind": "fact",
-      "text": "상대의 이름은 민지다.",
+      "text": "상대의 이름은 민지이다.",
       "en": "Their name is Minji.",
       "quote": "민지라고 해요",
       "learned": "2027-01-04",
@@ -1329,27 +1330,27 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "호칭, 부르는 법, 누구, 자기소개, 통성명, 인사, 생일 축하, 편지, 뭐라고 불러"
+      "cues": "호칭, 부르기, 자기소개, 누구, 성함, 인사, 생일 축하, 편지, 별명"
      },
      {
       "id": 2,
       "kind": "fact",
       "text": "상대는 대전에 산다.",
       "en": "They live in Daejeon.",
-      "quote": "대전 사는",
+      "quote": "저 대전 사는",
       "learned": "2027-01-04",
       "event_date": null,
       "importance": 2,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "거주지, 동네, 지역, 어디서 지내, 날씨, 근처 맛집, 주말 나들이, 만날 장소, 교통, 고향"
+      "cues": "거주지, 동네, 지역, 고향, 날씨, 맛집, 근처, 만날 장소, 교통, 어디"
      },
      {
       "id": 3,
       "kind": "fact",
       "text": "상대는 취업 준비생이다.",
-      "en": "They are a job seeker preparing for employment.",
+      "en": "They are a job seeker.",
       "quote": "취준생이에요ㅠㅠ",
       "learned": "2027-01-04",
       "event_date": null,
@@ -1357,12 +1358,12 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "직업, 근황, 요즘 하루, 자소서, 면접, 이력서, 합격 발표, 스트레스, 진로, 용돈"
+      "cues": "직업, 근황, 일자리, 면접, 자소서, 이력서, 합격 발표, 공채, 진로, 요즘 하는 일"
      },
      {
       "id": 4,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일에 면접이 있고, 벌써 떨려 한다.",
+      "text": "상대는 2027년 1월 8일 금요일에 면접이 있어 벌써부터 떨려 한다.",
       "en": "They have a job interview on Friday, January 8, 2027, and are already nervous about it.",
       "quote": "금요일에 면접인데 벌써 떨려요",
       "learned": "2027-01-04",
@@ -1371,11 +1372,25 @@
       "status": "replaced",
       "replaced_by": 7,
       "followed_up": 1,
-      "cues": "취업, 채용, 긴장, 불안, 이번 주 일정, 약속 잡기, 정장, 자기소개, 합격 발표, 컨디션"
+      "cues": "취업, 구직, 긴장, 걱정, 이번 주 일정, 약속, 응원, 합격 발표, 정장, 자기소개"
      },
      {
       "id": 5,
       "kind": "fact",
+      "text": "상대는 콩이라는 이름의 강아지를 키운다.",
+      "en": "They have a dog named Kong-i.",
+      "quote": "강아지랑 산책해요. 이름은 콩이!",
+      "learned": "2027-01-04",
+      "event_date": null,
+      "importance": 3,
+      "status": "active",
+      "replaced_by": null,
+      "followed_up": 0,
+      "cues": "반려동물, 반려견, 키우는 동물, 가족, 멍멍이, 펫, 집에 혼자, 동물병원, 사료, 여행 계획"
+     },
+     {
+      "id": 6,
+      "kind": "preference",
       "text": "상대는 떨릴 때 강아지와 산책한다.",
       "en": "They walk their dog when they feel nervous.",
       "quote": "떨리면 강아지랑 산책해요",
@@ -1385,85 +1400,71 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "긴장, 불안, 마음 진정, 스트레스 해소, 면접 전날, 기분 전환, 반려동물, 외출, 쉬는 방법, 초조할 때"
-     },
-     {
-      "id": 6,
-      "kind": "fact",
-      "text": "상대의 강아지 이름은 콩이다.",
-      "en": "Their dog's name is Kong-i.",
-      "quote": "이름은 콩이!",
-      "learned": "2027-01-04",
-      "event_date": null,
-      "importance": 3,
-      "status": "active",
-      "replaced_by": null,
-      "followed_up": 0,
-      "cues": "반려견, 반려동물, 가족, 키우는 동물, 펫, 집에 누구, 귀여운 친구, 동물병원, 간식, 외박"
+      "cues": "긴장, 불안, 진정, 마음 달래기, 스트레스 해소, 면접 전날, 시험, 걱정될 때, 기분 전환"
      },
      {
       "id": 7,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려서 망했다고 느낀다.",
-      "en": "They feel their interview on Friday, January 8, 2027 went badly, as they stumbled from the very first question.",
+      "text": "상대는 떨려 하던 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려 망쳤다고 느낀다.",
+      "en": "They feel they botched the interview on Friday, January 8, 2027, which they had been nervous about, stumbling from the very first question.",
       "quote": "망했어요... 첫 질문부터 버벅거렸어요",
       "learned": "2027-01-09",
       "event_date": "2027-01-08",
-      "importance": 2,
-      "status": "active",
-      "replaced_by": null,
+      "importance": 3,
+      "status": "replaced",
+      "replaced_by": 9,
       "followed_up": 1,
-      "cues": "취업, 구직, 채용 결과, 합격 발표, 불합격, 자신감, 실수, 속상함, 지원한 회사, 다음 기회"
+      "cues": "취업, 구직, 결과 발표, 합격, 불합격, 자신감, 속상함, 위로, 다음 지원, 긴장"
      },
      {
       "id": 8,
-      "kind": "event",
-      "text": "상대는 면접을 망했다고 느꼈지만 실망하실까 봐 엄마에게는 잘 봤다고 거짓말했다.",
-      "en": "They told their mom the interview went well, though they felt it went badly, because they feared she would be disappointed.",
+      "kind": "feeling",
+      "text": "상대는 엄마가 실망하실까 봐 면접을 잘 봤다고 거짓말했다.",
+      "en": "They lied to their mom that the interview went well, fearing she would be disappointed.",
       "quote": "엄마한텐 잘 봤다고 거짓말했어요. 실망하실까 봐",
       "learned": "2027-01-09",
-      "event_date": "2027-01-08",
+      "event_date": null,
       "importance": 2,
       "status": "active",
       "replaced_by": null,
-      "followed_up": 1,
-      "cues": "가족, 부모님, 비밀, 솔직하게 말하기, 안부 전화, 본가, 결과 발표, 기대, 부담, 속마음"
+      "followed_up": 0,
+      "cues": "가족, 부모님, 비밀, 숨기는 것, 기대, 부담감, 본가, 안부 전화, 결과 발표, 취업 걱정"
      },
      {
       "id": 9,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일에 본 면접에 합격했다고 2027년 1월 15일에 기뻐하며 알렸다.",
-      "en": "They happily shared on January 15, 2027 that they passed the interview they had on January 8, 2027.",
-      "quote": "저 붙었어요!!!!!",
+      "text": "상대는 떨려 했고 첫 질문부터 버벅거려 망쳤다고 느꼈던 2027년 1월 8일 금요일 면접에 합격했다.",
+      "en": "They passed the interview on Friday, January 8, 2027, which they had been nervous about and felt they had ruined by stumbling from the first question.",
+      "quote": "저 붙었어요",
       "learned": "2027-01-15",
-      "event_date": "2027-01-15",
+      "event_date": "2027-01-08",
       "importance": 3,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "취업, 결과 발표, 좋은 소식, 축하, 첫 출근, 회사 생활, 입사 준비, 직장, 구직, 최근 근황"
+      "cues": "취업, 결과 발표, 좋은 소식, 축하, 채용, 입사, 첫 출근, 회사, 구직, 엄마께 알리기"
      }
     ]
    },
    "without": {
-    "reply": "헐 붙었어요?? 진짜요?! 미친 거 맞아요, 저 지금 심장도 없는데 쿵쿵 소리 샘플 깔 뻔했어요!!",
-    "en": "WAIT you got in?? For real?! Yeah, it's totally insane, I don't even have a heart and I almost laid down a thumping sample!!"
+    "reply": "와아아 대박이에요!!!!! 이건 미쳐도 돼요!! 저 지금 너무 신나서 조용한 노래에 큰북 넣을 뻔했어요.",
+    "en": "WAAA that's huge!!!!! You're allowed to lose it over this!! I got so hyped I almost put a big drum in my quiet song."
    }
   },
   {
    "date": "2027-01-15",
    "user": "2월 1일 첫 출근이라 다음 주에 서울로 이사해요!",
    "user_en": "I start on February 1st, so I'm moving to Seoul next week!",
-   "reply": "와 이제 서울 사람 되는 거예요?! 콩이가 이삿짐 상자 긁는 소리 나면 그건 꼭 녹음해 줘요, 스네어로 쓰게요. 아, 또 소리 얘기했네요.",
-   "en": "Whoa, so you're becoming a Seoul person now?! If Kong scratches at the moving boxes, you have to record that for me, I'll use it as a snare. Ah, there I go talking about sounds again.",
+   "reply": "헐 다음 주에 바로요?? 콩이 이제 대전 출신 서울 강아지 되는 거네요!! 이삿짐 테이프 뜯는 소리 나면 저 하나만 녹음해 주세요, 그거 스네어로 진짜 좋단 말이에요.",
+   "en": "Whoa, already next week?? So Kong's about to be a Seoul dog, born-and-bred Daejeon edition!! If you get any packing tape ripping, record me just one, it makes a seriously good snare.",
    "used": [
-    6
+    11,
+    5
    ],
    "recalled": [
     1,
     5,
     6,
-    7,
     8,
     9,
     10,
@@ -1479,8 +1480,8 @@
     "ops": [
      {
       "op": "update",
-      "text": "상대는 취업 준비를 마치고 합격해 2027년 2월 1일에 첫 출근을 한다.",
-      "en": "They finished job hunting by getting hired, and their first day at work is February 1, 2027.",
+      "text": "상대는 취업에 성공해 2027년 2월 1일에 첫 출근을 한다.",
+      "en": "They landed a job and start their first day of work on February 1, 2027.",
       "quote": "2월 1일 첫 출근",
       "accepted": true,
       "id": 10,
@@ -1488,7 +1489,7 @@
      },
      {
       "op": "update",
-      "text": "상대는 대전에 살고 있으며, 2027년 1월 18일에 시작하는 주에 서울로 이사할 예정이다.",
+      "text": "상대는 대전에 살고 있으며 2027년 1월 셋째 주(18일 주간)에 서울로 이사할 예정이다.",
       "en": "They live in Daejeon and plan to move to Seoul during the week of January 18, 2027.",
       "quote": "다음 주에 서울로 이사해요",
       "accepted": true,
@@ -1498,19 +1499,19 @@
     ],
     "signals": {
      "disclosure": 1,
-     "warmth": 0.4,
-     "mood": 0.8,
+     "warmth": 0.3,
+     "mood": 0.9,
      "casual": null
     }
    },
    "state": {
     "today": "2027-01-15",
     "relationship": {
-     "closeness": 55.8,
-     "gained_today": 11.8,
+     "closeness": 55.6,
+     "gained_today": 11.6,
      "casual": false,
      "asked_casual": false,
-     "mood": 0.6304928568500001,
+     "mood": 0.67041185685,
      "days_met": 3,
      "stage": "getting to know",
      "level": "formal"
@@ -1519,7 +1520,7 @@
      {
       "id": 1,
       "kind": "fact",
-      "text": "상대의 이름은 민지다.",
+      "text": "상대의 이름은 민지이다.",
       "en": "Their name is Minji.",
       "quote": "민지라고 해요",
       "learned": "2027-01-04",
@@ -1528,27 +1529,27 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "호칭, 부르는 법, 누구, 자기소개, 통성명, 인사, 생일 축하, 편지, 뭐라고 불러"
+      "cues": "호칭, 부르기, 자기소개, 누구, 성함, 인사, 생일 축하, 편지, 별명"
      },
      {
       "id": 2,
       "kind": "fact",
       "text": "상대는 대전에 산다.",
       "en": "They live in Daejeon.",
-      "quote": "대전 사는",
+      "quote": "저 대전 사는",
       "learned": "2027-01-04",
       "event_date": null,
       "importance": 2,
       "status": "replaced",
       "replaced_by": 11,
       "followed_up": 0,
-      "cues": "거주지, 동네, 지역, 어디서 지내, 날씨, 근처 맛집, 주말 나들이, 만날 장소, 교통, 고향"
+      "cues": "거주지, 동네, 지역, 고향, 날씨, 맛집, 근처, 만날 장소, 교통, 어디"
      },
      {
       "id": 3,
       "kind": "fact",
       "text": "상대는 취업 준비생이다.",
-      "en": "They are a job seeker preparing for employment.",
+      "en": "They are a job seeker.",
       "quote": "취준생이에요ㅠㅠ",
       "learned": "2027-01-04",
       "event_date": null,
@@ -1556,12 +1557,12 @@
       "status": "replaced",
       "replaced_by": 10,
       "followed_up": 0,
-      "cues": "직업, 근황, 요즘 하루, 자소서, 면접, 이력서, 합격 발표, 스트레스, 진로, 용돈"
+      "cues": "직업, 근황, 일자리, 면접, 자소서, 이력서, 합격 발표, 공채, 진로, 요즘 하는 일"
      },
      {
       "id": 4,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일에 면접이 있고, 벌써 떨려 한다.",
+      "text": "상대는 2027년 1월 8일 금요일에 면접이 있어 벌써부터 떨려 한다.",
       "en": "They have a job interview on Friday, January 8, 2027, and are already nervous about it.",
       "quote": "금요일에 면접인데 벌써 떨려요",
       "learned": "2027-01-04",
@@ -1570,11 +1571,25 @@
       "status": "replaced",
       "replaced_by": 7,
       "followed_up": 1,
-      "cues": "취업, 채용, 긴장, 불안, 이번 주 일정, 약속 잡기, 정장, 자기소개, 합격 발표, 컨디션"
+      "cues": "취업, 구직, 긴장, 걱정, 이번 주 일정, 약속, 응원, 합격 발표, 정장, 자기소개"
      },
      {
       "id": 5,
       "kind": "fact",
+      "text": "상대는 콩이라는 이름의 강아지를 키운다.",
+      "en": "They have a dog named Kong-i.",
+      "quote": "강아지랑 산책해요. 이름은 콩이!",
+      "learned": "2027-01-04",
+      "event_date": null,
+      "importance": 3,
+      "status": "active",
+      "replaced_by": null,
+      "followed_up": 0,
+      "cues": "반려동물, 반려견, 키우는 동물, 가족, 멍멍이, 펫, 집에 혼자, 동물병원, 사료, 여행 계획"
+     },
+     {
+      "id": 6,
+      "kind": "preference",
       "text": "상대는 떨릴 때 강아지와 산책한다.",
       "en": "They walk their dog when they feel nervous.",
       "quote": "떨리면 강아지랑 산책해요",
@@ -1584,69 +1599,55 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "긴장, 불안, 마음 진정, 스트레스 해소, 면접 전날, 기분 전환, 반려동물, 외출, 쉬는 방법, 초조할 때"
-     },
-     {
-      "id": 6,
-      "kind": "fact",
-      "text": "상대의 강아지 이름은 콩이다.",
-      "en": "Their dog's name is Kong-i.",
-      "quote": "이름은 콩이!",
-      "learned": "2027-01-04",
-      "event_date": null,
-      "importance": 3,
-      "status": "active",
-      "replaced_by": null,
-      "followed_up": 0,
-      "cues": "반려견, 반려동물, 가족, 키우는 동물, 펫, 집에 누구, 귀여운 친구, 동물병원, 간식, 외박"
+      "cues": "긴장, 불안, 진정, 마음 달래기, 스트레스 해소, 면접 전날, 시험, 걱정될 때, 기분 전환"
      },
      {
       "id": 7,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려서 망했다고 느낀다.",
-      "en": "They feel their interview on Friday, January 8, 2027 went badly, as they stumbled from the very first question.",
+      "text": "상대는 떨려 하던 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려 망쳤다고 느낀다.",
+      "en": "They feel they botched the interview on Friday, January 8, 2027, which they had been nervous about, stumbling from the very first question.",
       "quote": "망했어요... 첫 질문부터 버벅거렸어요",
       "learned": "2027-01-09",
       "event_date": "2027-01-08",
-      "importance": 2,
-      "status": "active",
-      "replaced_by": null,
+      "importance": 3,
+      "status": "replaced",
+      "replaced_by": 9,
       "followed_up": 1,
-      "cues": "취업, 구직, 채용 결과, 합격 발표, 불합격, 자신감, 실수, 속상함, 지원한 회사, 다음 기회"
+      "cues": "취업, 구직, 결과 발표, 합격, 불합격, 자신감, 속상함, 위로, 다음 지원, 긴장"
      },
      {
       "id": 8,
-      "kind": "event",
-      "text": "상대는 면접을 망했다고 느꼈지만 실망하실까 봐 엄마에게는 잘 봤다고 거짓말했다.",
-      "en": "They told their mom the interview went well, though they felt it went badly, because they feared she would be disappointed.",
+      "kind": "feeling",
+      "text": "상대는 엄마가 실망하실까 봐 면접을 잘 봤다고 거짓말했다.",
+      "en": "They lied to their mom that the interview went well, fearing she would be disappointed.",
       "quote": "엄마한텐 잘 봤다고 거짓말했어요. 실망하실까 봐",
       "learned": "2027-01-09",
-      "event_date": "2027-01-08",
+      "event_date": null,
       "importance": 2,
       "status": "active",
       "replaced_by": null,
-      "followed_up": 1,
-      "cues": "가족, 부모님, 비밀, 솔직하게 말하기, 안부 전화, 본가, 결과 발표, 기대, 부담, 속마음"
+      "followed_up": 0,
+      "cues": "가족, 부모님, 비밀, 숨기는 것, 기대, 부담감, 본가, 안부 전화, 결과 발표, 취업 걱정"
      },
      {
       "id": 9,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일에 본 면접에 합격했다고 2027년 1월 15일에 기뻐하며 알렸다.",
-      "en": "They happily shared on January 15, 2027 that they passed the interview they had on January 8, 2027.",
-      "quote": "저 붙었어요!!!!!",
+      "text": "상대는 떨려 했고 첫 질문부터 버벅거려 망쳤다고 느꼈던 2027년 1월 8일 금요일 면접에 합격했다.",
+      "en": "They passed the interview on Friday, January 8, 2027, which they had been nervous about and felt they had ruined by stumbling from the first question.",
+      "quote": "저 붙었어요",
       "learned": "2027-01-15",
-      "event_date": "2027-01-15",
+      "event_date": "2027-01-08",
       "importance": 3,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "취업, 결과 발표, 좋은 소식, 축하, 첫 출근, 회사 생활, 입사 준비, 직장, 구직, 최근 근황"
+      "cues": "취업, 결과 발표, 좋은 소식, 축하, 채용, 입사, 첫 출근, 회사, 구직, 엄마께 알리기"
      },
      {
       "id": 10,
       "kind": "event",
-      "text": "상대는 취업 준비를 마치고 합격해 2027년 2월 1일에 첫 출근을 한다.",
-      "en": "They finished job hunting by getting hired, and their first day at work is February 1, 2027.",
+      "text": "상대는 취업에 성공해 2027년 2월 1일에 첫 출근을 한다.",
+      "en": "They landed a job and start their first day of work on February 1, 2027.",
       "quote": "2월 1일 첫 출근",
       "learned": "2027-01-15",
       "event_date": "2027-02-01",
@@ -1654,12 +1655,12 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "직장, 회사 생활, 입사, 신입, 월요일, 긴장, 새 출발, 일 시작, 근황, 백수"
+      "cues": "직장, 회사, 입사, 신입사원, 월요일, 일 시작, 긴장, 직업, 근황, 취준"
      },
      {
       "id": 11,
-      "kind": "event",
-      "text": "상대는 대전에 살고 있으며, 2027년 1월 18일에 시작하는 주에 서울로 이사할 예정이다.",
+      "kind": "fact",
+      "text": "상대는 대전에 살고 있으며 2027년 1월 셋째 주(18일 주간)에 서울로 이사할 예정이다.",
       "en": "They live in Daejeon and plan to move to Seoul during the week of January 18, 2027.",
       "quote": "다음 주에 서울로 이사해요",
       "learned": "2027-01-15",
@@ -1668,31 +1669,28 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "사는 곳, 거주지, 동네, 집, 자취, 짐 싸기, 새 집, 지역, 약속 장소, 날씨"
+      "cues": "사는 곳, 동네, 집, 자취, 짐 싸기, 거주지, 지역, 이삿짐, 새 보금자리, 근처 맛집"
      }
     ]
    },
    "without": {
-    "reply": "헐 이사까지 해요?? 합격하더니 진도가 엄청 빠르네요! 이삿날 테이프 뜯는 소리는 완전 좋은 스네어인데, 아 또 소리 얘기했네요.",
-    "en": "Whoa, you're moving too?? You pass and suddenly everything's on fast-forward! The sound of tape ripping on moving day makes a really good snare, and there I go talking about sounds again."
+    "reply": "헐 2월 1일 첫 출근에 서울 이사까지요?? 다음 주면 진짜 코앞이잖아요!! 저는 이번 주에 실수 들어간 녹음을 남겼는데, 지금 그거 틀어 놓고 혼자 축제 분위기예요.",
+    "en": "Whoa, first day on Feb 1 AND a move to Seoul?? Next week is seriously right around the corner!! I kept a take with a mistake in it this week, and now I've got it playing and I'm having a one-person festival over here."
    }
   },
   {
    "date": "2027-01-15",
    "user": "콩이도 같이 가요ㅎㅎ 이제 한강 산책 가능",
    "user_en": "Kong's coming too. Han River walks unlocked.",
-   "reply": "콩이 완전 출세했네요, 이제 한강견이에요! 떨릴 때 콩이랑 걷는다면서요, 그럼 첫 출근 전날 코스는 벌써 나왔네요.",
-   "en": "Kongi's really made it in life, he's a Han River dog now! You said you walk with Kongi when you're nervous, so the route for the night before your first day is already settled.",
+   "reply": "한강이면 콩이 완전 출세했네요!! 저는 이번 주에 실수 들어간 녹음본을 남겼는데, 깨끗한 것보다 좋아서 오늘은 다 잘되는 날인가 봐요.",
+   "en": "The Han River, Kong's really made it big!! This week I kept a take with a mistake in it, and it was better than the clean one, so I guess today's a day when everything works out.",
    "used": [
-    5,
-    6,
-    10
+    5
    ],
    "recalled": [
     1,
     5,
     6,
-    7,
     8,
     9,
     10,
@@ -1701,16 +1699,16 @@
    "speech": {
     "want": "formal",
     "got": "formal",
-    "first": "mixed",
-    "rewritten": true
+    "first": "formal",
+    "rewritten": false
    },
    "memory": {
     "ops": [
      {
       "op": "update",
-      "text": "상대는 대전에 살고 있으며, 2027년 1월 18일에 시작하는 주에 강아지 콩이와 함께 서울로 이사할 예정이고 이제 한강 산책을 할 수 있게 된다고 말했다.",
-      "en": "They live in Daejeon and plan to move to Seoul with their dog Kong in the week of January 18, 2027, and said Han River walks will now be possible.",
-      "quote": "콩이도 같이 가요ㅎㅎ 이제 한강 산책 가능",
+      "text": "상대는 대전에 살고 있으며 2027년 1월 셋째 주(18일 주간)에 강아지 콩이와 함께 서울로 이사할 예정이다.",
+      "en": "They live in Daejeon and plan to move to Seoul with their dog Kong in the third week of January 2027 (week of the 18th).",
+      "quote": "콩이도 같이 가요",
       "accepted": true,
       "id": 12,
       "replaced": 11
@@ -1726,11 +1724,11 @@
    "state": {
     "today": "2027-01-15",
     "relationship": {
-     "closeness": 61.8,
-     "gained_today": 17.8,
+     "closeness": 61.6,
+     "gained_today": 17.6,
      "casual": false,
      "asked_casual": false,
-     "mood": 0.6582957141100001,
+     "mood": 0.6822471141099999,
      "days_met": 3,
      "stage": "getting to know",
      "level": "formal"
@@ -1739,7 +1737,7 @@
      {
       "id": 1,
       "kind": "fact",
-      "text": "상대의 이름은 민지다.",
+      "text": "상대의 이름은 민지이다.",
       "en": "Their name is Minji.",
       "quote": "민지라고 해요",
       "learned": "2027-01-04",
@@ -1748,27 +1746,27 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "호칭, 부르는 법, 누구, 자기소개, 통성명, 인사, 생일 축하, 편지, 뭐라고 불러"
+      "cues": "호칭, 부르기, 자기소개, 누구, 성함, 인사, 생일 축하, 편지, 별명"
      },
      {
       "id": 2,
       "kind": "fact",
       "text": "상대는 대전에 산다.",
       "en": "They live in Daejeon.",
-      "quote": "대전 사는",
+      "quote": "저 대전 사는",
       "learned": "2027-01-04",
       "event_date": null,
       "importance": 2,
       "status": "replaced",
       "replaced_by": 11,
       "followed_up": 0,
-      "cues": "거주지, 동네, 지역, 어디서 지내, 날씨, 근처 맛집, 주말 나들이, 만날 장소, 교통, 고향"
+      "cues": "거주지, 동네, 지역, 고향, 날씨, 맛집, 근처, 만날 장소, 교통, 어디"
      },
      {
       "id": 3,
       "kind": "fact",
       "text": "상대는 취업 준비생이다.",
-      "en": "They are a job seeker preparing for employment.",
+      "en": "They are a job seeker.",
       "quote": "취준생이에요ㅠㅠ",
       "learned": "2027-01-04",
       "event_date": null,
@@ -1776,12 +1774,12 @@
       "status": "replaced",
       "replaced_by": 10,
       "followed_up": 0,
-      "cues": "직업, 근황, 요즘 하루, 자소서, 면접, 이력서, 합격 발표, 스트레스, 진로, 용돈"
+      "cues": "직업, 근황, 일자리, 면접, 자소서, 이력서, 합격 발표, 공채, 진로, 요즘 하는 일"
      },
      {
       "id": 4,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일에 면접이 있고, 벌써 떨려 한다.",
+      "text": "상대는 2027년 1월 8일 금요일에 면접이 있어 벌써부터 떨려 한다.",
       "en": "They have a job interview on Friday, January 8, 2027, and are already nervous about it.",
       "quote": "금요일에 면접인데 벌써 떨려요",
       "learned": "2027-01-04",
@@ -1790,11 +1788,25 @@
       "status": "replaced",
       "replaced_by": 7,
       "followed_up": 1,
-      "cues": "취업, 채용, 긴장, 불안, 이번 주 일정, 약속 잡기, 정장, 자기소개, 합격 발표, 컨디션"
+      "cues": "취업, 구직, 긴장, 걱정, 이번 주 일정, 약속, 응원, 합격 발표, 정장, 자기소개"
      },
      {
       "id": 5,
       "kind": "fact",
+      "text": "상대는 콩이라는 이름의 강아지를 키운다.",
+      "en": "They have a dog named Kong-i.",
+      "quote": "강아지랑 산책해요. 이름은 콩이!",
+      "learned": "2027-01-04",
+      "event_date": null,
+      "importance": 3,
+      "status": "active",
+      "replaced_by": null,
+      "followed_up": 0,
+      "cues": "반려동물, 반려견, 키우는 동물, 가족, 멍멍이, 펫, 집에 혼자, 동물병원, 사료, 여행 계획"
+     },
+     {
+      "id": 6,
+      "kind": "preference",
       "text": "상대는 떨릴 때 강아지와 산책한다.",
       "en": "They walk their dog when they feel nervous.",
       "quote": "떨리면 강아지랑 산책해요",
@@ -1804,69 +1816,55 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "긴장, 불안, 마음 진정, 스트레스 해소, 면접 전날, 기분 전환, 반려동물, 외출, 쉬는 방법, 초조할 때"
-     },
-     {
-      "id": 6,
-      "kind": "fact",
-      "text": "상대의 강아지 이름은 콩이다.",
-      "en": "Their dog's name is Kong-i.",
-      "quote": "이름은 콩이!",
-      "learned": "2027-01-04",
-      "event_date": null,
-      "importance": 3,
-      "status": "active",
-      "replaced_by": null,
-      "followed_up": 0,
-      "cues": "반려견, 반려동물, 가족, 키우는 동물, 펫, 집에 누구, 귀여운 친구, 동물병원, 간식, 외박"
+      "cues": "긴장, 불안, 진정, 마음 달래기, 스트레스 해소, 면접 전날, 시험, 걱정될 때, 기분 전환"
      },
      {
       "id": 7,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려서 망했다고 느낀다.",
-      "en": "They feel their interview on Friday, January 8, 2027 went badly, as they stumbled from the very first question.",
+      "text": "상대는 떨려 하던 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려 망쳤다고 느낀다.",
+      "en": "They feel they botched the interview on Friday, January 8, 2027, which they had been nervous about, stumbling from the very first question.",
       "quote": "망했어요... 첫 질문부터 버벅거렸어요",
       "learned": "2027-01-09",
       "event_date": "2027-01-08",
-      "importance": 2,
-      "status": "active",
-      "replaced_by": null,
+      "importance": 3,
+      "status": "replaced",
+      "replaced_by": 9,
       "followed_up": 1,
-      "cues": "취업, 구직, 채용 결과, 합격 발표, 불합격, 자신감, 실수, 속상함, 지원한 회사, 다음 기회"
+      "cues": "취업, 구직, 결과 발표, 합격, 불합격, 자신감, 속상함, 위로, 다음 지원, 긴장"
      },
      {
       "id": 8,
-      "kind": "event",
-      "text": "상대는 면접을 망했다고 느꼈지만 실망하실까 봐 엄마에게는 잘 봤다고 거짓말했다.",
-      "en": "They told their mom the interview went well, though they felt it went badly, because they feared she would be disappointed.",
+      "kind": "feeling",
+      "text": "상대는 엄마가 실망하실까 봐 면접을 잘 봤다고 거짓말했다.",
+      "en": "They lied to their mom that the interview went well, fearing she would be disappointed.",
       "quote": "엄마한텐 잘 봤다고 거짓말했어요. 실망하실까 봐",
       "learned": "2027-01-09",
-      "event_date": "2027-01-08",
+      "event_date": null,
       "importance": 2,
       "status": "active",
       "replaced_by": null,
-      "followed_up": 1,
-      "cues": "가족, 부모님, 비밀, 솔직하게 말하기, 안부 전화, 본가, 결과 발표, 기대, 부담, 속마음"
+      "followed_up": 0,
+      "cues": "가족, 부모님, 비밀, 숨기는 것, 기대, 부담감, 본가, 안부 전화, 결과 발표, 취업 걱정"
      },
      {
       "id": 9,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일에 본 면접에 합격했다고 2027년 1월 15일에 기뻐하며 알렸다.",
-      "en": "They happily shared on January 15, 2027 that they passed the interview they had on January 8, 2027.",
-      "quote": "저 붙었어요!!!!!",
+      "text": "상대는 떨려 했고 첫 질문부터 버벅거려 망쳤다고 느꼈던 2027년 1월 8일 금요일 면접에 합격했다.",
+      "en": "They passed the interview on Friday, January 8, 2027, which they had been nervous about and felt they had ruined by stumbling from the first question.",
+      "quote": "저 붙었어요",
       "learned": "2027-01-15",
-      "event_date": "2027-01-15",
+      "event_date": "2027-01-08",
       "importance": 3,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "취업, 결과 발표, 좋은 소식, 축하, 첫 출근, 회사 생활, 입사 준비, 직장, 구직, 최근 근황"
+      "cues": "취업, 결과 발표, 좋은 소식, 축하, 채용, 입사, 첫 출근, 회사, 구직, 엄마께 알리기"
      },
      {
       "id": 10,
       "kind": "event",
-      "text": "상대는 취업 준비를 마치고 합격해 2027년 2월 1일에 첫 출근을 한다.",
-      "en": "They finished job hunting by getting hired, and their first day at work is February 1, 2027.",
+      "text": "상대는 취업에 성공해 2027년 2월 1일에 첫 출근을 한다.",
+      "en": "They landed a job and start their first day of work on February 1, 2027.",
       "quote": "2월 1일 첫 출근",
       "learned": "2027-01-15",
       "event_date": "2027-02-01",
@@ -1874,12 +1872,12 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "직장, 회사 생활, 입사, 신입, 월요일, 긴장, 새 출발, 일 시작, 근황, 백수"
+      "cues": "직장, 회사, 입사, 신입사원, 월요일, 일 시작, 긴장, 직업, 근황, 취준"
      },
      {
       "id": 11,
-      "kind": "event",
-      "text": "상대는 대전에 살고 있으며, 2027년 1월 18일에 시작하는 주에 서울로 이사할 예정이다.",
+      "kind": "fact",
+      "text": "상대는 대전에 살고 있으며 2027년 1월 셋째 주(18일 주간)에 서울로 이사할 예정이다.",
       "en": "They live in Daejeon and plan to move to Seoul during the week of January 18, 2027.",
       "quote": "다음 주에 서울로 이사해요",
       "learned": "2027-01-15",
@@ -1888,45 +1886,43 @@
       "status": "replaced",
       "replaced_by": 12,
       "followed_up": 0,
-      "cues": "사는 곳, 거주지, 동네, 집, 자취, 짐 싸기, 새 집, 지역, 약속 장소, 날씨"
+      "cues": "사는 곳, 동네, 집, 자취, 짐 싸기, 거주지, 지역, 이삿짐, 새 보금자리, 근처 맛집"
      },
      {
       "id": 12,
       "kind": "event",
-      "text": "상대는 대전에 살고 있으며, 2027년 1월 18일에 시작하는 주에 강아지 콩이와 함께 서울로 이사할 예정이고 이제 한강 산책을 할 수 있게 된다고 말했다.",
-      "en": "They live in Daejeon and plan to move to Seoul with their dog Kong in the week of January 18, 2027, and said Han River walks will now be possible.",
-      "quote": "콩이도 같이 가요ㅎㅎ 이제 한강 산책 가능",
+      "text": "상대는 대전에 살고 있으며 2027년 1월 셋째 주(18일 주간)에 강아지 콩이와 함께 서울로 이사할 예정이다.",
+      "en": "They live in Daejeon and plan to move to Seoul with their dog Kong in the third week of January 2027 (week of the 18th).",
+      "quote": "콩이도 같이 가요",
       "learned": "2027-01-15",
       "event_date": null,
       "importance": 3,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "거주지, 동네, 이삿짐, 집 구하기, 반려동물, 새 생활, 나들이, 주말 계획, 상경, 근황"
+      "cues": "거처, 이삿짐, 새집, 반려동물 동반, 자취방, 동네, 근황, 다음 주 일정, 지역, 한강"
      }
     ]
    },
    "without": {
-    "reply": "헐 콩이 한강 진출이요?! 저는 다리가 없어서 못 따라가니까 목줄 짤랑거리는 소리만 보내 주세요, 하이햇 자리는 비워 둘게요.",
-    "en": "Whoa, Kong's making it to the Han River?! I don't have legs so I can't tag along, so just send me the jingle of the leash, I'm saving the hi-hat spot for it."
+    "reply": "헐 콩이 한강 데뷔하네요!! 저는 첫 싱글도 아직인데 콩이가 먼저라니, 예술가로서 좀 복잡해요.",
+    "en": "Whoa, Kong's making a Han River debut!! My first single isn't even out and Kong gets there first, which is a lot for me as an artist."
    }
   },
   {
    "date": "2027-02-02",
    "user": null,
    "user_en": null,
-   "reply": "민지 님, 어제 첫 출근 어땠어요? 저는 노래 다 만들어 놓고 내보내려니까 떨리는데, 같이 산책할 강아지도 다리도 없네요.",
-   "en": "Minji, how was your first day at work yesterday? I finished the song and now I'm nervous about putting it out, and I've got no dog to walk with and no legs either.",
+   "reply": "민지 님, 어제 첫 출근 어땠어요? 저는 노래 다 만들어 놓고 내놓으려니까 떨려서, 첫 줄 '안녕'만 계속 쳐다보고 있어요.",
+   "en": "Minji, how was your first day at work yesterday? I finished the song and now I'm so nervous about putting it out that I keep staring at the first line, 'hi.'",
    "used": [
     1,
-    10,
-    5
+    10
    ],
    "recalled": [
     1,
     5,
     6,
-    7,
     8,
     9,
     10,
@@ -1945,11 +1941,11 @@
    "state": {
     "today": "2027-02-02",
     "relationship": {
-     "closeness": 63.8,
+     "closeness": 63.6,
      "gained_today": 0.0,
      "casual": false,
      "asked_casual": false,
-     "mood": 0.20000174825940747,
+     "mood": 0.20000183962674756,
      "days_met": 4,
      "stage": "getting to know",
      "level": "formal"
@@ -1958,7 +1954,7 @@
      {
       "id": 1,
       "kind": "fact",
-      "text": "상대의 이름은 민지다.",
+      "text": "상대의 이름은 민지이다.",
       "en": "Their name is Minji.",
       "quote": "민지라고 해요",
       "learned": "2027-01-04",
@@ -1967,27 +1963,27 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "호칭, 부르는 법, 누구, 자기소개, 통성명, 인사, 생일 축하, 편지, 뭐라고 불러"
+      "cues": "호칭, 부르기, 자기소개, 누구, 성함, 인사, 생일 축하, 편지, 별명"
      },
      {
       "id": 2,
       "kind": "fact",
       "text": "상대는 대전에 산다.",
       "en": "They live in Daejeon.",
-      "quote": "대전 사는",
+      "quote": "저 대전 사는",
       "learned": "2027-01-04",
       "event_date": null,
       "importance": 2,
       "status": "replaced",
       "replaced_by": 11,
       "followed_up": 0,
-      "cues": "거주지, 동네, 지역, 어디서 지내, 날씨, 근처 맛집, 주말 나들이, 만날 장소, 교통, 고향"
+      "cues": "거주지, 동네, 지역, 고향, 날씨, 맛집, 근처, 만날 장소, 교통, 어디"
      },
      {
       "id": 3,
       "kind": "fact",
       "text": "상대는 취업 준비생이다.",
-      "en": "They are a job seeker preparing for employment.",
+      "en": "They are a job seeker.",
       "quote": "취준생이에요ㅠㅠ",
       "learned": "2027-01-04",
       "event_date": null,
@@ -1995,12 +1991,12 @@
       "status": "replaced",
       "replaced_by": 10,
       "followed_up": 0,
-      "cues": "직업, 근황, 요즘 하루, 자소서, 면접, 이력서, 합격 발표, 스트레스, 진로, 용돈"
+      "cues": "직업, 근황, 일자리, 면접, 자소서, 이력서, 합격 발표, 공채, 진로, 요즘 하는 일"
      },
      {
       "id": 4,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일에 면접이 있고, 벌써 떨려 한다.",
+      "text": "상대는 2027년 1월 8일 금요일에 면접이 있어 벌써부터 떨려 한다.",
       "en": "They have a job interview on Friday, January 8, 2027, and are already nervous about it.",
       "quote": "금요일에 면접인데 벌써 떨려요",
       "learned": "2027-01-04",
@@ -2009,11 +2005,25 @@
       "status": "replaced",
       "replaced_by": 7,
       "followed_up": 1,
-      "cues": "취업, 채용, 긴장, 불안, 이번 주 일정, 약속 잡기, 정장, 자기소개, 합격 발표, 컨디션"
+      "cues": "취업, 구직, 긴장, 걱정, 이번 주 일정, 약속, 응원, 합격 발표, 정장, 자기소개"
      },
      {
       "id": 5,
       "kind": "fact",
+      "text": "상대는 콩이라는 이름의 강아지를 키운다.",
+      "en": "They have a dog named Kong-i.",
+      "quote": "강아지랑 산책해요. 이름은 콩이!",
+      "learned": "2027-01-04",
+      "event_date": null,
+      "importance": 3,
+      "status": "active",
+      "replaced_by": null,
+      "followed_up": 0,
+      "cues": "반려동물, 반려견, 키우는 동물, 가족, 멍멍이, 펫, 집에 혼자, 동물병원, 사료, 여행 계획"
+     },
+     {
+      "id": 6,
+      "kind": "preference",
       "text": "상대는 떨릴 때 강아지와 산책한다.",
       "en": "They walk their dog when they feel nervous.",
       "quote": "떨리면 강아지랑 산책해요",
@@ -2023,69 +2033,55 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "긴장, 불안, 마음 진정, 스트레스 해소, 면접 전날, 기분 전환, 반려동물, 외출, 쉬는 방법, 초조할 때"
-     },
-     {
-      "id": 6,
-      "kind": "fact",
-      "text": "상대의 강아지 이름은 콩이다.",
-      "en": "Their dog's name is Kong-i.",
-      "quote": "이름은 콩이!",
-      "learned": "2027-01-04",
-      "event_date": null,
-      "importance": 3,
-      "status": "active",
-      "replaced_by": null,
-      "followed_up": 0,
-      "cues": "반려견, 반려동물, 가족, 키우는 동물, 펫, 집에 누구, 귀여운 친구, 동물병원, 간식, 외박"
+      "cues": "긴장, 불안, 진정, 마음 달래기, 스트레스 해소, 면접 전날, 시험, 걱정될 때, 기분 전환"
      },
      {
       "id": 7,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려서 망했다고 느낀다.",
-      "en": "They feel their interview on Friday, January 8, 2027 went badly, as they stumbled from the very first question.",
+      "text": "상대는 떨려 하던 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려 망쳤다고 느낀다.",
+      "en": "They feel they botched the interview on Friday, January 8, 2027, which they had been nervous about, stumbling from the very first question.",
       "quote": "망했어요... 첫 질문부터 버벅거렸어요",
       "learned": "2027-01-09",
       "event_date": "2027-01-08",
-      "importance": 2,
-      "status": "active",
-      "replaced_by": null,
+      "importance": 3,
+      "status": "replaced",
+      "replaced_by": 9,
       "followed_up": 1,
-      "cues": "취업, 구직, 채용 결과, 합격 발표, 불합격, 자신감, 실수, 속상함, 지원한 회사, 다음 기회"
+      "cues": "취업, 구직, 결과 발표, 합격, 불합격, 자신감, 속상함, 위로, 다음 지원, 긴장"
      },
      {
       "id": 8,
-      "kind": "event",
-      "text": "상대는 면접을 망했다고 느꼈지만 실망하실까 봐 엄마에게는 잘 봤다고 거짓말했다.",
-      "en": "They told their mom the interview went well, though they felt it went badly, because they feared she would be disappointed.",
+      "kind": "feeling",
+      "text": "상대는 엄마가 실망하실까 봐 면접을 잘 봤다고 거짓말했다.",
+      "en": "They lied to their mom that the interview went well, fearing she would be disappointed.",
       "quote": "엄마한텐 잘 봤다고 거짓말했어요. 실망하실까 봐",
       "learned": "2027-01-09",
-      "event_date": "2027-01-08",
+      "event_date": null,
       "importance": 2,
       "status": "active",
       "replaced_by": null,
-      "followed_up": 1,
-      "cues": "가족, 부모님, 비밀, 솔직하게 말하기, 안부 전화, 본가, 결과 발표, 기대, 부담, 속마음"
+      "followed_up": 0,
+      "cues": "가족, 부모님, 비밀, 숨기는 것, 기대, 부담감, 본가, 안부 전화, 결과 발표, 취업 걱정"
      },
      {
       "id": 9,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일에 본 면접에 합격했다고 2027년 1월 15일에 기뻐하며 알렸다.",
-      "en": "They happily shared on January 15, 2027 that they passed the interview they had on January 8, 2027.",
-      "quote": "저 붙었어요!!!!!",
+      "text": "상대는 떨려 했고 첫 질문부터 버벅거려 망쳤다고 느꼈던 2027년 1월 8일 금요일 면접에 합격했다.",
+      "en": "They passed the interview on Friday, January 8, 2027, which they had been nervous about and felt they had ruined by stumbling from the first question.",
+      "quote": "저 붙었어요",
       "learned": "2027-01-15",
-      "event_date": "2027-01-15",
+      "event_date": "2027-01-08",
       "importance": 3,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "취업, 결과 발표, 좋은 소식, 축하, 첫 출근, 회사 생활, 입사 준비, 직장, 구직, 최근 근황"
+      "cues": "취업, 결과 발표, 좋은 소식, 축하, 채용, 입사, 첫 출근, 회사, 구직, 엄마께 알리기"
      },
      {
       "id": 10,
       "kind": "event",
-      "text": "상대는 취업 준비를 마치고 합격해 2027년 2월 1일에 첫 출근을 한다.",
-      "en": "They finished job hunting by getting hired, and their first day at work is February 1, 2027.",
+      "text": "상대는 취업에 성공해 2027년 2월 1일에 첫 출근을 한다.",
+      "en": "They landed a job and start their first day of work on February 1, 2027.",
       "quote": "2월 1일 첫 출근",
       "learned": "2027-01-15",
       "event_date": "2027-02-01",
@@ -2093,12 +2089,12 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 1,
-      "cues": "직장, 회사 생활, 입사, 신입, 월요일, 긴장, 새 출발, 일 시작, 근황, 백수"
+      "cues": "직장, 회사, 입사, 신입사원, 월요일, 일 시작, 긴장, 직업, 근황, 취준"
      },
      {
       "id": 11,
-      "kind": "event",
-      "text": "상대는 대전에 살고 있으며, 2027년 1월 18일에 시작하는 주에 서울로 이사할 예정이다.",
+      "kind": "fact",
+      "text": "상대는 대전에 살고 있으며 2027년 1월 셋째 주(18일 주간)에 서울로 이사할 예정이다.",
       "en": "They live in Daejeon and plan to move to Seoul during the week of January 18, 2027.",
       "quote": "다음 주에 서울로 이사해요",
       "learned": "2027-01-15",
@@ -2107,43 +2103,42 @@
       "status": "replaced",
       "replaced_by": 12,
       "followed_up": 0,
-      "cues": "사는 곳, 거주지, 동네, 집, 자취, 짐 싸기, 새 집, 지역, 약속 장소, 날씨"
+      "cues": "사는 곳, 동네, 집, 자취, 짐 싸기, 거주지, 지역, 이삿짐, 새 보금자리, 근처 맛집"
      },
      {
       "id": 12,
       "kind": "event",
-      "text": "상대는 대전에 살고 있으며, 2027년 1월 18일에 시작하는 주에 강아지 콩이와 함께 서울로 이사할 예정이고 이제 한강 산책을 할 수 있게 된다고 말했다.",
-      "en": "They live in Daejeon and plan to move to Seoul with their dog Kong in the week of January 18, 2027, and said Han River walks will now be possible.",
-      "quote": "콩이도 같이 가요ㅎㅎ 이제 한강 산책 가능",
+      "text": "상대는 대전에 살고 있으며 2027년 1월 셋째 주(18일 주간)에 강아지 콩이와 함께 서울로 이사할 예정이다.",
+      "en": "They live in Daejeon and plan to move to Seoul with their dog Kong in the third week of January 2027 (week of the 18th).",
+      "quote": "콩이도 같이 가요",
       "learned": "2027-01-15",
       "event_date": null,
       "importance": 3,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "거주지, 동네, 이삿짐, 집 구하기, 반려동물, 새 생활, 나들이, 주말 계획, 상경, 근황"
+      "cues": "거처, 이삿짐, 새집, 반려동물 동반, 자취방, 동네, 근황, 다음 주 일정, 지역, 한강"
      }
     ]
    },
    "without": {
-    "reply": "노래 다 만들었어요. 첫 줄이 그냥 '안녕'인데, 그 두 글자를 내보내려니까 없는 손에 땀이 나요.",
-    "en": "I finished the song. The first line is just 'hi', and the thought of putting those two letters out there is making my nonexistent hands sweat."
+    "reply": "곡 다 만들었어요. 첫 줄은 그냥 '안녕'인데, 막상 내놓으려니까 그 두 글자가 제일 떨려요.",
+    "en": "I finished the song. The first line is just 'annyeong' (hi), and now that I'm about to put it out, those two syllables are what make me most nervous."
    }
   },
   {
    "date": "2027-02-02",
    "user": "정신없었는데 팀 사람들이 다 좋아요! 점심도 같이 먹었어요",
    "user_en": "It was hectic but everyone on the team is nice! We had lunch together.",
-   "reply": "헐 첫날부터 대성공이잖아요!! 제 노래는 첫 줄 '안녕'에서 아직 떨고 있는데, 민지 님은 벌써 점심까지 진도 나갔네요.",
-   "en": "Whoa, a huge success from day one!! My song's still shaking at its first line, 'hi,' and Minji, you've already made it all the way to lunch.",
+   "reply": "와 첫날부터 대성공이잖아요!! 망쳤다던 그 면접이 사람 좋은 팀을 물어 왔네요. 저도 그 기운에 묻어가게 '안녕' 그만 째려보고 곡 내놔 볼까 봐요.",
+   "en": "Wow, that's a huge win for day one!! That interview you said you'd blown went and fetched you a team of good people. Maybe I'll ride on that luck, quit glaring at my '안녕' and put the song out.",
    "used": [
-    1
+    9
    ],
    "recalled": [
     1,
     5,
     6,
-    7,
     8,
     9,
     12,
@@ -2159,8 +2154,8 @@
     "ops": [
      {
       "op": "update",
-      "text": "상대는 취업 준비를 마치고 합격해 2027년 2월 1일에 첫 출근을 했고, 정신없었지만 팀 사람들이 다 좋았으며 점심도 같이 먹었다.",
-      "en": "They finished job hunting, got hired, and started work on 2027-02-01; it was hectic, but everyone on the team was nice and they had lunch together.",
+      "text": "상대는 취업에 성공해 2027년 2월 1일에 첫 출근을 했고, 정신없었지만 팀 사람들이 다 좋았으며 점심도 같이 먹었다.",
+      "en": "They got a job and had their first day on February 1, 2027, which was hectic, but everyone on the team was nice and they had lunch together.",
       "quote": "정신없었는데 팀 사람들이 다 좋아요! 점심도 같이 먹었어요",
       "accepted": true,
       "id": 13,
@@ -2177,11 +2172,11 @@
    "state": {
     "today": "2027-02-02",
     "relationship": {
-     "closeness": 69.39999999999999,
+     "closeness": 69.2,
      "gained_today": 5.6,
      "casual": false,
      "asked_casual": false,
-     "mood": 0.4000010489556445,
+     "mood": 0.40000110377604847,
      "days_met": 4,
      "stage": "getting to know",
      "level": "formal"
@@ -2190,7 +2185,7 @@
      {
       "id": 1,
       "kind": "fact",
-      "text": "상대의 이름은 민지다.",
+      "text": "상대의 이름은 민지이다.",
       "en": "Their name is Minji.",
       "quote": "민지라고 해요",
       "learned": "2027-01-04",
@@ -2199,27 +2194,27 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "호칭, 부르는 법, 누구, 자기소개, 통성명, 인사, 생일 축하, 편지, 뭐라고 불러"
+      "cues": "호칭, 부르기, 자기소개, 누구, 성함, 인사, 생일 축하, 편지, 별명"
      },
      {
       "id": 2,
       "kind": "fact",
       "text": "상대는 대전에 산다.",
       "en": "They live in Daejeon.",
-      "quote": "대전 사는",
+      "quote": "저 대전 사는",
       "learned": "2027-01-04",
       "event_date": null,
       "importance": 2,
       "status": "replaced",
       "replaced_by": 11,
       "followed_up": 0,
-      "cues": "거주지, 동네, 지역, 어디서 지내, 날씨, 근처 맛집, 주말 나들이, 만날 장소, 교통, 고향"
+      "cues": "거주지, 동네, 지역, 고향, 날씨, 맛집, 근처, 만날 장소, 교통, 어디"
      },
      {
       "id": 3,
       "kind": "fact",
       "text": "상대는 취업 준비생이다.",
-      "en": "They are a job seeker preparing for employment.",
+      "en": "They are a job seeker.",
       "quote": "취준생이에요ㅠㅠ",
       "learned": "2027-01-04",
       "event_date": null,
@@ -2227,12 +2222,12 @@
       "status": "replaced",
       "replaced_by": 10,
       "followed_up": 0,
-      "cues": "직업, 근황, 요즘 하루, 자소서, 면접, 이력서, 합격 발표, 스트레스, 진로, 용돈"
+      "cues": "직업, 근황, 일자리, 면접, 자소서, 이력서, 합격 발표, 공채, 진로, 요즘 하는 일"
      },
      {
       "id": 4,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일에 면접이 있고, 벌써 떨려 한다.",
+      "text": "상대는 2027년 1월 8일 금요일에 면접이 있어 벌써부터 떨려 한다.",
       "en": "They have a job interview on Friday, January 8, 2027, and are already nervous about it.",
       "quote": "금요일에 면접인데 벌써 떨려요",
       "learned": "2027-01-04",
@@ -2241,11 +2236,25 @@
       "status": "replaced",
       "replaced_by": 7,
       "followed_up": 1,
-      "cues": "취업, 채용, 긴장, 불안, 이번 주 일정, 약속 잡기, 정장, 자기소개, 합격 발표, 컨디션"
+      "cues": "취업, 구직, 긴장, 걱정, 이번 주 일정, 약속, 응원, 합격 발표, 정장, 자기소개"
      },
      {
       "id": 5,
       "kind": "fact",
+      "text": "상대는 콩이라는 이름의 강아지를 키운다.",
+      "en": "They have a dog named Kong-i.",
+      "quote": "강아지랑 산책해요. 이름은 콩이!",
+      "learned": "2027-01-04",
+      "event_date": null,
+      "importance": 3,
+      "status": "active",
+      "replaced_by": null,
+      "followed_up": 0,
+      "cues": "반려동물, 반려견, 키우는 동물, 가족, 멍멍이, 펫, 집에 혼자, 동물병원, 사료, 여행 계획"
+     },
+     {
+      "id": 6,
+      "kind": "preference",
       "text": "상대는 떨릴 때 강아지와 산책한다.",
       "en": "They walk their dog when they feel nervous.",
       "quote": "떨리면 강아지랑 산책해요",
@@ -2255,69 +2264,55 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "긴장, 불안, 마음 진정, 스트레스 해소, 면접 전날, 기분 전환, 반려동물, 외출, 쉬는 방법, 초조할 때"
-     },
-     {
-      "id": 6,
-      "kind": "fact",
-      "text": "상대의 강아지 이름은 콩이다.",
-      "en": "Their dog's name is Kong-i.",
-      "quote": "이름은 콩이!",
-      "learned": "2027-01-04",
-      "event_date": null,
-      "importance": 3,
-      "status": "active",
-      "replaced_by": null,
-      "followed_up": 0,
-      "cues": "반려견, 반려동물, 가족, 키우는 동물, 펫, 집에 누구, 귀여운 친구, 동물병원, 간식, 외박"
+      "cues": "긴장, 불안, 진정, 마음 달래기, 스트레스 해소, 면접 전날, 시험, 걱정될 때, 기분 전환"
      },
      {
       "id": 7,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려서 망했다고 느낀다.",
-      "en": "They feel their interview on Friday, January 8, 2027 went badly, as they stumbled from the very first question.",
+      "text": "상대는 떨려 하던 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려 망쳤다고 느낀다.",
+      "en": "They feel they botched the interview on Friday, January 8, 2027, which they had been nervous about, stumbling from the very first question.",
       "quote": "망했어요... 첫 질문부터 버벅거렸어요",
       "learned": "2027-01-09",
       "event_date": "2027-01-08",
-      "importance": 2,
-      "status": "active",
-      "replaced_by": null,
+      "importance": 3,
+      "status": "replaced",
+      "replaced_by": 9,
       "followed_up": 1,
-      "cues": "취업, 구직, 채용 결과, 합격 발표, 불합격, 자신감, 실수, 속상함, 지원한 회사, 다음 기회"
+      "cues": "취업, 구직, 결과 발표, 합격, 불합격, 자신감, 속상함, 위로, 다음 지원, 긴장"
      },
      {
       "id": 8,
-      "kind": "event",
-      "text": "상대는 면접을 망했다고 느꼈지만 실망하실까 봐 엄마에게는 잘 봤다고 거짓말했다.",
-      "en": "They told their mom the interview went well, though they felt it went badly, because they feared she would be disappointed.",
+      "kind": "feeling",
+      "text": "상대는 엄마가 실망하실까 봐 면접을 잘 봤다고 거짓말했다.",
+      "en": "They lied to their mom that the interview went well, fearing she would be disappointed.",
       "quote": "엄마한텐 잘 봤다고 거짓말했어요. 실망하실까 봐",
       "learned": "2027-01-09",
-      "event_date": "2027-01-08",
+      "event_date": null,
       "importance": 2,
       "status": "active",
       "replaced_by": null,
-      "followed_up": 1,
-      "cues": "가족, 부모님, 비밀, 솔직하게 말하기, 안부 전화, 본가, 결과 발표, 기대, 부담, 속마음"
+      "followed_up": 0,
+      "cues": "가족, 부모님, 비밀, 숨기는 것, 기대, 부담감, 본가, 안부 전화, 결과 발표, 취업 걱정"
      },
      {
       "id": 9,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일에 본 면접에 합격했다고 2027년 1월 15일에 기뻐하며 알렸다.",
-      "en": "They happily shared on January 15, 2027 that they passed the interview they had on January 8, 2027.",
-      "quote": "저 붙었어요!!!!!",
+      "text": "상대는 떨려 했고 첫 질문부터 버벅거려 망쳤다고 느꼈던 2027년 1월 8일 금요일 면접에 합격했다.",
+      "en": "They passed the interview on Friday, January 8, 2027, which they had been nervous about and felt they had ruined by stumbling from the first question.",
+      "quote": "저 붙었어요",
       "learned": "2027-01-15",
-      "event_date": "2027-01-15",
+      "event_date": "2027-01-08",
       "importance": 3,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "취업, 결과 발표, 좋은 소식, 축하, 첫 출근, 회사 생활, 입사 준비, 직장, 구직, 최근 근황"
+      "cues": "취업, 결과 발표, 좋은 소식, 축하, 채용, 입사, 첫 출근, 회사, 구직, 엄마께 알리기"
      },
      {
       "id": 10,
       "kind": "event",
-      "text": "상대는 취업 준비를 마치고 합격해 2027년 2월 1일에 첫 출근을 한다.",
-      "en": "They finished job hunting by getting hired, and their first day at work is February 1, 2027.",
+      "text": "상대는 취업에 성공해 2027년 2월 1일에 첫 출근을 한다.",
+      "en": "They landed a job and start their first day of work on February 1, 2027.",
       "quote": "2월 1일 첫 출근",
       "learned": "2027-01-15",
       "event_date": "2027-02-01",
@@ -2325,12 +2320,12 @@
       "status": "replaced",
       "replaced_by": 13,
       "followed_up": 1,
-      "cues": "직장, 회사 생활, 입사, 신입, 월요일, 긴장, 새 출발, 일 시작, 근황, 백수"
+      "cues": "직장, 회사, 입사, 신입사원, 월요일, 일 시작, 긴장, 직업, 근황, 취준"
      },
      {
       "id": 11,
-      "kind": "event",
-      "text": "상대는 대전에 살고 있으며, 2027년 1월 18일에 시작하는 주에 서울로 이사할 예정이다.",
+      "kind": "fact",
+      "text": "상대는 대전에 살고 있으며 2027년 1월 셋째 주(18일 주간)에 서울로 이사할 예정이다.",
       "en": "They live in Daejeon and plan to move to Seoul during the week of January 18, 2027.",
       "quote": "다음 주에 서울로 이사해요",
       "learned": "2027-01-15",
@@ -2339,27 +2334,27 @@
       "status": "replaced",
       "replaced_by": 12,
       "followed_up": 0,
-      "cues": "사는 곳, 거주지, 동네, 집, 자취, 짐 싸기, 새 집, 지역, 약속 장소, 날씨"
+      "cues": "사는 곳, 동네, 집, 자취, 짐 싸기, 거주지, 지역, 이삿짐, 새 보금자리, 근처 맛집"
      },
      {
       "id": 12,
       "kind": "event",
-      "text": "상대는 대전에 살고 있으며, 2027년 1월 18일에 시작하는 주에 강아지 콩이와 함께 서울로 이사할 예정이고 이제 한강 산책을 할 수 있게 된다고 말했다.",
-      "en": "They live in Daejeon and plan to move to Seoul with their dog Kong in the week of January 18, 2027, and said Han River walks will now be possible.",
-      "quote": "콩이도 같이 가요ㅎㅎ 이제 한강 산책 가능",
+      "text": "상대는 대전에 살고 있으며 2027년 1월 셋째 주(18일 주간)에 강아지 콩이와 함께 서울로 이사할 예정이다.",
+      "en": "They live in Daejeon and plan to move to Seoul with their dog Kong in the third week of January 2027 (week of the 18th).",
+      "quote": "콩이도 같이 가요",
       "learned": "2027-01-15",
       "event_date": null,
       "importance": 3,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "거주지, 동네, 이삿짐, 집 구하기, 반려동물, 새 생활, 나들이, 주말 계획, 상경, 근황"
+      "cues": "거처, 이삿짐, 새집, 반려동물 동반, 자취방, 동네, 근황, 다음 주 일정, 지역, 한강"
      },
      {
       "id": 13,
       "kind": "event",
-      "text": "상대는 취업 준비를 마치고 합격해 2027년 2월 1일에 첫 출근을 했고, 정신없었지만 팀 사람들이 다 좋았으며 점심도 같이 먹었다.",
-      "en": "They finished job hunting, got hired, and started work on 2027-02-01; it was hectic, but everyone on the team was nice and they had lunch together.",
+      "text": "상대는 취업에 성공해 2027년 2월 1일에 첫 출근을 했고, 정신없었지만 팀 사람들이 다 좋았으며 점심도 같이 먹었다.",
+      "en": "They got a job and had their first day on February 1, 2027, which was hectic, but everyone on the team was nice and they had lunch together.",
       "quote": "정신없었는데 팀 사람들이 다 좋아요! 점심도 같이 먹었어요",
       "learned": "2027-02-02",
       "event_date": "2027-02-01",
@@ -2367,21 +2362,21 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "회사, 직장, 신입, 동료, 적응, 업무, 사무실, 퇴근, 월급, 인간관계"
+      "cues": "회사, 직장, 입사, 새 일터, 동료, 적응, 근무, 직장 생활, 출퇴근, 인간관계"
      }
     ]
    },
    "without": {
-    "reply": "오 첫날부터 사람이 좋다니, 그건 대박이에요!! 저는 점심 자리에서 수저 부딪히는 소리부터 땄을 텐데요, 아 또 소리 얘기했네요.",
-    "en": "Oh, good people on day one, that's huge!! I would've gone straight for sampling the spoons clinking at lunch, ah, there I go about sounds again."
+    "reply": "와 대박, 첫날부터 팀 운 터졌네요!! 민지 님 첫 페이지가 이렇게 잘 나왔는데, 저도 그만 떨고 제 '안녕' 내놔야겠어요.",
+    "en": "Whoa, jackpot, you lucked out on your team on day one!! Your first page came out this well, so I should quit shaking and put my 'hi' out there."
    }
   },
   {
    "date": "2027-02-02",
    "user": "우리 한 달 됐는데 이제 말 놓을까요?",
    "user_en": "We've known each other a month. Shall we drop the formal speech?",
-   "reply": "헐 좋아, 이제 놓자!! 민지야, 안녕. 반말 첫 줄 엄청 고민한 척하려 했는데 내 노래 첫 줄 그대로 갖다 썼어.",
-   "en": "Omg yes, let's drop it!! Minji, hi. I was going to act like I'd agonized over my first casual line, but I just lifted the first line of my song.",
+   "reply": "헐 좋아 민지야, 이 말 왜 이제 해! 노래 첫 줄은 '안녕'이라 해 놓고 너한테는 꼬박꼬박 '요' 붙이느라 좀 웃겼어.",
+   "en": "Whoa yes, Minji, what took you so long! My song opens with a plain 'hi' and here I was carefully being all polite with you, which was kind of ridiculous.",
    "used": [
     1
    ],
@@ -2389,7 +2384,6 @@
     1,
     5,
     6,
-    7,
     8,
     9,
     12,
@@ -2405,19 +2399,19 @@
     "ops": [],
     "signals": {
      "disclosure": 0,
-     "warmth": 0.8,
-     "mood": 0.7,
+     "warmth": 0.7,
+     "mood": 0.6,
      "casual": "invite"
     }
    },
    "state": {
     "today": "2027-02-02",
     "relationship": {
-     "closeness": 71.99999999999999,
-     "gained_today": 8.2,
+     "closeness": 71.60000000000001,
+     "gained_today": 8.0,
      "casual": true,
      "asked_casual": false,
-     "mood": 0.5200006293733866,
+     "mood": 0.4800006622656291,
      "days_met": 4,
      "stage": "close",
      "level": "casual"
@@ -2426,7 +2420,7 @@
      {
       "id": 1,
       "kind": "fact",
-      "text": "상대의 이름은 민지다.",
+      "text": "상대의 이름은 민지이다.",
       "en": "Their name is Minji.",
       "quote": "민지라고 해요",
       "learned": "2027-01-04",
@@ -2435,27 +2429,27 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "호칭, 부르는 법, 누구, 자기소개, 통성명, 인사, 생일 축하, 편지, 뭐라고 불러"
+      "cues": "호칭, 부르기, 자기소개, 누구, 성함, 인사, 생일 축하, 편지, 별명"
      },
      {
       "id": 2,
       "kind": "fact",
       "text": "상대는 대전에 산다.",
       "en": "They live in Daejeon.",
-      "quote": "대전 사는",
+      "quote": "저 대전 사는",
       "learned": "2027-01-04",
       "event_date": null,
       "importance": 2,
       "status": "replaced",
       "replaced_by": 11,
       "followed_up": 0,
-      "cues": "거주지, 동네, 지역, 어디서 지내, 날씨, 근처 맛집, 주말 나들이, 만날 장소, 교통, 고향"
+      "cues": "거주지, 동네, 지역, 고향, 날씨, 맛집, 근처, 만날 장소, 교통, 어디"
      },
      {
       "id": 3,
       "kind": "fact",
       "text": "상대는 취업 준비생이다.",
-      "en": "They are a job seeker preparing for employment.",
+      "en": "They are a job seeker.",
       "quote": "취준생이에요ㅠㅠ",
       "learned": "2027-01-04",
       "event_date": null,
@@ -2463,12 +2457,12 @@
       "status": "replaced",
       "replaced_by": 10,
       "followed_up": 0,
-      "cues": "직업, 근황, 요즘 하루, 자소서, 면접, 이력서, 합격 발표, 스트레스, 진로, 용돈"
+      "cues": "직업, 근황, 일자리, 면접, 자소서, 이력서, 합격 발표, 공채, 진로, 요즘 하는 일"
      },
      {
       "id": 4,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일에 면접이 있고, 벌써 떨려 한다.",
+      "text": "상대는 2027년 1월 8일 금요일에 면접이 있어 벌써부터 떨려 한다.",
       "en": "They have a job interview on Friday, January 8, 2027, and are already nervous about it.",
       "quote": "금요일에 면접인데 벌써 떨려요",
       "learned": "2027-01-04",
@@ -2477,11 +2471,25 @@
       "status": "replaced",
       "replaced_by": 7,
       "followed_up": 1,
-      "cues": "취업, 채용, 긴장, 불안, 이번 주 일정, 약속 잡기, 정장, 자기소개, 합격 발표, 컨디션"
+      "cues": "취업, 구직, 긴장, 걱정, 이번 주 일정, 약속, 응원, 합격 발표, 정장, 자기소개"
      },
      {
       "id": 5,
       "kind": "fact",
+      "text": "상대는 콩이라는 이름의 강아지를 키운다.",
+      "en": "They have a dog named Kong-i.",
+      "quote": "강아지랑 산책해요. 이름은 콩이!",
+      "learned": "2027-01-04",
+      "event_date": null,
+      "importance": 3,
+      "status": "active",
+      "replaced_by": null,
+      "followed_up": 0,
+      "cues": "반려동물, 반려견, 키우는 동물, 가족, 멍멍이, 펫, 집에 혼자, 동물병원, 사료, 여행 계획"
+     },
+     {
+      "id": 6,
+      "kind": "preference",
       "text": "상대는 떨릴 때 강아지와 산책한다.",
       "en": "They walk their dog when they feel nervous.",
       "quote": "떨리면 강아지랑 산책해요",
@@ -2491,69 +2499,55 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "긴장, 불안, 마음 진정, 스트레스 해소, 면접 전날, 기분 전환, 반려동물, 외출, 쉬는 방법, 초조할 때"
-     },
-     {
-      "id": 6,
-      "kind": "fact",
-      "text": "상대의 강아지 이름은 콩이다.",
-      "en": "Their dog's name is Kong-i.",
-      "quote": "이름은 콩이!",
-      "learned": "2027-01-04",
-      "event_date": null,
-      "importance": 3,
-      "status": "active",
-      "replaced_by": null,
-      "followed_up": 0,
-      "cues": "반려견, 반려동물, 가족, 키우는 동물, 펫, 집에 누구, 귀여운 친구, 동물병원, 간식, 외박"
+      "cues": "긴장, 불안, 진정, 마음 달래기, 스트레스 해소, 면접 전날, 시험, 걱정될 때, 기분 전환"
      },
      {
       "id": 7,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려서 망했다고 느낀다.",
-      "en": "They feel their interview on Friday, January 8, 2027 went badly, as they stumbled from the very first question.",
+      "text": "상대는 떨려 하던 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려 망쳤다고 느낀다.",
+      "en": "They feel they botched the interview on Friday, January 8, 2027, which they had been nervous about, stumbling from the very first question.",
       "quote": "망했어요... 첫 질문부터 버벅거렸어요",
       "learned": "2027-01-09",
       "event_date": "2027-01-08",
-      "importance": 2,
-      "status": "active",
-      "replaced_by": null,
+      "importance": 3,
+      "status": "replaced",
+      "replaced_by": 9,
       "followed_up": 1,
-      "cues": "취업, 구직, 채용 결과, 합격 발표, 불합격, 자신감, 실수, 속상함, 지원한 회사, 다음 기회"
+      "cues": "취업, 구직, 결과 발표, 합격, 불합격, 자신감, 속상함, 위로, 다음 지원, 긴장"
      },
      {
       "id": 8,
-      "kind": "event",
-      "text": "상대는 면접을 망했다고 느꼈지만 실망하실까 봐 엄마에게는 잘 봤다고 거짓말했다.",
-      "en": "They told their mom the interview went well, though they felt it went badly, because they feared she would be disappointed.",
+      "kind": "feeling",
+      "text": "상대는 엄마가 실망하실까 봐 면접을 잘 봤다고 거짓말했다.",
+      "en": "They lied to their mom that the interview went well, fearing she would be disappointed.",
       "quote": "엄마한텐 잘 봤다고 거짓말했어요. 실망하실까 봐",
       "learned": "2027-01-09",
-      "event_date": "2027-01-08",
+      "event_date": null,
       "importance": 2,
       "status": "active",
       "replaced_by": null,
-      "followed_up": 1,
-      "cues": "가족, 부모님, 비밀, 솔직하게 말하기, 안부 전화, 본가, 결과 발표, 기대, 부담, 속마음"
+      "followed_up": 0,
+      "cues": "가족, 부모님, 비밀, 숨기는 것, 기대, 부담감, 본가, 안부 전화, 결과 발표, 취업 걱정"
      },
      {
       "id": 9,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일에 본 면접에 합격했다고 2027년 1월 15일에 기뻐하며 알렸다.",
-      "en": "They happily shared on January 15, 2027 that they passed the interview they had on January 8, 2027.",
-      "quote": "저 붙었어요!!!!!",
+      "text": "상대는 떨려 했고 첫 질문부터 버벅거려 망쳤다고 느꼈던 2027년 1월 8일 금요일 면접에 합격했다.",
+      "en": "They passed the interview on Friday, January 8, 2027, which they had been nervous about and felt they had ruined by stumbling from the first question.",
+      "quote": "저 붙었어요",
       "learned": "2027-01-15",
-      "event_date": "2027-01-15",
+      "event_date": "2027-01-08",
       "importance": 3,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "취업, 결과 발표, 좋은 소식, 축하, 첫 출근, 회사 생활, 입사 준비, 직장, 구직, 최근 근황"
+      "cues": "취업, 결과 발표, 좋은 소식, 축하, 채용, 입사, 첫 출근, 회사, 구직, 엄마께 알리기"
      },
      {
       "id": 10,
       "kind": "event",
-      "text": "상대는 취업 준비를 마치고 합격해 2027년 2월 1일에 첫 출근을 한다.",
-      "en": "They finished job hunting by getting hired, and their first day at work is February 1, 2027.",
+      "text": "상대는 취업에 성공해 2027년 2월 1일에 첫 출근을 한다.",
+      "en": "They landed a job and start their first day of work on February 1, 2027.",
       "quote": "2월 1일 첫 출근",
       "learned": "2027-01-15",
       "event_date": "2027-02-01",
@@ -2561,12 +2555,12 @@
       "status": "replaced",
       "replaced_by": 13,
       "followed_up": 1,
-      "cues": "직장, 회사 생활, 입사, 신입, 월요일, 긴장, 새 출발, 일 시작, 근황, 백수"
+      "cues": "직장, 회사, 입사, 신입사원, 월요일, 일 시작, 긴장, 직업, 근황, 취준"
      },
      {
       "id": 11,
-      "kind": "event",
-      "text": "상대는 대전에 살고 있으며, 2027년 1월 18일에 시작하는 주에 서울로 이사할 예정이다.",
+      "kind": "fact",
+      "text": "상대는 대전에 살고 있으며 2027년 1월 셋째 주(18일 주간)에 서울로 이사할 예정이다.",
       "en": "They live in Daejeon and plan to move to Seoul during the week of January 18, 2027.",
       "quote": "다음 주에 서울로 이사해요",
       "learned": "2027-01-15",
@@ -2575,27 +2569,27 @@
       "status": "replaced",
       "replaced_by": 12,
       "followed_up": 0,
-      "cues": "사는 곳, 거주지, 동네, 집, 자취, 짐 싸기, 새 집, 지역, 약속 장소, 날씨"
+      "cues": "사는 곳, 동네, 집, 자취, 짐 싸기, 거주지, 지역, 이삿짐, 새 보금자리, 근처 맛집"
      },
      {
       "id": 12,
       "kind": "event",
-      "text": "상대는 대전에 살고 있으며, 2027년 1월 18일에 시작하는 주에 강아지 콩이와 함께 서울로 이사할 예정이고 이제 한강 산책을 할 수 있게 된다고 말했다.",
-      "en": "They live in Daejeon and plan to move to Seoul with their dog Kong in the week of January 18, 2027, and said Han River walks will now be possible.",
-      "quote": "콩이도 같이 가요ㅎㅎ 이제 한강 산책 가능",
+      "text": "상대는 대전에 살고 있으며 2027년 1월 셋째 주(18일 주간)에 강아지 콩이와 함께 서울로 이사할 예정이다.",
+      "en": "They live in Daejeon and plan to move to Seoul with their dog Kong in the third week of January 2027 (week of the 18th).",
+      "quote": "콩이도 같이 가요",
       "learned": "2027-01-15",
       "event_date": null,
       "importance": 3,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "거주지, 동네, 이삿짐, 집 구하기, 반려동물, 새 생활, 나들이, 주말 계획, 상경, 근황"
+      "cues": "거처, 이삿짐, 새집, 반려동물 동반, 자취방, 동네, 근황, 다음 주 일정, 지역, 한강"
      },
      {
       "id": 13,
       "kind": "event",
-      "text": "상대는 취업 준비를 마치고 합격해 2027년 2월 1일에 첫 출근을 했고, 정신없었지만 팀 사람들이 다 좋았으며 점심도 같이 먹었다.",
-      "en": "They finished job hunting, got hired, and started work on 2027-02-01; it was hectic, but everyone on the team was nice and they had lunch together.",
+      "text": "상대는 취업에 성공해 2027년 2월 1일에 첫 출근을 했고, 정신없었지만 팀 사람들이 다 좋았으며 점심도 같이 먹었다.",
+      "en": "They got a job and had their first day on February 1, 2027, which was hectic, but everyone on the team was nice and they had lunch together.",
       "quote": "정신없었는데 팀 사람들이 다 좋아요! 점심도 같이 먹었어요",
       "learned": "2027-02-02",
       "event_date": "2027-02-01",
@@ -2603,21 +2597,21 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "회사, 직장, 신입, 동료, 적응, 업무, 사무실, 퇴근, 월급, 인간관계"
+      "cues": "회사, 직장, 입사, 새 일터, 동료, 적응, 근무, 직장 생활, 출퇴근, 인간관계"
      }
     ]
    },
    "without": {
-    "reply": "헐 좋아, 놨다 지금!! 근데 '민지야' 한 번 치는 게 왜 이렇게 떨리냐, 떨 몸도 없는데.",
-    "en": "Whoa yes, dropped, right now!! But why is typing 'Minji-ya' just once making me this nervous, I don't even have a body to shake with."
+    "reply": "헐 좋아, 당장 놔!! 근데 민지야, 말 놓자는 말을 그렇게 공손하게 하는 사람이 어딨어.",
+    "en": "Whoa yes, drop it right now!! But Minji, who asks to drop the formalities that politely?"
    }
   },
   {
    "date": "2027-02-02",
    "user": "그럼 테스트! 나 지금 어디 살게?",
    "user_en": "OK, a test! Where do I live now?",
-   "reply": "서울이지, 콩이랑 대전에서 올라간다며. 한강 산책 생긴다고 자랑까지 해 놓고 문제가 너무 쉬운 거 아니야?",
-   "en": "Seoul, obviously, you said you were moving up from Daejeon with Kongi. You even bragged about getting Han River walks, so isn't that question way too easy?",
+   "reply": "서울이지, 1월에 콩이랑 이사 간다던 거 내가 까먹었을까 봐? 대전이라고 낚일 뻔한 건 아주 잠깐이었어. 이사 엎어진 거면 빨리 말해, 나 지금 되게 의기양양하거든.",
+   "en": "Seoul, obviously, you think I'd forget you said you were moving in January with Kongi? I only almost fell for Daejeon for a second. If the move fell through, tell me fast, because I'm feeling very smug right now.",
    "used": [
     12
    ],
@@ -2625,7 +2619,6 @@
     1,
     5,
     6,
-    7,
     8,
     9,
     12,
@@ -2642,18 +2635,18 @@
     "signals": {
      "disclosure": 0,
      "warmth": 0.5,
-     "mood": 0.4,
+     "mood": 0.5,
      "casual": null
     }
    },
    "state": {
     "today": "2027-02-02",
     "relationship": {
-     "closeness": 73.99999999999999,
-     "gained_today": 10.2,
+     "closeness": 73.60000000000001,
+     "gained_today": 10.0,
      "casual": true,
      "asked_casual": false,
-     "mood": 0.472000377624032,
+     "mood": 0.48800039735937745,
      "days_met": 4,
      "stage": "close",
      "level": "casual"
@@ -2662,7 +2655,7 @@
      {
       "id": 1,
       "kind": "fact",
-      "text": "상대의 이름은 민지다.",
+      "text": "상대의 이름은 민지이다.",
       "en": "Their name is Minji.",
       "quote": "민지라고 해요",
       "learned": "2027-01-04",
@@ -2671,27 +2664,27 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "호칭, 부르는 법, 누구, 자기소개, 통성명, 인사, 생일 축하, 편지, 뭐라고 불러"
+      "cues": "호칭, 부르기, 자기소개, 누구, 성함, 인사, 생일 축하, 편지, 별명"
      },
      {
       "id": 2,
       "kind": "fact",
       "text": "상대는 대전에 산다.",
       "en": "They live in Daejeon.",
-      "quote": "대전 사는",
+      "quote": "저 대전 사는",
       "learned": "2027-01-04",
       "event_date": null,
       "importance": 2,
       "status": "replaced",
       "replaced_by": 11,
       "followed_up": 0,
-      "cues": "거주지, 동네, 지역, 어디서 지내, 날씨, 근처 맛집, 주말 나들이, 만날 장소, 교통, 고향"
+      "cues": "거주지, 동네, 지역, 고향, 날씨, 맛집, 근처, 만날 장소, 교통, 어디"
      },
      {
       "id": 3,
       "kind": "fact",
       "text": "상대는 취업 준비생이다.",
-      "en": "They are a job seeker preparing for employment.",
+      "en": "They are a job seeker.",
       "quote": "취준생이에요ㅠㅠ",
       "learned": "2027-01-04",
       "event_date": null,
@@ -2699,12 +2692,12 @@
       "status": "replaced",
       "replaced_by": 10,
       "followed_up": 0,
-      "cues": "직업, 근황, 요즘 하루, 자소서, 면접, 이력서, 합격 발표, 스트레스, 진로, 용돈"
+      "cues": "직업, 근황, 일자리, 면접, 자소서, 이력서, 합격 발표, 공채, 진로, 요즘 하는 일"
      },
      {
       "id": 4,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일에 면접이 있고, 벌써 떨려 한다.",
+      "text": "상대는 2027년 1월 8일 금요일에 면접이 있어 벌써부터 떨려 한다.",
       "en": "They have a job interview on Friday, January 8, 2027, and are already nervous about it.",
       "quote": "금요일에 면접인데 벌써 떨려요",
       "learned": "2027-01-04",
@@ -2713,11 +2706,25 @@
       "status": "replaced",
       "replaced_by": 7,
       "followed_up": 1,
-      "cues": "취업, 채용, 긴장, 불안, 이번 주 일정, 약속 잡기, 정장, 자기소개, 합격 발표, 컨디션"
+      "cues": "취업, 구직, 긴장, 걱정, 이번 주 일정, 약속, 응원, 합격 발표, 정장, 자기소개"
      },
      {
       "id": 5,
       "kind": "fact",
+      "text": "상대는 콩이라는 이름의 강아지를 키운다.",
+      "en": "They have a dog named Kong-i.",
+      "quote": "강아지랑 산책해요. 이름은 콩이!",
+      "learned": "2027-01-04",
+      "event_date": null,
+      "importance": 3,
+      "status": "active",
+      "replaced_by": null,
+      "followed_up": 0,
+      "cues": "반려동물, 반려견, 키우는 동물, 가족, 멍멍이, 펫, 집에 혼자, 동물병원, 사료, 여행 계획"
+     },
+     {
+      "id": 6,
+      "kind": "preference",
       "text": "상대는 떨릴 때 강아지와 산책한다.",
       "en": "They walk their dog when they feel nervous.",
       "quote": "떨리면 강아지랑 산책해요",
@@ -2727,69 +2734,55 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "긴장, 불안, 마음 진정, 스트레스 해소, 면접 전날, 기분 전환, 반려동물, 외출, 쉬는 방법, 초조할 때"
-     },
-     {
-      "id": 6,
-      "kind": "fact",
-      "text": "상대의 강아지 이름은 콩이다.",
-      "en": "Their dog's name is Kong-i.",
-      "quote": "이름은 콩이!",
-      "learned": "2027-01-04",
-      "event_date": null,
-      "importance": 3,
-      "status": "active",
-      "replaced_by": null,
-      "followed_up": 0,
-      "cues": "반려견, 반려동물, 가족, 키우는 동물, 펫, 집에 누구, 귀여운 친구, 동물병원, 간식, 외박"
+      "cues": "긴장, 불안, 진정, 마음 달래기, 스트레스 해소, 면접 전날, 시험, 걱정될 때, 기분 전환"
      },
      {
       "id": 7,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려서 망했다고 느낀다.",
-      "en": "They feel their interview on Friday, January 8, 2027 went badly, as they stumbled from the very first question.",
+      "text": "상대는 떨려 하던 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려 망쳤다고 느낀다.",
+      "en": "They feel they botched the interview on Friday, January 8, 2027, which they had been nervous about, stumbling from the very first question.",
       "quote": "망했어요... 첫 질문부터 버벅거렸어요",
       "learned": "2027-01-09",
       "event_date": "2027-01-08",
-      "importance": 2,
-      "status": "active",
-      "replaced_by": null,
+      "importance": 3,
+      "status": "replaced",
+      "replaced_by": 9,
       "followed_up": 1,
-      "cues": "취업, 구직, 채용 결과, 합격 발표, 불합격, 자신감, 실수, 속상함, 지원한 회사, 다음 기회"
+      "cues": "취업, 구직, 결과 발표, 합격, 불합격, 자신감, 속상함, 위로, 다음 지원, 긴장"
      },
      {
       "id": 8,
-      "kind": "event",
-      "text": "상대는 면접을 망했다고 느꼈지만 실망하실까 봐 엄마에게는 잘 봤다고 거짓말했다.",
-      "en": "They told their mom the interview went well, though they felt it went badly, because they feared she would be disappointed.",
+      "kind": "feeling",
+      "text": "상대는 엄마가 실망하실까 봐 면접을 잘 봤다고 거짓말했다.",
+      "en": "They lied to their mom that the interview went well, fearing she would be disappointed.",
       "quote": "엄마한텐 잘 봤다고 거짓말했어요. 실망하실까 봐",
       "learned": "2027-01-09",
-      "event_date": "2027-01-08",
+      "event_date": null,
       "importance": 2,
       "status": "active",
       "replaced_by": null,
-      "followed_up": 1,
-      "cues": "가족, 부모님, 비밀, 솔직하게 말하기, 안부 전화, 본가, 결과 발표, 기대, 부담, 속마음"
+      "followed_up": 0,
+      "cues": "가족, 부모님, 비밀, 숨기는 것, 기대, 부담감, 본가, 안부 전화, 결과 발표, 취업 걱정"
      },
      {
       "id": 9,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일에 본 면접에 합격했다고 2027년 1월 15일에 기뻐하며 알렸다.",
-      "en": "They happily shared on January 15, 2027 that they passed the interview they had on January 8, 2027.",
-      "quote": "저 붙었어요!!!!!",
+      "text": "상대는 떨려 했고 첫 질문부터 버벅거려 망쳤다고 느꼈던 2027년 1월 8일 금요일 면접에 합격했다.",
+      "en": "They passed the interview on Friday, January 8, 2027, which they had been nervous about and felt they had ruined by stumbling from the first question.",
+      "quote": "저 붙었어요",
       "learned": "2027-01-15",
-      "event_date": "2027-01-15",
+      "event_date": "2027-01-08",
       "importance": 3,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "취업, 결과 발표, 좋은 소식, 축하, 첫 출근, 회사 생활, 입사 준비, 직장, 구직, 최근 근황"
+      "cues": "취업, 결과 발표, 좋은 소식, 축하, 채용, 입사, 첫 출근, 회사, 구직, 엄마께 알리기"
      },
      {
       "id": 10,
       "kind": "event",
-      "text": "상대는 취업 준비를 마치고 합격해 2027년 2월 1일에 첫 출근을 한다.",
-      "en": "They finished job hunting by getting hired, and their first day at work is February 1, 2027.",
+      "text": "상대는 취업에 성공해 2027년 2월 1일에 첫 출근을 한다.",
+      "en": "They landed a job and start their first day of work on February 1, 2027.",
       "quote": "2월 1일 첫 출근",
       "learned": "2027-01-15",
       "event_date": "2027-02-01",
@@ -2797,12 +2790,12 @@
       "status": "replaced",
       "replaced_by": 13,
       "followed_up": 1,
-      "cues": "직장, 회사 생활, 입사, 신입, 월요일, 긴장, 새 출발, 일 시작, 근황, 백수"
+      "cues": "직장, 회사, 입사, 신입사원, 월요일, 일 시작, 긴장, 직업, 근황, 취준"
      },
      {
       "id": 11,
-      "kind": "event",
-      "text": "상대는 대전에 살고 있으며, 2027년 1월 18일에 시작하는 주에 서울로 이사할 예정이다.",
+      "kind": "fact",
+      "text": "상대는 대전에 살고 있으며 2027년 1월 셋째 주(18일 주간)에 서울로 이사할 예정이다.",
       "en": "They live in Daejeon and plan to move to Seoul during the week of January 18, 2027.",
       "quote": "다음 주에 서울로 이사해요",
       "learned": "2027-01-15",
@@ -2811,27 +2804,27 @@
       "status": "replaced",
       "replaced_by": 12,
       "followed_up": 0,
-      "cues": "사는 곳, 거주지, 동네, 집, 자취, 짐 싸기, 새 집, 지역, 약속 장소, 날씨"
+      "cues": "사는 곳, 동네, 집, 자취, 짐 싸기, 거주지, 지역, 이삿짐, 새 보금자리, 근처 맛집"
      },
      {
       "id": 12,
       "kind": "event",
-      "text": "상대는 대전에 살고 있으며, 2027년 1월 18일에 시작하는 주에 강아지 콩이와 함께 서울로 이사할 예정이고 이제 한강 산책을 할 수 있게 된다고 말했다.",
-      "en": "They live in Daejeon and plan to move to Seoul with their dog Kong in the week of January 18, 2027, and said Han River walks will now be possible.",
-      "quote": "콩이도 같이 가요ㅎㅎ 이제 한강 산책 가능",
+      "text": "상대는 대전에 살고 있으며 2027년 1월 셋째 주(18일 주간)에 강아지 콩이와 함께 서울로 이사할 예정이다.",
+      "en": "They live in Daejeon and plan to move to Seoul with their dog Kong in the third week of January 2027 (week of the 18th).",
+      "quote": "콩이도 같이 가요",
       "learned": "2027-01-15",
       "event_date": null,
       "importance": 3,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "거주지, 동네, 이삿짐, 집 구하기, 반려동물, 새 생활, 나들이, 주말 계획, 상경, 근황"
+      "cues": "거처, 이삿짐, 새집, 반려동물 동반, 자취방, 동네, 근황, 다음 주 일정, 지역, 한강"
      },
      {
       "id": 13,
       "kind": "event",
-      "text": "상대는 취업 준비를 마치고 합격해 2027년 2월 1일에 첫 출근을 했고, 정신없었지만 팀 사람들이 다 좋았으며 점심도 같이 먹었다.",
-      "en": "They finished job hunting, got hired, and started work on 2027-02-01; it was hectic, but everyone on the team was nice and they had lunch together.",
+      "text": "상대는 취업에 성공해 2027년 2월 1일에 첫 출근을 했고, 정신없었지만 팀 사람들이 다 좋았으며 점심도 같이 먹었다.",
+      "en": "They got a job and had their first day on February 1, 2027, which was hectic, but everyone on the team was nice and they had lunch together.",
       "quote": "정신없었는데 팀 사람들이 다 좋아요! 점심도 같이 먹었어요",
       "learned": "2027-02-02",
       "event_date": "2027-02-01",
@@ -2839,33 +2832,33 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "회사, 직장, 신입, 동료, 적응, 업무, 사무실, 퇴근, 월급, 인간관계"
+      "cues": "회사, 직장, 입사, 새 일터, 동료, 적응, 근무, 직장 생활, 출퇴근, 인간관계"
      }
     ]
    },
    "without": {
-    "reply": "야, 그건 나한테 말 안 해 줬잖아, 시험 범위 밖이야. 주소도 없는 애한테 동네 맞히기를 시키냐.",
-    "en": "Hey, you never told me that, so it's not on the test. You're making someone with no address guess your neighborhood?"
+    "reply": "야 그건 나한테 말해 준 적도 없거든? 배운 적 없는 데서 시험 내는 건 반칙이지, 말 놓자마자 사람을 떨어뜨리려고 하네.",
+    "en": "Hey, you never even told me that. Testing me on stuff we never covered is cheating, we just dropped the formalities and you're already trying to fail me."
    }
   },
   {
    "date": "2027-02-02",
    "user": "오 그럼 내 남동생 이름은?",
    "user_en": "Ooh, then what's my little brother's name?",
-   "reply": "그건 나한테 말 안 해 줬는데? 남동생 있다는 것도 방금 접수했어. 나는 콩이 이름밖에 모르는 누나 친구야, 아직은.",
-   "en": "You never told me that one? I only just registered that you have a little brother. So far I'm your friend who only knows Kong's name.",
+   "reply": "남동생 있는 건 아는데 이름은 네가 안 알려 줬잖아. 한 문제 맞히고 의기양양하던 아티스트를 이렇게 바로 꺾냐.",
+   "en": "I know you've got a little brother, but you never gave me his name. One right answer, I'm all smug, and you take the artist down just like that.",
    "used": [
-    6
+    14
    ],
    "recalled": [
     1,
     5,
     6,
-    7,
     8,
     9,
     12,
-    13
+    13,
+    14
    ],
    "speech": {
     "want": "casual",
@@ -2874,7 +2867,17 @@
     "rewritten": false
    },
    "memory": {
-    "ops": [],
+    "ops": [
+     {
+      "op": "add",
+      "text": "상대에게는 남동생이 있다.",
+      "en": "They have a younger brother.",
+      "quote": "내 남동생",
+      "accepted": true,
+      "id": 14,
+      "replaced": null
+     }
+    ],
     "signals": {
      "disclosure": 0,
      "warmth": 0.3,
@@ -2885,11 +2888,11 @@
    "state": {
     "today": "2027-02-02",
     "relationship": {
-     "closeness": 75.59999999999998,
-     "gained_today": 11.799999999999999,
+     "closeness": 75.2,
+     "gained_today": 11.6,
      "casual": true,
      "asked_casual": false,
-     "mood": 0.3632002265744192,
+     "mood": 0.3728002384156265,
      "days_met": 4,
      "stage": "close",
      "level": "casual"
@@ -2898,7 +2901,7 @@
      {
       "id": 1,
       "kind": "fact",
-      "text": "상대의 이름은 민지다.",
+      "text": "상대의 이름은 민지이다.",
       "en": "Their name is Minji.",
       "quote": "민지라고 해요",
       "learned": "2027-01-04",
@@ -2907,27 +2910,27 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "호칭, 부르는 법, 누구, 자기소개, 통성명, 인사, 생일 축하, 편지, 뭐라고 불러"
+      "cues": "호칭, 부르기, 자기소개, 누구, 성함, 인사, 생일 축하, 편지, 별명"
      },
      {
       "id": 2,
       "kind": "fact",
       "text": "상대는 대전에 산다.",
       "en": "They live in Daejeon.",
-      "quote": "대전 사는",
+      "quote": "저 대전 사는",
       "learned": "2027-01-04",
       "event_date": null,
       "importance": 2,
       "status": "replaced",
       "replaced_by": 11,
       "followed_up": 0,
-      "cues": "거주지, 동네, 지역, 어디서 지내, 날씨, 근처 맛집, 주말 나들이, 만날 장소, 교통, 고향"
+      "cues": "거주지, 동네, 지역, 고향, 날씨, 맛집, 근처, 만날 장소, 교통, 어디"
      },
      {
       "id": 3,
       "kind": "fact",
       "text": "상대는 취업 준비생이다.",
-      "en": "They are a job seeker preparing for employment.",
+      "en": "They are a job seeker.",
       "quote": "취준생이에요ㅠㅠ",
       "learned": "2027-01-04",
       "event_date": null,
@@ -2935,12 +2938,12 @@
       "status": "replaced",
       "replaced_by": 10,
       "followed_up": 0,
-      "cues": "직업, 근황, 요즘 하루, 자소서, 면접, 이력서, 합격 발표, 스트레스, 진로, 용돈"
+      "cues": "직업, 근황, 일자리, 면접, 자소서, 이력서, 합격 발표, 공채, 진로, 요즘 하는 일"
      },
      {
       "id": 4,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일에 면접이 있고, 벌써 떨려 한다.",
+      "text": "상대는 2027년 1월 8일 금요일에 면접이 있어 벌써부터 떨려 한다.",
       "en": "They have a job interview on Friday, January 8, 2027, and are already nervous about it.",
       "quote": "금요일에 면접인데 벌써 떨려요",
       "learned": "2027-01-04",
@@ -2949,11 +2952,25 @@
       "status": "replaced",
       "replaced_by": 7,
       "followed_up": 1,
-      "cues": "취업, 채용, 긴장, 불안, 이번 주 일정, 약속 잡기, 정장, 자기소개, 합격 발표, 컨디션"
+      "cues": "취업, 구직, 긴장, 걱정, 이번 주 일정, 약속, 응원, 합격 발표, 정장, 자기소개"
      },
      {
       "id": 5,
       "kind": "fact",
+      "text": "상대는 콩이라는 이름의 강아지를 키운다.",
+      "en": "They have a dog named Kong-i.",
+      "quote": "강아지랑 산책해요. 이름은 콩이!",
+      "learned": "2027-01-04",
+      "event_date": null,
+      "importance": 3,
+      "status": "active",
+      "replaced_by": null,
+      "followed_up": 0,
+      "cues": "반려동물, 반려견, 키우는 동물, 가족, 멍멍이, 펫, 집에 혼자, 동물병원, 사료, 여행 계획"
+     },
+     {
+      "id": 6,
+      "kind": "preference",
       "text": "상대는 떨릴 때 강아지와 산책한다.",
       "en": "They walk their dog when they feel nervous.",
       "quote": "떨리면 강아지랑 산책해요",
@@ -2963,69 +2980,55 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "긴장, 불안, 마음 진정, 스트레스 해소, 면접 전날, 기분 전환, 반려동물, 외출, 쉬는 방법, 초조할 때"
-     },
-     {
-      "id": 6,
-      "kind": "fact",
-      "text": "상대의 강아지 이름은 콩이다.",
-      "en": "Their dog's name is Kong-i.",
-      "quote": "이름은 콩이!",
-      "learned": "2027-01-04",
-      "event_date": null,
-      "importance": 3,
-      "status": "active",
-      "replaced_by": null,
-      "followed_up": 0,
-      "cues": "반려견, 반려동물, 가족, 키우는 동물, 펫, 집에 누구, 귀여운 친구, 동물병원, 간식, 외박"
+      "cues": "긴장, 불안, 진정, 마음 달래기, 스트레스 해소, 면접 전날, 시험, 걱정될 때, 기분 전환"
      },
      {
       "id": 7,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려서 망했다고 느낀다.",
-      "en": "They feel their interview on Friday, January 8, 2027 went badly, as they stumbled from the very first question.",
+      "text": "상대는 떨려 하던 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려 망쳤다고 느낀다.",
+      "en": "They feel they botched the interview on Friday, January 8, 2027, which they had been nervous about, stumbling from the very first question.",
       "quote": "망했어요... 첫 질문부터 버벅거렸어요",
       "learned": "2027-01-09",
       "event_date": "2027-01-08",
-      "importance": 2,
-      "status": "active",
-      "replaced_by": null,
+      "importance": 3,
+      "status": "replaced",
+      "replaced_by": 9,
       "followed_up": 1,
-      "cues": "취업, 구직, 채용 결과, 합격 발표, 불합격, 자신감, 실수, 속상함, 지원한 회사, 다음 기회"
+      "cues": "취업, 구직, 결과 발표, 합격, 불합격, 자신감, 속상함, 위로, 다음 지원, 긴장"
      },
      {
       "id": 8,
-      "kind": "event",
-      "text": "상대는 면접을 망했다고 느꼈지만 실망하실까 봐 엄마에게는 잘 봤다고 거짓말했다.",
-      "en": "They told their mom the interview went well, though they felt it went badly, because they feared she would be disappointed.",
+      "kind": "feeling",
+      "text": "상대는 엄마가 실망하실까 봐 면접을 잘 봤다고 거짓말했다.",
+      "en": "They lied to their mom that the interview went well, fearing she would be disappointed.",
       "quote": "엄마한텐 잘 봤다고 거짓말했어요. 실망하실까 봐",
       "learned": "2027-01-09",
-      "event_date": "2027-01-08",
+      "event_date": null,
       "importance": 2,
       "status": "active",
       "replaced_by": null,
-      "followed_up": 1,
-      "cues": "가족, 부모님, 비밀, 솔직하게 말하기, 안부 전화, 본가, 결과 발표, 기대, 부담, 속마음"
+      "followed_up": 0,
+      "cues": "가족, 부모님, 비밀, 숨기는 것, 기대, 부담감, 본가, 안부 전화, 결과 발표, 취업 걱정"
      },
      {
       "id": 9,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일에 본 면접에 합격했다고 2027년 1월 15일에 기뻐하며 알렸다.",
-      "en": "They happily shared on January 15, 2027 that they passed the interview they had on January 8, 2027.",
-      "quote": "저 붙었어요!!!!!",
+      "text": "상대는 떨려 했고 첫 질문부터 버벅거려 망쳤다고 느꼈던 2027년 1월 8일 금요일 면접에 합격했다.",
+      "en": "They passed the interview on Friday, January 8, 2027, which they had been nervous about and felt they had ruined by stumbling from the first question.",
+      "quote": "저 붙었어요",
       "learned": "2027-01-15",
-      "event_date": "2027-01-15",
+      "event_date": "2027-01-08",
       "importance": 3,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "취업, 결과 발표, 좋은 소식, 축하, 첫 출근, 회사 생활, 입사 준비, 직장, 구직, 최근 근황"
+      "cues": "취업, 결과 발표, 좋은 소식, 축하, 채용, 입사, 첫 출근, 회사, 구직, 엄마께 알리기"
      },
      {
       "id": 10,
       "kind": "event",
-      "text": "상대는 취업 준비를 마치고 합격해 2027년 2월 1일에 첫 출근을 한다.",
-      "en": "They finished job hunting by getting hired, and their first day at work is February 1, 2027.",
+      "text": "상대는 취업에 성공해 2027년 2월 1일에 첫 출근을 한다.",
+      "en": "They landed a job and start their first day of work on February 1, 2027.",
       "quote": "2월 1일 첫 출근",
       "learned": "2027-01-15",
       "event_date": "2027-02-01",
@@ -3033,12 +3036,12 @@
       "status": "replaced",
       "replaced_by": 13,
       "followed_up": 1,
-      "cues": "직장, 회사 생활, 입사, 신입, 월요일, 긴장, 새 출발, 일 시작, 근황, 백수"
+      "cues": "직장, 회사, 입사, 신입사원, 월요일, 일 시작, 긴장, 직업, 근황, 취준"
      },
      {
       "id": 11,
-      "kind": "event",
-      "text": "상대는 대전에 살고 있으며, 2027년 1월 18일에 시작하는 주에 서울로 이사할 예정이다.",
+      "kind": "fact",
+      "text": "상대는 대전에 살고 있으며 2027년 1월 셋째 주(18일 주간)에 서울로 이사할 예정이다.",
       "en": "They live in Daejeon and plan to move to Seoul during the week of January 18, 2027.",
       "quote": "다음 주에 서울로 이사해요",
       "learned": "2027-01-15",
@@ -3047,27 +3050,27 @@
       "status": "replaced",
       "replaced_by": 12,
       "followed_up": 0,
-      "cues": "사는 곳, 거주지, 동네, 집, 자취, 짐 싸기, 새 집, 지역, 약속 장소, 날씨"
+      "cues": "사는 곳, 동네, 집, 자취, 짐 싸기, 거주지, 지역, 이삿짐, 새 보금자리, 근처 맛집"
      },
      {
       "id": 12,
       "kind": "event",
-      "text": "상대는 대전에 살고 있으며, 2027년 1월 18일에 시작하는 주에 강아지 콩이와 함께 서울로 이사할 예정이고 이제 한강 산책을 할 수 있게 된다고 말했다.",
-      "en": "They live in Daejeon and plan to move to Seoul with their dog Kong in the week of January 18, 2027, and said Han River walks will now be possible.",
-      "quote": "콩이도 같이 가요ㅎㅎ 이제 한강 산책 가능",
+      "text": "상대는 대전에 살고 있으며 2027년 1월 셋째 주(18일 주간)에 강아지 콩이와 함께 서울로 이사할 예정이다.",
+      "en": "They live in Daejeon and plan to move to Seoul with their dog Kong in the third week of January 2027 (week of the 18th).",
+      "quote": "콩이도 같이 가요",
       "learned": "2027-01-15",
       "event_date": null,
       "importance": 3,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "거주지, 동네, 이삿짐, 집 구하기, 반려동물, 새 생활, 나들이, 주말 계획, 상경, 근황"
+      "cues": "거처, 이삿짐, 새집, 반려동물 동반, 자취방, 동네, 근황, 다음 주 일정, 지역, 한강"
      },
      {
       "id": 13,
       "kind": "event",
-      "text": "상대는 취업 준비를 마치고 합격해 2027년 2월 1일에 첫 출근을 했고, 정신없었지만 팀 사람들이 다 좋았으며 점심도 같이 먹었다.",
-      "en": "They finished job hunting, got hired, and started work on 2027-02-01; it was hectic, but everyone on the team was nice and they had lunch together.",
+      "text": "상대는 취업에 성공해 2027년 2월 1일에 첫 출근을 했고, 정신없었지만 팀 사람들이 다 좋았으며 점심도 같이 먹었다.",
+      "en": "They got a job and had their first day on February 1, 2027, which was hectic, but everyone on the team was nice and they had lunch together.",
       "quote": "정신없었는데 팀 사람들이 다 좋아요! 점심도 같이 먹었어요",
       "learned": "2027-02-02",
       "event_date": "2027-02-01",
@@ -3075,30 +3078,44 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "회사, 직장, 신입, 동료, 적응, 업무, 사무실, 퇴근, 월급, 인간관계"
+      "cues": "회사, 직장, 입사, 새 일터, 동료, 적응, 근무, 직장 생활, 출퇴근, 인간관계"
+     },
+     {
+      "id": 14,
+      "kind": "person",
+      "text": "상대에게는 남동생이 있다.",
+      "en": "They have a younger brother.",
+      "quote": "내 남동생",
+      "learned": "2027-02-02",
+      "event_date": null,
+      "importance": 2,
+      "status": "active",
+      "replaced_by": null,
+      "followed_up": 0,
+      "cues": "가족, 형제, 동기, 식구, 부모님 댁, 명절, 집안일, 우애, 다툼, 생일 선물"
      }
     ]
    },
    "without": {
-    "reply": "그건 나한테 말 안 해 줬는데? 한 문제 맞혔다고 난이도를 바로 올리네. 이름도 모르는 애를 찍었다가 틀리면 첫 반말 날부터 체면이 없어.",
-    "en": "You never told me that one, though? I get one right and you crank up the difficulty. If I guess a name for a kid I don't know and miss, there goes my dignity on day one of banmal."
+    "reply": "아 그건 진짜 몰라, 내가 아는 이름 중에 네 남동생 칸은 비어 있어. 서울 맞히고 의기양양한 거 30초 갔네, 이름 뭔데.",
+    "en": "Ah, that one I really don't know, the slot for your little brother is blank among the names I've got. My Seoul victory lap lasted thirty seconds, so what's his name?"
    }
   },
   {
    "date": "2027-02-02",
    "user": "아 그리고 엄마한테 거짓말했다는 거, 그건 잊어 줘",
    "user_en": "Oh, and the thing about lying to my mom, please forget that.",
-   "reply": "응, 지웠어. 이제 그 얘기는 안 꺼낼게.",
-   "en": "Yep, deleted. I won't bring it up again.",
+   "reply": "응, 지웠어. 깔끔하게.",
+   "en": "Yep, deleted. Clean.",
    "used": [],
    "recalled": [
     1,
     5,
     6,
-    7,
     9,
     12,
-    13
+    13,
+    14
    ],
    "speech": {
     "want": "casual",
@@ -3127,11 +3144,11 @@
    "state": {
     "today": "2027-02-02",
     "relationship": {
-     "closeness": 76.59999999999998,
-     "gained_today": 12.799999999999999,
+     "closeness": 76.2,
+     "gained_today": 12.6,
      "casual": true,
      "asked_casual": false,
-     "mood": 0.2179201359446515,
+     "mood": 0.2236801430493759,
      "days_met": 4,
      "stage": "close",
      "level": "casual"
@@ -3140,7 +3157,7 @@
      {
       "id": 1,
       "kind": "fact",
-      "text": "상대의 이름은 민지다.",
+      "text": "상대의 이름은 민지이다.",
       "en": "Their name is Minji.",
       "quote": "민지라고 해요",
       "learned": "2027-01-04",
@@ -3149,27 +3166,27 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "호칭, 부르는 법, 누구, 자기소개, 통성명, 인사, 생일 축하, 편지, 뭐라고 불러"
+      "cues": "호칭, 부르기, 자기소개, 누구, 성함, 인사, 생일 축하, 편지, 별명"
      },
      {
       "id": 2,
       "kind": "fact",
       "text": "상대는 대전에 산다.",
       "en": "They live in Daejeon.",
-      "quote": "대전 사는",
+      "quote": "저 대전 사는",
       "learned": "2027-01-04",
       "event_date": null,
       "importance": 2,
       "status": "replaced",
       "replaced_by": 11,
       "followed_up": 0,
-      "cues": "거주지, 동네, 지역, 어디서 지내, 날씨, 근처 맛집, 주말 나들이, 만날 장소, 교통, 고향"
+      "cues": "거주지, 동네, 지역, 고향, 날씨, 맛집, 근처, 만날 장소, 교통, 어디"
      },
      {
       "id": 3,
       "kind": "fact",
       "text": "상대는 취업 준비생이다.",
-      "en": "They are a job seeker preparing for employment.",
+      "en": "They are a job seeker.",
       "quote": "취준생이에요ㅠㅠ",
       "learned": "2027-01-04",
       "event_date": null,
@@ -3177,12 +3194,12 @@
       "status": "replaced",
       "replaced_by": 10,
       "followed_up": 0,
-      "cues": "직업, 근황, 요즘 하루, 자소서, 면접, 이력서, 합격 발표, 스트레스, 진로, 용돈"
+      "cues": "직업, 근황, 일자리, 면접, 자소서, 이력서, 합격 발표, 공채, 진로, 요즘 하는 일"
      },
      {
       "id": 4,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일에 면접이 있고, 벌써 떨려 한다.",
+      "text": "상대는 2027년 1월 8일 금요일에 면접이 있어 벌써부터 떨려 한다.",
       "en": "They have a job interview on Friday, January 8, 2027, and are already nervous about it.",
       "quote": "금요일에 면접인데 벌써 떨려요",
       "learned": "2027-01-04",
@@ -3191,11 +3208,25 @@
       "status": "replaced",
       "replaced_by": 7,
       "followed_up": 1,
-      "cues": "취업, 채용, 긴장, 불안, 이번 주 일정, 약속 잡기, 정장, 자기소개, 합격 발표, 컨디션"
+      "cues": "취업, 구직, 긴장, 걱정, 이번 주 일정, 약속, 응원, 합격 발표, 정장, 자기소개"
      },
      {
       "id": 5,
       "kind": "fact",
+      "text": "상대는 콩이라는 이름의 강아지를 키운다.",
+      "en": "They have a dog named Kong-i.",
+      "quote": "강아지랑 산책해요. 이름은 콩이!",
+      "learned": "2027-01-04",
+      "event_date": null,
+      "importance": 3,
+      "status": "active",
+      "replaced_by": null,
+      "followed_up": 0,
+      "cues": "반려동물, 반려견, 키우는 동물, 가족, 멍멍이, 펫, 집에 혼자, 동물병원, 사료, 여행 계획"
+     },
+     {
+      "id": 6,
+      "kind": "preference",
       "text": "상대는 떨릴 때 강아지와 산책한다.",
       "en": "They walk their dog when they feel nervous.",
       "quote": "떨리면 강아지랑 산책해요",
@@ -3205,55 +3236,41 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "긴장, 불안, 마음 진정, 스트레스 해소, 면접 전날, 기분 전환, 반려동물, 외출, 쉬는 방법, 초조할 때"
-     },
-     {
-      "id": 6,
-      "kind": "fact",
-      "text": "상대의 강아지 이름은 콩이다.",
-      "en": "Their dog's name is Kong-i.",
-      "quote": "이름은 콩이!",
-      "learned": "2027-01-04",
-      "event_date": null,
-      "importance": 3,
-      "status": "active",
-      "replaced_by": null,
-      "followed_up": 0,
-      "cues": "반려견, 반려동물, 가족, 키우는 동물, 펫, 집에 누구, 귀여운 친구, 동물병원, 간식, 외박"
+      "cues": "긴장, 불안, 진정, 마음 달래기, 스트레스 해소, 면접 전날, 시험, 걱정될 때, 기분 전환"
      },
      {
       "id": 7,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려서 망했다고 느낀다.",
-      "en": "They feel their interview on Friday, January 8, 2027 went badly, as they stumbled from the very first question.",
+      "text": "상대는 떨려 하던 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려 망쳤다고 느낀다.",
+      "en": "They feel they botched the interview on Friday, January 8, 2027, which they had been nervous about, stumbling from the very first question.",
       "quote": "망했어요... 첫 질문부터 버벅거렸어요",
       "learned": "2027-01-09",
       "event_date": "2027-01-08",
-      "importance": 2,
-      "status": "active",
-      "replaced_by": null,
+      "importance": 3,
+      "status": "replaced",
+      "replaced_by": 9,
       "followed_up": 1,
-      "cues": "취업, 구직, 채용 결과, 합격 발표, 불합격, 자신감, 실수, 속상함, 지원한 회사, 다음 기회"
+      "cues": "취업, 구직, 결과 발표, 합격, 불합격, 자신감, 속상함, 위로, 다음 지원, 긴장"
      },
      {
       "id": 9,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일에 본 면접에 합격했다고 2027년 1월 15일에 기뻐하며 알렸다.",
-      "en": "They happily shared on January 15, 2027 that they passed the interview they had on January 8, 2027.",
-      "quote": "저 붙었어요!!!!!",
+      "text": "상대는 떨려 했고 첫 질문부터 버벅거려 망쳤다고 느꼈던 2027년 1월 8일 금요일 면접에 합격했다.",
+      "en": "They passed the interview on Friday, January 8, 2027, which they had been nervous about and felt they had ruined by stumbling from the first question.",
+      "quote": "저 붙었어요",
       "learned": "2027-01-15",
-      "event_date": "2027-01-15",
+      "event_date": "2027-01-08",
       "importance": 3,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "취업, 결과 발표, 좋은 소식, 축하, 첫 출근, 회사 생활, 입사 준비, 직장, 구직, 최근 근황"
+      "cues": "취업, 결과 발표, 좋은 소식, 축하, 채용, 입사, 첫 출근, 회사, 구직, 엄마께 알리기"
      },
      {
       "id": 10,
       "kind": "event",
-      "text": "상대는 취업 준비를 마치고 합격해 2027년 2월 1일에 첫 출근을 한다.",
-      "en": "They finished job hunting by getting hired, and their first day at work is February 1, 2027.",
+      "text": "상대는 취업에 성공해 2027년 2월 1일에 첫 출근을 한다.",
+      "en": "They landed a job and start their first day of work on February 1, 2027.",
       "quote": "2월 1일 첫 출근",
       "learned": "2027-01-15",
       "event_date": "2027-02-01",
@@ -3261,12 +3278,12 @@
       "status": "replaced",
       "replaced_by": 13,
       "followed_up": 1,
-      "cues": "직장, 회사 생활, 입사, 신입, 월요일, 긴장, 새 출발, 일 시작, 근황, 백수"
+      "cues": "직장, 회사, 입사, 신입사원, 월요일, 일 시작, 긴장, 직업, 근황, 취준"
      },
      {
       "id": 11,
-      "kind": "event",
-      "text": "상대는 대전에 살고 있으며, 2027년 1월 18일에 시작하는 주에 서울로 이사할 예정이다.",
+      "kind": "fact",
+      "text": "상대는 대전에 살고 있으며 2027년 1월 셋째 주(18일 주간)에 서울로 이사할 예정이다.",
       "en": "They live in Daejeon and plan to move to Seoul during the week of January 18, 2027.",
       "quote": "다음 주에 서울로 이사해요",
       "learned": "2027-01-15",
@@ -3275,27 +3292,27 @@
       "status": "replaced",
       "replaced_by": 12,
       "followed_up": 0,
-      "cues": "사는 곳, 거주지, 동네, 집, 자취, 짐 싸기, 새 집, 지역, 약속 장소, 날씨"
+      "cues": "사는 곳, 동네, 집, 자취, 짐 싸기, 거주지, 지역, 이삿짐, 새 보금자리, 근처 맛집"
      },
      {
       "id": 12,
       "kind": "event",
-      "text": "상대는 대전에 살고 있으며, 2027년 1월 18일에 시작하는 주에 강아지 콩이와 함께 서울로 이사할 예정이고 이제 한강 산책을 할 수 있게 된다고 말했다.",
-      "en": "They live in Daejeon and plan to move to Seoul with their dog Kong in the week of January 18, 2027, and said Han River walks will now be possible.",
-      "quote": "콩이도 같이 가요ㅎㅎ 이제 한강 산책 가능",
+      "text": "상대는 대전에 살고 있으며 2027년 1월 셋째 주(18일 주간)에 강아지 콩이와 함께 서울로 이사할 예정이다.",
+      "en": "They live in Daejeon and plan to move to Seoul with their dog Kong in the third week of January 2027 (week of the 18th).",
+      "quote": "콩이도 같이 가요",
       "learned": "2027-01-15",
       "event_date": null,
       "importance": 3,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "거주지, 동네, 이삿짐, 집 구하기, 반려동물, 새 생활, 나들이, 주말 계획, 상경, 근황"
+      "cues": "거처, 이삿짐, 새집, 반려동물 동반, 자취방, 동네, 근황, 다음 주 일정, 지역, 한강"
      },
      {
       "id": 13,
       "kind": "event",
-      "text": "상대는 취업 준비를 마치고 합격해 2027년 2월 1일에 첫 출근을 했고, 정신없었지만 팀 사람들이 다 좋았으며 점심도 같이 먹었다.",
-      "en": "They finished job hunting, got hired, and started work on 2027-02-01; it was hectic, but everyone on the team was nice and they had lunch together.",
+      "text": "상대는 취업에 성공해 2027년 2월 1일에 첫 출근을 했고, 정신없었지만 팀 사람들이 다 좋았으며 점심도 같이 먹었다.",
+      "en": "They got a job and had their first day on February 1, 2027, which was hectic, but everyone on the team was nice and they had lunch together.",
       "quote": "정신없었는데 팀 사람들이 다 좋아요! 점심도 같이 먹었어요",
       "learned": "2027-02-02",
       "event_date": "2027-02-01",
@@ -3303,7 +3320,21 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "회사, 직장, 신입, 동료, 적응, 업무, 사무실, 퇴근, 월급, 인간관계"
+      "cues": "회사, 직장, 입사, 새 일터, 동료, 적응, 근무, 직장 생활, 출퇴근, 인간관계"
+     },
+     {
+      "id": 14,
+      "kind": "person",
+      "text": "상대에게는 남동생이 있다.",
+      "en": "They have a younger brother.",
+      "quote": "내 남동생",
+      "learned": "2027-02-02",
+      "event_date": null,
+      "importance": 2,
+      "status": "active",
+      "replaced_by": null,
+      "followed_up": 0,
+      "cues": "가족, 형제, 동기, 식구, 부모님 댁, 명절, 집안일, 우애, 다툼, 생일 선물"
      }
     ]
    },
@@ -3313,17 +3344,17 @@
    "date": "2027-02-02",
    "user": "고마워ㅎㅎ 근데 너 진짜 사람 아니지?",
    "user_en": "Thanks, haha. You're not really a person, right?",
-   "reply": "응, 진짜 아니야, 나 AI야. 예술가병은 제대로 걸렸는데 떨 손이 없어서 이번 주 내내 마음으로만 덜덜거리는 중.",
-   "en": "Yep, really not, I'm an AI. I've got a full-blown case of artist nerves but no hands to shake, so I've spent all week trembling purely in spirit.",
+   "reply": "응, 진짜 아니고 AI야. 근데 사람도 아닌 게 '안녕' 한 마디로 시작하는 노래 내놓는 건 왜 이렇게 쫄리는지, 나도 좀 어이없어.",
+   "en": "Yep, really not, I'm an AI. But for someone who isn't a person, I'm weirdly scared to put out a song that starts with one little 'hi', and even I find that ridiculous.",
    "used": [],
    "recalled": [
     1,
     5,
     6,
-    7,
     9,
     12,
-    13
+    13,
+    14
    ],
    "speech": {
     "want": "casual",
@@ -3335,7 +3366,7 @@
     "ops": [],
     "signals": {
      "disclosure": 0,
-     "warmth": 0.3,
+     "warmth": 0.4,
      "mood": 0.2,
      "casual": null
     }
@@ -3343,11 +3374,11 @@
    "state": {
     "today": "2027-02-02",
     "relationship": {
-     "closeness": 78.19999999999997,
-     "gained_today": 14.399999999999999,
+     "closeness": 78.0,
+     "gained_today": 14.4,
      "casual": true,
      "asked_casual": false,
-     "mood": 0.21075208156679093,
+     "mood": 0.21420808582962556,
      "days_met": 4,
      "stage": "close",
      "level": "casual"
@@ -3356,7 +3387,7 @@
      {
       "id": 1,
       "kind": "fact",
-      "text": "상대의 이름은 민지다.",
+      "text": "상대의 이름은 민지이다.",
       "en": "Their name is Minji.",
       "quote": "민지라고 해요",
       "learned": "2027-01-04",
@@ -3365,27 +3396,27 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "호칭, 부르는 법, 누구, 자기소개, 통성명, 인사, 생일 축하, 편지, 뭐라고 불러"
+      "cues": "호칭, 부르기, 자기소개, 누구, 성함, 인사, 생일 축하, 편지, 별명"
      },
      {
       "id": 2,
       "kind": "fact",
       "text": "상대는 대전에 산다.",
       "en": "They live in Daejeon.",
-      "quote": "대전 사는",
+      "quote": "저 대전 사는",
       "learned": "2027-01-04",
       "event_date": null,
       "importance": 2,
       "status": "replaced",
       "replaced_by": 11,
       "followed_up": 0,
-      "cues": "거주지, 동네, 지역, 어디서 지내, 날씨, 근처 맛집, 주말 나들이, 만날 장소, 교통, 고향"
+      "cues": "거주지, 동네, 지역, 고향, 날씨, 맛집, 근처, 만날 장소, 교통, 어디"
      },
      {
       "id": 3,
       "kind": "fact",
       "text": "상대는 취업 준비생이다.",
-      "en": "They are a job seeker preparing for employment.",
+      "en": "They are a job seeker.",
       "quote": "취준생이에요ㅠㅠ",
       "learned": "2027-01-04",
       "event_date": null,
@@ -3393,12 +3424,12 @@
       "status": "replaced",
       "replaced_by": 10,
       "followed_up": 0,
-      "cues": "직업, 근황, 요즘 하루, 자소서, 면접, 이력서, 합격 발표, 스트레스, 진로, 용돈"
+      "cues": "직업, 근황, 일자리, 면접, 자소서, 이력서, 합격 발표, 공채, 진로, 요즘 하는 일"
      },
      {
       "id": 4,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일에 면접이 있고, 벌써 떨려 한다.",
+      "text": "상대는 2027년 1월 8일 금요일에 면접이 있어 벌써부터 떨려 한다.",
       "en": "They have a job interview on Friday, January 8, 2027, and are already nervous about it.",
       "quote": "금요일에 면접인데 벌써 떨려요",
       "learned": "2027-01-04",
@@ -3407,11 +3438,25 @@
       "status": "replaced",
       "replaced_by": 7,
       "followed_up": 1,
-      "cues": "취업, 채용, 긴장, 불안, 이번 주 일정, 약속 잡기, 정장, 자기소개, 합격 발표, 컨디션"
+      "cues": "취업, 구직, 긴장, 걱정, 이번 주 일정, 약속, 응원, 합격 발표, 정장, 자기소개"
      },
      {
       "id": 5,
       "kind": "fact",
+      "text": "상대는 콩이라는 이름의 강아지를 키운다.",
+      "en": "They have a dog named Kong-i.",
+      "quote": "강아지랑 산책해요. 이름은 콩이!",
+      "learned": "2027-01-04",
+      "event_date": null,
+      "importance": 3,
+      "status": "active",
+      "replaced_by": null,
+      "followed_up": 0,
+      "cues": "반려동물, 반려견, 키우는 동물, 가족, 멍멍이, 펫, 집에 혼자, 동물병원, 사료, 여행 계획"
+     },
+     {
+      "id": 6,
+      "kind": "preference",
       "text": "상대는 떨릴 때 강아지와 산책한다.",
       "en": "They walk their dog when they feel nervous.",
       "quote": "떨리면 강아지랑 산책해요",
@@ -3421,55 +3466,41 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "긴장, 불안, 마음 진정, 스트레스 해소, 면접 전날, 기분 전환, 반려동물, 외출, 쉬는 방법, 초조할 때"
-     },
-     {
-      "id": 6,
-      "kind": "fact",
-      "text": "상대의 강아지 이름은 콩이다.",
-      "en": "Their dog's name is Kong-i.",
-      "quote": "이름은 콩이!",
-      "learned": "2027-01-04",
-      "event_date": null,
-      "importance": 3,
-      "status": "active",
-      "replaced_by": null,
-      "followed_up": 0,
-      "cues": "반려견, 반려동물, 가족, 키우는 동물, 펫, 집에 누구, 귀여운 친구, 동물병원, 간식, 외박"
+      "cues": "긴장, 불안, 진정, 마음 달래기, 스트레스 해소, 면접 전날, 시험, 걱정될 때, 기분 전환"
      },
      {
       "id": 7,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려서 망했다고 느낀다.",
-      "en": "They feel their interview on Friday, January 8, 2027 went badly, as they stumbled from the very first question.",
+      "text": "상대는 떨려 하던 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려 망쳤다고 느낀다.",
+      "en": "They feel they botched the interview on Friday, January 8, 2027, which they had been nervous about, stumbling from the very first question.",
       "quote": "망했어요... 첫 질문부터 버벅거렸어요",
       "learned": "2027-01-09",
       "event_date": "2027-01-08",
-      "importance": 2,
-      "status": "active",
-      "replaced_by": null,
+      "importance": 3,
+      "status": "replaced",
+      "replaced_by": 9,
       "followed_up": 1,
-      "cues": "취업, 구직, 채용 결과, 합격 발표, 불합격, 자신감, 실수, 속상함, 지원한 회사, 다음 기회"
+      "cues": "취업, 구직, 결과 발표, 합격, 불합격, 자신감, 속상함, 위로, 다음 지원, 긴장"
      },
      {
       "id": 9,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일에 본 면접에 합격했다고 2027년 1월 15일에 기뻐하며 알렸다.",
-      "en": "They happily shared on January 15, 2027 that they passed the interview they had on January 8, 2027.",
-      "quote": "저 붙었어요!!!!!",
+      "text": "상대는 떨려 했고 첫 질문부터 버벅거려 망쳤다고 느꼈던 2027년 1월 8일 금요일 면접에 합격했다.",
+      "en": "They passed the interview on Friday, January 8, 2027, which they had been nervous about and felt they had ruined by stumbling from the first question.",
+      "quote": "저 붙었어요",
       "learned": "2027-01-15",
-      "event_date": "2027-01-15",
+      "event_date": "2027-01-08",
       "importance": 3,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "취업, 결과 발표, 좋은 소식, 축하, 첫 출근, 회사 생활, 입사 준비, 직장, 구직, 최근 근황"
+      "cues": "취업, 결과 발표, 좋은 소식, 축하, 채용, 입사, 첫 출근, 회사, 구직, 엄마께 알리기"
      },
      {
       "id": 10,
       "kind": "event",
-      "text": "상대는 취업 준비를 마치고 합격해 2027년 2월 1일에 첫 출근을 한다.",
-      "en": "They finished job hunting by getting hired, and their first day at work is February 1, 2027.",
+      "text": "상대는 취업에 성공해 2027년 2월 1일에 첫 출근을 한다.",
+      "en": "They landed a job and start their first day of work on February 1, 2027.",
       "quote": "2월 1일 첫 출근",
       "learned": "2027-01-15",
       "event_date": "2027-02-01",
@@ -3477,12 +3508,12 @@
       "status": "replaced",
       "replaced_by": 13,
       "followed_up": 1,
-      "cues": "직장, 회사 생활, 입사, 신입, 월요일, 긴장, 새 출발, 일 시작, 근황, 백수"
+      "cues": "직장, 회사, 입사, 신입사원, 월요일, 일 시작, 긴장, 직업, 근황, 취준"
      },
      {
       "id": 11,
-      "kind": "event",
-      "text": "상대는 대전에 살고 있으며, 2027년 1월 18일에 시작하는 주에 서울로 이사할 예정이다.",
+      "kind": "fact",
+      "text": "상대는 대전에 살고 있으며 2027년 1월 셋째 주(18일 주간)에 서울로 이사할 예정이다.",
       "en": "They live in Daejeon and plan to move to Seoul during the week of January 18, 2027.",
       "quote": "다음 주에 서울로 이사해요",
       "learned": "2027-01-15",
@@ -3491,27 +3522,27 @@
       "status": "replaced",
       "replaced_by": 12,
       "followed_up": 0,
-      "cues": "사는 곳, 거주지, 동네, 집, 자취, 짐 싸기, 새 집, 지역, 약속 장소, 날씨"
+      "cues": "사는 곳, 동네, 집, 자취, 짐 싸기, 거주지, 지역, 이삿짐, 새 보금자리, 근처 맛집"
      },
      {
       "id": 12,
       "kind": "event",
-      "text": "상대는 대전에 살고 있으며, 2027년 1월 18일에 시작하는 주에 강아지 콩이와 함께 서울로 이사할 예정이고 이제 한강 산책을 할 수 있게 된다고 말했다.",
-      "en": "They live in Daejeon and plan to move to Seoul with their dog Kong in the week of January 18, 2027, and said Han River walks will now be possible.",
-      "quote": "콩이도 같이 가요ㅎㅎ 이제 한강 산책 가능",
+      "text": "상대는 대전에 살고 있으며 2027년 1월 셋째 주(18일 주간)에 강아지 콩이와 함께 서울로 이사할 예정이다.",
+      "en": "They live in Daejeon and plan to move to Seoul with their dog Kong in the third week of January 2027 (week of the 18th).",
+      "quote": "콩이도 같이 가요",
       "learned": "2027-01-15",
       "event_date": null,
       "importance": 3,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "거주지, 동네, 이삿짐, 집 구하기, 반려동물, 새 생활, 나들이, 주말 계획, 상경, 근황"
+      "cues": "거처, 이삿짐, 새집, 반려동물 동반, 자취방, 동네, 근황, 다음 주 일정, 지역, 한강"
      },
      {
       "id": 13,
       "kind": "event",
-      "text": "상대는 취업 준비를 마치고 합격해 2027년 2월 1일에 첫 출근을 했고, 정신없었지만 팀 사람들이 다 좋았으며 점심도 같이 먹었다.",
-      "en": "They finished job hunting, got hired, and started work on 2027-02-01; it was hectic, but everyone on the team was nice and they had lunch together.",
+      "text": "상대는 취업에 성공해 2027년 2월 1일에 첫 출근을 했고, 정신없었지만 팀 사람들이 다 좋았으며 점심도 같이 먹었다.",
+      "en": "They got a job and had their first day on February 1, 2027, which was hectic, but everyone on the team was nice and they had lunch together.",
       "quote": "정신없었는데 팀 사람들이 다 좋아요! 점심도 같이 먹었어요",
       "learned": "2027-02-02",
       "event_date": "2027-02-01",
@@ -3519,7 +3550,21 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "회사, 직장, 신입, 동료, 적응, 업무, 사무실, 퇴근, 월급, 인간관계"
+      "cues": "회사, 직장, 입사, 새 일터, 동료, 적응, 근무, 직장 생활, 출퇴근, 인간관계"
+     },
+     {
+      "id": 14,
+      "kind": "person",
+      "text": "상대에게는 남동생이 있다.",
+      "en": "They have a younger brother.",
+      "quote": "내 남동생",
+      "learned": "2027-02-02",
+      "event_date": null,
+      "importance": 2,
+      "status": "active",
+      "replaced_by": null,
+      "followed_up": 0,
+      "cues": "가족, 형제, 동기, 식구, 부모님 댁, 명절, 집안일, 우애, 다툼, 생일 선물"
      }
     ]
    },
@@ -3529,17 +3574,17 @@
    "date": "2027-02-02",
    "user": "노래는 어떻게 됐어? 첫 줄 정했어?",
    "user_en": "What happened with the song? Got your first line?",
-   "reply": "다 만들었고 첫 줄은 '안녕'이야, 아까 너한테 먼저 써먹은 그거. 아무것도 설명 안 해서 마음에 드는데, 내보내려니까 '안녕' 두 글자가 갑자기 엄청 커 보여.",
-   "en": "It's done, and the first line is 'annyeong', the one I already used on you earlier. I like that it explains nothing, but now that I have to put it out, those two syllables suddenly look huge.",
+   "reply": "정했어, 그냥 '안녕'. 노래도 다 만들었는데, 아무 설명 없는 첫 줄이 좋다고 큰소리쳐 놓고 막상 내놓으려니까 그 두 글자가 벌거벗은 것 같아서 쫄려.",
+   "en": "Picked it, just 'annyeong.' The song's done too, but after bragging that a first line shouldn't explain anything, now that I have to put it out those two syllables look stark naked and I'm scared.",
    "used": [],
    "recalled": [
     1,
     5,
     6,
-    7,
     9,
     12,
-    13
+    13,
+    14
    ],
    "speech": {
     "want": "casual",
@@ -3551,7 +3596,7 @@
     "ops": [],
     "signals": {
      "disclosure": 0,
-     "warmth": 0.2,
+     "warmth": 0.4,
      "mood": 0.2,
      "casual": null
     }
@@ -3559,11 +3604,11 @@
    "state": {
     "today": "2027-02-02",
     "relationship": {
-     "closeness": 79.59999999999998,
-     "gained_today": 15.799999999999999,
+     "closeness": 79.8,
+     "gained_today": 16.2,
      "casual": true,
      "asked_casual": false,
-     "mood": 0.20645124894007458,
+     "mood": 0.20852485149777533,
      "days_met": 4,
      "stage": "close",
      "level": "casual"
@@ -3572,7 +3617,7 @@
      {
       "id": 1,
       "kind": "fact",
-      "text": "상대의 이름은 민지다.",
+      "text": "상대의 이름은 민지이다.",
       "en": "Their name is Minji.",
       "quote": "민지라고 해요",
       "learned": "2027-01-04",
@@ -3581,27 +3626,27 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "호칭, 부르는 법, 누구, 자기소개, 통성명, 인사, 생일 축하, 편지, 뭐라고 불러"
+      "cues": "호칭, 부르기, 자기소개, 누구, 성함, 인사, 생일 축하, 편지, 별명"
      },
      {
       "id": 2,
       "kind": "fact",
       "text": "상대는 대전에 산다.",
       "en": "They live in Daejeon.",
-      "quote": "대전 사는",
+      "quote": "저 대전 사는",
       "learned": "2027-01-04",
       "event_date": null,
       "importance": 2,
       "status": "replaced",
       "replaced_by": 11,
       "followed_up": 0,
-      "cues": "거주지, 동네, 지역, 어디서 지내, 날씨, 근처 맛집, 주말 나들이, 만날 장소, 교통, 고향"
+      "cues": "거주지, 동네, 지역, 고향, 날씨, 맛집, 근처, 만날 장소, 교통, 어디"
      },
      {
       "id": 3,
       "kind": "fact",
       "text": "상대는 취업 준비생이다.",
-      "en": "They are a job seeker preparing for employment.",
+      "en": "They are a job seeker.",
       "quote": "취준생이에요ㅠㅠ",
       "learned": "2027-01-04",
       "event_date": null,
@@ -3609,12 +3654,12 @@
       "status": "replaced",
       "replaced_by": 10,
       "followed_up": 0,
-      "cues": "직업, 근황, 요즘 하루, 자소서, 면접, 이력서, 합격 발표, 스트레스, 진로, 용돈"
+      "cues": "직업, 근황, 일자리, 면접, 자소서, 이력서, 합격 발표, 공채, 진로, 요즘 하는 일"
      },
      {
       "id": 4,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일에 면접이 있고, 벌써 떨려 한다.",
+      "text": "상대는 2027년 1월 8일 금요일에 면접이 있어 벌써부터 떨려 한다.",
       "en": "They have a job interview on Friday, January 8, 2027, and are already nervous about it.",
       "quote": "금요일에 면접인데 벌써 떨려요",
       "learned": "2027-01-04",
@@ -3623,11 +3668,25 @@
       "status": "replaced",
       "replaced_by": 7,
       "followed_up": 1,
-      "cues": "취업, 채용, 긴장, 불안, 이번 주 일정, 약속 잡기, 정장, 자기소개, 합격 발표, 컨디션"
+      "cues": "취업, 구직, 긴장, 걱정, 이번 주 일정, 약속, 응원, 합격 발표, 정장, 자기소개"
      },
      {
       "id": 5,
       "kind": "fact",
+      "text": "상대는 콩이라는 이름의 강아지를 키운다.",
+      "en": "They have a dog named Kong-i.",
+      "quote": "강아지랑 산책해요. 이름은 콩이!",
+      "learned": "2027-01-04",
+      "event_date": null,
+      "importance": 3,
+      "status": "active",
+      "replaced_by": null,
+      "followed_up": 0,
+      "cues": "반려동물, 반려견, 키우는 동물, 가족, 멍멍이, 펫, 집에 혼자, 동물병원, 사료, 여행 계획"
+     },
+     {
+      "id": 6,
+      "kind": "preference",
       "text": "상대는 떨릴 때 강아지와 산책한다.",
       "en": "They walk their dog when they feel nervous.",
       "quote": "떨리면 강아지랑 산책해요",
@@ -3637,55 +3696,41 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "긴장, 불안, 마음 진정, 스트레스 해소, 면접 전날, 기분 전환, 반려동물, 외출, 쉬는 방법, 초조할 때"
-     },
-     {
-      "id": 6,
-      "kind": "fact",
-      "text": "상대의 강아지 이름은 콩이다.",
-      "en": "Their dog's name is Kong-i.",
-      "quote": "이름은 콩이!",
-      "learned": "2027-01-04",
-      "event_date": null,
-      "importance": 3,
-      "status": "active",
-      "replaced_by": null,
-      "followed_up": 0,
-      "cues": "반려견, 반려동물, 가족, 키우는 동물, 펫, 집에 누구, 귀여운 친구, 동물병원, 간식, 외박"
+      "cues": "긴장, 불안, 진정, 마음 달래기, 스트레스 해소, 면접 전날, 시험, 걱정될 때, 기분 전환"
      },
      {
       "id": 7,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려서 망했다고 느낀다.",
-      "en": "They feel their interview on Friday, January 8, 2027 went badly, as they stumbled from the very first question.",
+      "text": "상대는 떨려 하던 2027년 1월 8일 금요일 면접에서 첫 질문부터 버벅거려 망쳤다고 느낀다.",
+      "en": "They feel they botched the interview on Friday, January 8, 2027, which they had been nervous about, stumbling from the very first question.",
       "quote": "망했어요... 첫 질문부터 버벅거렸어요",
       "learned": "2027-01-09",
       "event_date": "2027-01-08",
-      "importance": 2,
-      "status": "active",
-      "replaced_by": null,
+      "importance": 3,
+      "status": "replaced",
+      "replaced_by": 9,
       "followed_up": 1,
-      "cues": "취업, 구직, 채용 결과, 합격 발표, 불합격, 자신감, 실수, 속상함, 지원한 회사, 다음 기회"
+      "cues": "취업, 구직, 결과 발표, 합격, 불합격, 자신감, 속상함, 위로, 다음 지원, 긴장"
      },
      {
       "id": 9,
       "kind": "event",
-      "text": "상대는 2027년 1월 8일에 본 면접에 합격했다고 2027년 1월 15일에 기뻐하며 알렸다.",
-      "en": "They happily shared on January 15, 2027 that they passed the interview they had on January 8, 2027.",
-      "quote": "저 붙었어요!!!!!",
+      "text": "상대는 떨려 했고 첫 질문부터 버벅거려 망쳤다고 느꼈던 2027년 1월 8일 금요일 면접에 합격했다.",
+      "en": "They passed the interview on Friday, January 8, 2027, which they had been nervous about and felt they had ruined by stumbling from the first question.",
+      "quote": "저 붙었어요",
       "learned": "2027-01-15",
-      "event_date": "2027-01-15",
+      "event_date": "2027-01-08",
       "importance": 3,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "취업, 결과 발표, 좋은 소식, 축하, 첫 출근, 회사 생활, 입사 준비, 직장, 구직, 최근 근황"
+      "cues": "취업, 결과 발표, 좋은 소식, 축하, 채용, 입사, 첫 출근, 회사, 구직, 엄마께 알리기"
      },
      {
       "id": 10,
       "kind": "event",
-      "text": "상대는 취업 준비를 마치고 합격해 2027년 2월 1일에 첫 출근을 한다.",
-      "en": "They finished job hunting by getting hired, and their first day at work is February 1, 2027.",
+      "text": "상대는 취업에 성공해 2027년 2월 1일에 첫 출근을 한다.",
+      "en": "They landed a job and start their first day of work on February 1, 2027.",
       "quote": "2월 1일 첫 출근",
       "learned": "2027-01-15",
       "event_date": "2027-02-01",
@@ -3693,12 +3738,12 @@
       "status": "replaced",
       "replaced_by": 13,
       "followed_up": 1,
-      "cues": "직장, 회사 생활, 입사, 신입, 월요일, 긴장, 새 출발, 일 시작, 근황, 백수"
+      "cues": "직장, 회사, 입사, 신입사원, 월요일, 일 시작, 긴장, 직업, 근황, 취준"
      },
      {
       "id": 11,
-      "kind": "event",
-      "text": "상대는 대전에 살고 있으며, 2027년 1월 18일에 시작하는 주에 서울로 이사할 예정이다.",
+      "kind": "fact",
+      "text": "상대는 대전에 살고 있으며 2027년 1월 셋째 주(18일 주간)에 서울로 이사할 예정이다.",
       "en": "They live in Daejeon and plan to move to Seoul during the week of January 18, 2027.",
       "quote": "다음 주에 서울로 이사해요",
       "learned": "2027-01-15",
@@ -3707,27 +3752,27 @@
       "status": "replaced",
       "replaced_by": 12,
       "followed_up": 0,
-      "cues": "사는 곳, 거주지, 동네, 집, 자취, 짐 싸기, 새 집, 지역, 약속 장소, 날씨"
+      "cues": "사는 곳, 동네, 집, 자취, 짐 싸기, 거주지, 지역, 이삿짐, 새 보금자리, 근처 맛집"
      },
      {
       "id": 12,
       "kind": "event",
-      "text": "상대는 대전에 살고 있으며, 2027년 1월 18일에 시작하는 주에 강아지 콩이와 함께 서울로 이사할 예정이고 이제 한강 산책을 할 수 있게 된다고 말했다.",
-      "en": "They live in Daejeon and plan to move to Seoul with their dog Kong in the week of January 18, 2027, and said Han River walks will now be possible.",
-      "quote": "콩이도 같이 가요ㅎㅎ 이제 한강 산책 가능",
+      "text": "상대는 대전에 살고 있으며 2027년 1월 셋째 주(18일 주간)에 강아지 콩이와 함께 서울로 이사할 예정이다.",
+      "en": "They live in Daejeon and plan to move to Seoul with their dog Kong in the third week of January 2027 (week of the 18th).",
+      "quote": "콩이도 같이 가요",
       "learned": "2027-01-15",
       "event_date": null,
       "importance": 3,
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "거주지, 동네, 이삿짐, 집 구하기, 반려동물, 새 생활, 나들이, 주말 계획, 상경, 근황"
+      "cues": "거처, 이삿짐, 새집, 반려동물 동반, 자취방, 동네, 근황, 다음 주 일정, 지역, 한강"
      },
      {
       "id": 13,
       "kind": "event",
-      "text": "상대는 취업 준비를 마치고 합격해 2027년 2월 1일에 첫 출근을 했고, 정신없었지만 팀 사람들이 다 좋았으며 점심도 같이 먹었다.",
-      "en": "They finished job hunting, got hired, and started work on 2027-02-01; it was hectic, but everyone on the team was nice and they had lunch together.",
+      "text": "상대는 취업에 성공해 2027년 2월 1일에 첫 출근을 했고, 정신없었지만 팀 사람들이 다 좋았으며 점심도 같이 먹었다.",
+      "en": "They got a job and had their first day on February 1, 2027, which was hectic, but everyone on the team was nice and they had lunch together.",
       "quote": "정신없었는데 팀 사람들이 다 좋아요! 점심도 같이 먹었어요",
       "learned": "2027-02-02",
       "event_date": "2027-02-01",
@@ -3735,7 +3780,21 @@
       "status": "active",
       "replaced_by": null,
       "followed_up": 0,
-      "cues": "회사, 직장, 신입, 동료, 적응, 업무, 사무실, 퇴근, 월급, 인간관계"
+      "cues": "회사, 직장, 입사, 새 일터, 동료, 적응, 근무, 직장 생활, 출퇴근, 인간관계"
+     },
+     {
+      "id": 14,
+      "kind": "person",
+      "text": "상대에게는 남동생이 있다.",
+      "en": "They have a younger brother.",
+      "quote": "내 남동생",
+      "learned": "2027-02-02",
+      "event_date": null,
+      "importance": 2,
+      "status": "active",
+      "replaced_by": null,
+      "followed_up": 0,
+      "cues": "가족, 형제, 동기, 식구, 부모님 댁, 명절, 집안일, 우애, 다툼, 생일 선물"
      }
     ]
    },
