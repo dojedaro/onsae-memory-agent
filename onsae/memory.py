@@ -124,7 +124,8 @@ class MemoryStore:
             return {**refuse("private number"), "text": "", "quote": "", "en": ""}
         if name not in {"add", "update", "forget"}:
             return refuse("unknown operation")
-        if len(_squash(quote)) < 2 or _squash(quote) not in _squash(user_text):
+        # Storing needs proof. Forgetting does not: refusing a deletion is the worse mistake.
+        if name != "forget" and (len(_squash(quote)) < 2 or _squash(quote) not in _squash(user_text)):
             return refuse("the user never said this")
         active = {m.id: m for m in self.active()}
         old = active.get(op.get("id")) if isinstance(op.get("id"), int) else None

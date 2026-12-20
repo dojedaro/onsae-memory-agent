@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 from onsae.agent import Onsae
 from onsae.llm import LLMError, parse_json
 from onsae.memory import MemoryStore
+from onsae.persona import outcome_note
 from onsae.register import speech_level
 from onsae.relationship import DAILY_CAP, Relationship
 from onsae.server import create_app
@@ -88,6 +89,15 @@ def test_forget_reaches_every_earlier_version():
     s.apply([{**add("상대는 대전에 산다.", "대전"), "op": "update", "id": 2}], "대전", D)
     s.apply([{"op": "forget", "id": 3, "quote": "잊어줘"}], "잊어줘", D)
     assert s.all() == []
+
+
+def test_forget_needs_no_quote_and_a_failed_one_is_admitted():
+    s = MemoryStore()
+    s.apply([add("상대는 거짓말을 했다.", "거짓말했어요")], "거짓말했어요", D)
+    assert s.apply([{"op": "forget", "id": 1, "quote": "거짓말했어요"}], "그건 잊어 줘", D)[0]["accepted"]
+    assert s.all() == []
+    failed = s.apply([{"op": "forget", "id": 9}], "그건 잊어 줘", D)
+    assert "Do not claim it is gone" in outcome_note(failed)
 
 
 def test_private_number_in_any_field_is_refused():

@@ -90,7 +90,8 @@ Rules:
 - Use update only when a stored memory is no longer true or the message adds detail to the same \
 fact. The new text replaces the old one, so carry over every detail that is still true. A related but \
 separate fact is an add.
-- If they ask you to forget something, use forget with that id and store nothing about it.
+- If they ask you to forget something, use forget with that id, once for each stored memory that \
+contains it, and store nothing about the request.
 - cues: words someone might use when this memory is needed but not named: the general category, \
 the everyday scenes where a friend would need to know it, and other ways to ask for it. Do not \
 repeat words from text. For "afraid of heights": 무서워하는 것, 겁, 놀이공원, 등산, 전망대, 비행기, 여행 \
@@ -180,6 +181,11 @@ def outcome_note(ops: list[dict]) -> str:
         return (
             "\n\nDONE: you just deleted what they asked you to forget. Confirm it in a few words."
             " Do not repeat what it was, and do not say you never knew it."
+        )
+    if any(o["op"] == "forget" for o in ops):
+        return (
+            "\n\nNOT DONE: they asked you to forget something but you could not tell which memory. Say so"
+            " and ask what exactly to delete. Do not claim it is gone."
         )
     if any(o.get("why") == "private number" for o in ops):
         return "\n\nDONE: they gave a private number and you did not store it. Say so lightly."

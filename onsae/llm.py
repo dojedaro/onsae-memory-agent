@@ -7,8 +7,13 @@ import os
 import re
 import subprocess
 import tempfile
+import threading
 from pathlib import Path
 from typing import Protocol
+
+
+# Each call starts a Claude process of roughly 250 MB, so only a few may run at once.
+SLOTS = threading.Semaphore(int(os.environ.get("ONSAE_PARALLEL", "6")))
 
 
 class LLM(Protocol):
@@ -30,7 +35,7 @@ class ClaudeCLI:
         self.calls = 0
 
     def complete(self, system: str, prompt: str) -> str:
-        with tempfile.TemporaryDirectory() as tmp:
+        with SLOTS, tempfile.TemporaryDirectory() as tmp:
             sys_file = Path(tmp) / "system.txt"
             sys_file.write_text(system, encoding="utf-8")
             cmd = [

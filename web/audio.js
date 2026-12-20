@@ -17,6 +17,7 @@ const TUNE = {
   bright: [[76, 0, 74, 72, 0, 76, 79, 0], [77, 0, 0, 74, 0, 71, 74, 0], [76, 0, 74, 71, 0, 67, 71, 0], [72, 0, 0, 0, 0, 0, 71, 72]],
 };
 const feeling = () => (mood > 0.4 ? 'bright' : mood < -0.1 ? 'low' : 'calm');
+const LOUD = 0.9;
 export const secondsPerBeat = () => 60 / (74 + 14 * mood);
 
 function note(freq, t, length, type, level, cutoff) {
@@ -62,7 +63,7 @@ function schedule() {
     const chord = CHORDS[tone][bar];
     const t = at + (s % 2 ? half * 0.14 : 0); // a little swing
     if (s === 0) {
-      chord.forEach((n, i) => note(hz(n), t + i * 0.03, half * 7.5, 'triangle', 0.075, 1100));
+      chord.forEach((n, i) => note(hz(n), t + i * 0.03, half * 7.5, 'triangle', 0.13, 1300));
       if (part > 1) note(hz(chord[0] - 12), t, half * 3, 'sine', 0.22, 400);
     }
     if (part > 1 && s === 5) note(hz(chord[0] - 12), t, half * 2, 'sine', 0.16, 400);
@@ -83,14 +84,14 @@ export function startBeat() {
   if (!master) {
     master = ctx.createGain(); master.gain.value = 0;
     const glue = ctx.createDynamicsCompressor(), out = ctx.createGain();
-    glue.threshold.value = -14; glue.ratio.value = 4; glue.attack.value = 0.01; glue.release.value = 0.2;
-    out.gain.value = 0.9; meter = ctx.createAnalyser(); meter.fftSize = 256;
+    glue.threshold.value = -20; glue.ratio.value = 4; glue.attack.value = 0.005; glue.release.value = 0.2;
+    out.gain.value = 1.1; meter = ctx.createAnalyser(); meter.fftSize = 256;
     wave = new Uint8Array(meter.frequencyBinCount);
     master.connect(glue).connect(out).connect(meter).connect(ctx.destination);
     rain = ctx.createGain(); rain.gain.value = 0;
     const r = noise(3, 0.25); r.loop = true; r.connect(rain).connect(master); r.start();
   }
-  master.gain.setTargetAtTime(0.5, ctx.currentTime, 0.4);
+  master.gain.setTargetAtTime(LOUD, ctx.currentTime, 0.4);
   at = ctx.currentTime + 0.1; kicks = []; step = 0;
   clearInterval(timer); timer = setInterval(schedule, 80);
   setMood(mood);
@@ -113,7 +114,7 @@ export function listen() {
   const since = ctx.currentTime - (kicks[0] ?? -9);
   return { wave, kick: since >= 0 && since < 0.4 ? 1 - since / 0.4 : 0 };
 }
-const duck = (on) => timer && master.gain.setTargetAtTime(on ? 0.16 : 0.5, ctx.currentTime, 0.25);
+const duck = (on) => timer && master.gain.setTargetAtTime(on ? LOUD / 3 : LOUD, ctx.currentTime, 0.25);
 
 // ---- voice
 export function koreanVoice() {

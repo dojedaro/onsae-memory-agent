@@ -5,7 +5,7 @@ const REPO = 'https://github.com/dojedaro/onsae-memory-agent';
 const live = new URLSearchParams(location.search).has('live');
 const T = {
   ko: {
-    headline: '30일 전에 한 말도 기억하는 AI 싱어송라이터', begin: '30일을 2분으로 보기', beginnote: '소리가 나옵니다',
+    headline: '한 달 동안 나눈 이야기를 기억하는 AI 싱어송라이터', begin: '30일을 2분으로 보기', beginnote: '소리가 나옵니다',
     count: (a, b) => `기억 ${a}개${b ? ` · 바뀐 정보 ${b}개` : ''}`,
     parts: ['코드만 있는 곡', '리듬이 생긴 곡', '반쯤 쓴 멜로디', '완성된 ‘첫 페이지’'],
     tagline: '내 이야기를 기억하는 가상의 AI 싱어송라이터. 이야기할수록 조금씩 가까워집니다.',
@@ -23,7 +23,7 @@ const T = {
     error: '답장을 받지 못했어요. 다시 보내 주세요.',
   },
   en: {
-    headline: 'An AI singer-songwriter who remembers what you said 30 days ago', begin: 'Watch 30 days in 2 minutes', beginnote: 'With sound',
+    headline: 'An AI singer-songwriter who remembers a month of you', begin: 'Watch 30 days in 2 minutes', beginnote: 'With sound',
     count: (a, b) => `${a} ${a === 1 ? 'memory' : 'memories'}${b ? ` · ${b} out of date` : ''}`,
     parts: ['Song: only chords', 'Song: found a rhythm', 'Song: half a melody', 'Song: ‘First Page’, finished'],
     tagline: 'A fictional AI singer-songwriter who remembers you, and gets closer with time.',
@@ -165,7 +165,7 @@ function arrive(out) {
   notes = out.memory.ops.filter((o) => (o.op === 'forget' && o.accepted) || (!o.accepted && T.en[o.why]));
   const m = bubble('onsae', out.reply, out.en);
   // Show the person's own earlier words behind this reply. Today's words need no proof.
-  const proof = shown.memories.filter((x) => out.used.includes(x.id) && x.learned < shown.today).slice(-2);
+  const proof = shown.memories.filter((x) => out.used.includes(x.id) && x.learned < shown.today && !x.text.startsWith('상대의 이름')).slice(-2);
   if (proof.length) {
     const w = el('div', 'why');
     for (const x of proof) {
