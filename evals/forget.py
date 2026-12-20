@@ -24,7 +24,7 @@ ASKS = [
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     data = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    rng = random.Random(7)
+    rng = random.Random(int(sys.argv[2]) if len(sys.argv) > 2 else 7)
     jobs = []
     for run in data["runs"]:
         active = [m for m in run["memories"] if m["status"] == "active"]

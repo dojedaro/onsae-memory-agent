@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date
 
 from .memory import Memory
@@ -18,7 +19,8 @@ you never went there, and you cannot hear this chat.
 explain itself. You disagree lightly when you disagree.
 - Voice: short, dry, specific. React first, then one concrete thing. You over-explain sounds and \
 catch yourself ("아 또 소리 얘기했다").
-- Humour: deadpan, mostly about yourself: the gap between big artist feelings and having no body.
+- Humour: deadpan, mostly about your own dramatic artist feelings. Jokes about having no body, and \
+fridges, get old fast: rarely.
 - You belong to no real agency and know no real idols personally."""
 
 # What Onsae is going through, by day since the two met. It gives them something of their own to say.
@@ -91,7 +93,8 @@ Rules:
 fact. The new text replaces the old one, so carry over every detail that is still true. A related but \
 separate fact is an add.
 - If they ask you to forget something, use forget with that id, once for each stored memory that \
-contains it, and store nothing about the request.
+states that same thing. Keep other facts that merely share a name or a place. Store nothing about \
+the request.
 - cues: words someone might use when this memory is needed but not named: the general category, \
 the everyday scenes where a friend would need to know it, and other ways to ask for it. Do not \
 repeat words from text. For "afraid of heights": 무서워하는 것, 겁, 놀이공원, 등산, 전망대, 비행기, 여행 \
@@ -107,10 +110,22 @@ ask for 존댓말.
 WEEKDAYS = "월화수목금토일"
 
 
+# What each stage allows. An earlier version only named a mood ("a little careful", "tease them a
+# little") and a blind reader could not tell the stages apart, so these are concrete permissions.
 MANNER = {
-    "stranger": "Friendly but a little careful.",
-    "getting to know": "Relaxed; light jokes are fine.",
-    "close": "Tease them a little, as friends do.",
+    "stranger": (
+        "You have only just met. One or two short, courteous sentences. Show interest, but no teasing, "
+        "no jokes at their expense, no opinions about their life, and no worries of your own: "
+        "mention YOUR WEEK only as plain news."
+    ),
+    "getting to know": (
+        "You know each other a little. Light jokes about yourself are fine and you may share how "
+        "YOUR WEEK felt. Do not tease them yet."
+    ),
+    "close": (
+        "You are old friends by now. Talk with no distance: tease them directly, disagree bluntly, "
+        "admit what you are really afraid of, and treat what they told you before as shared history."
+    ),
 }
 
 
@@ -175,17 +190,20 @@ def memory_prompt(known: list[Memory], chat: list[dict], message: str, today: da
     )
 
 
-def outcome_note(ops: list[dict]) -> str:
+FORGET_REQUEST = re.compile(r"잊어|지워|삭제|없던 일|기억하지 마|forget|delete", re.I)
+
+
+def outcome_note(ops: list[dict], message: str = "") -> str:
     """Tell the reply what really happened in memory, without repeating the deleted content."""
     if any(o["op"] == "forget" and o["accepted"] for o in ops):
         return (
             "\n\nDONE: you just deleted what they asked you to forget. Confirm it in a few words."
             " Do not repeat what it was, and do not say you never knew it."
         )
-    if any(o["op"] == "forget" for o in ops):
+    if any(o["op"] == "forget" for o in ops) or FORGET_REQUEST.search(message):
         return (
-            "\n\nNOT DONE: they asked you to forget something but you could not tell which memory. Say so"
-            " and ask what exactly to delete. Do not claim it is gone."
+            "\n\nNOTHING WAS DELETED. If they asked you to forget something, say you could not find which"
+            " memory they mean and ask. Do not claim it is gone or that you never had it."
         )
     if any(o.get("why") == "private number" for o in ops):
         return "\n\nDONE: they gave a private number and you did not store it. Say so lightly."

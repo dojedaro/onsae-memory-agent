@@ -57,7 +57,7 @@ class Onsae:
         prompt = reply_prompt(
             self.rel, recalled, due, self.chat, message, self.today, days_known=self.days_known
         )
-        prompt += outcome_note(done or [])
+        prompt += outcome_note(done or [], message or "")
         asked = self.rel.may_ask_casual
         out, check = self.write(prompt)
         shown = {m.id for m in recalled}

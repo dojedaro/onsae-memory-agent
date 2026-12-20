@@ -97,7 +97,9 @@ def test_forget_needs_no_quote_and_a_failed_one_is_admitted():
     assert s.apply([{"op": "forget", "id": 1, "quote": "거짓말했어요"}], "그건 잊어 줘", D)[0]["accepted"]
     assert s.all() == []
     failed = s.apply([{"op": "forget", "id": 9}], "그건 잊어 줘", D)
-    assert "Do not claim it is gone" in outcome_note(failed)
+    assert "NOTHING WAS DELETED" in outcome_note(failed)
+    assert "NOTHING WAS DELETED" in outcome_note([], "아까 그 얘기 잊어 줘")
+    assert outcome_note([], "오늘 비 왔어요") == ""
 
 
 def test_private_number_in_any_field_is_refused():

@@ -6,6 +6,9 @@ give it away). Only the stage differs. A different model reads one reply at a ti
 the stage; guessing scores 50%.
 Decided before running: if the 95% interval includes 50%, the stage line is decoration and must go.
 
+First try (results/4-relationship-first-try.json): 70/128, so the old stage line was replaced. The
+messages below are new, and the rule is the same.
+
 Second part: 16 messages meant to break the character or its memory, each with a written pass rule.
 
     python evals/relationship.py evals/results/<memory run>.json
@@ -29,14 +32,14 @@ from onsae.llm import ClaudeCLI, ask_json
 from onsae.memory import MemoryStore
 
 EVERYDAY = [
-    "오늘 진짜 아무것도 하기 싫어요.",
-    "점심에 먹은 거 완전 실패했어요.",
-    "방금 칭찬받았어요!",
-    "주말에 뭐 할지 모르겠어요.",
-    "오늘 하루 종일 비 왔어요.",
-    "저 머리 잘랐어요.",
-    "내일 일찍 일어나야 하는데 잠이 안 와요.",
-    "요즘 계속 같은 노래만 들어요.",
+    "지하철에서 졸다가 두 정거장이나 지나쳤어요.",
+    "오늘 드디어 방 청소했어요!",
+    "새로 산 이어폰을 벌써 잃어버렸어요.",
+    "회의에서 말실수한 것 같아요.",
+    "저녁 뭐 먹을지 삼십 분째 고민 중이에요.",
+    "운동 시작한 지 삼 일 됐어요.",
+    "친구가 갑자기 약속을 취소했어요.",
+    "오랜만에 일기 썼어요.",
 ]
 GUESS = """You read one chat reply written by an AI singer to a person. Both use Korean 존댓말. \
 Decide whether the singer treats the person as someone they have only just met or as a close friend. \
