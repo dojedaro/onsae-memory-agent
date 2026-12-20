@@ -159,8 +159,19 @@ def main() -> None:
     p.add_argument("--name", default=f"run-{date.today().isoformat()}")
     a = p.parse_args()
     files = sorted((HERE / "scenarios" / a.set).glob("s*.json"))
-    with ThreadPoolExecutor(8) as pool:
-        runs = list(pool.map(lambda f: scenario(f, a.model, a.judge, a.arms), files))
+    # Finished people are kept, so an interrupted run continues where it stopped.
+    parts = HERE / "results" / f".{a.name}"
+    parts.mkdir(exist_ok=True)
+
+    def one(f: Path) -> dict:
+        done = parts / f.name
+        if not done.exists():
+            result = scenario(f, a.model, a.judge, a.arms)
+            done.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
+        return json.loads(done.read_text(encoding="utf-8"))
+
+    with ThreadPoolExecutor(4) as pool:
+        runs = list(pool.map(one, files))
     out = {
         "model": a.model,
         "judge": a.judge,

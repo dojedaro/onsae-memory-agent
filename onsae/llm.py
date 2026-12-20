@@ -11,7 +11,6 @@ import threading
 from pathlib import Path
 from typing import Protocol
 
-
 # Each call starts a Claude process of roughly 250 MB, so only a few may run at once.
 SLOTS = threading.Semaphore(int(os.environ.get("ONSAE_PARALLEL", "6")))
 
