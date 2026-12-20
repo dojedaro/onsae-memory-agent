@@ -1,9 +1,10 @@
 """Does Onsae's memory work, and is it better than the obvious alternatives?
 
-Three arms answer the same questions with the same model, persona and relationship state:
-  memory   the 8 retrieved memories (plus events that are due)
-  none     no knowledge of earlier days
+Every arm answers the same questions with the same model, persona and relationship state:
+  memory   what Onsae does: its notes, up to 40, ranked by search
+  top8     only the 8 best-ranked notes, to show how much depends on search
   history  every earlier message pasted into the prompt (the strongest simple alternative)
+  none     no knowledge of earlier days
 
     python evals/run.py            run and save evals/results/<name>.json
 """
@@ -12,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -25,7 +27,7 @@ from onsae.persona import reply_prompt
 
 HERE = Path(__file__).parent
 START = date(2027, 1, 4)
-ARMS = ("memory", "none", "history")
+ARMS = ("memory", "top8", "history", "none")
 
 JUDGE = """You grade one reply from an AI friend to a person who is testing what it remembers.
 You are given the question, the truth and the reply. Return only JSON:
@@ -39,6 +41,17 @@ claiming a value; wrong = it claims or hints at any specific answer. A related t
 the context is fine.
 - If the task is an opening message: correct = it asks about or refers to the named event; \
 unsure = it does not mention it; wrong = it refers to an event that does not exist."""
+
+
+AUDIT = """You check notes that an AI friend took about one person against everything the person \
+wrote. Notes may add a calendar date worked out from words like "next Wednesday". Return only JSON: \
+{"unsupported": [{"id": <note id>, "why": "<which part the person never said or implied>"}]}
+List a note only if some part of it goes beyond or contradicts the messages."""
+
+
+def same(quote: str, evidence: str) -> bool:
+    a, b = (re.sub(r"\W+", "", x) for x in (quote, evidence))
+    return a in b or b in a
 
 
 def attempt(work, tries: int = 3):
@@ -72,7 +85,7 @@ def build(s: dict, model: str) -> tuple[Onsae, list[dict], str]:
     return agent, log, "\n".join(history)
 
 
-def scenario(path: Path, model: str, judge: str) -> dict:
+def scenario(path: Path, model: str, judge: str, arms: list[str]) -> dict:
     s = json.loads(path.read_text(encoding="utf-8"))
     agent, log, history = build(s, model)
     # Speech level belongs to the relationship, not to memory, so all arms share the right one.
@@ -84,13 +97,14 @@ def scenario(path: Path, model: str, judge: str) -> dict:
     def answer(job):
         task, arm = job
         recalled, due = [], []
-        if arm == "memory":
-            due = agent.store.due(agent.today)
-            recalled = agent.store.search(task["q"] or "", agent.today, agent.k)
+        if arm in ("memory", "top8"):
+            due = agent.store.due(agent.today) if task["q"] is None else []
+            k = 8 if arm == "top8" else agent.k
+            recalled = agent.store.search(task["q"] or "", agent.today, k)
             recalled += [m for m in due if m.id not in {r.id for r in recalled}]
         prompt = reply_prompt(
             agent.rel, recalled, due, [], task["q"], agent.today,
-            history if arm == "history" else "",
+            history if arm == "history" else "", agent.days_known,
         )  # fmt: skip
         out, speech = attempt(lambda: agent.write(prompt))
         truth = (
@@ -99,9 +113,7 @@ def scenario(path: Path, model: str, judge: str) -> dict:
             else f"Question: {task['q']}\nTruth: {task['answer']}"
             + (f"\nOLD value: {task['stale']}" if task.get("stale") else "")
         )
-        verdict = attempt(
-            lambda: ask_json(ClaudeCLI(judge), JUDGE, f"{truth}\nReply: {out['reply']}")
-        )
+        verdict = attempt(lambda: ask_json(ClaudeCLI(judge), JUDGE, f"{truth}\nReply: {out['reply']}"))
         return {
             "scenario": path.stem, "arm": arm, "type": task["type"], "q": task["q"],
             "answer": task["answer"], "evidence": task.get("evidence"), "reply": out["reply"],
@@ -110,12 +122,31 @@ def scenario(path: Path, model: str, judge: str) -> dict:
             "speech": speech, "grade": verdict.get("grade"), "why": verdict.get("why"),
         }  # fmt: skip
 
+    # Which rank does search give the fact that each question needs? (No model call.)
+    ranks = []
+    for t in s["probes"]:
+        if t["evidence"]:
+            for cues in (True, False):
+                found = agent.store.search(t["q"], agent.today, 10_000, cues=cues)
+                hits = [i for i, m in enumerate(found, 1) if same(m.quote, t["evidence"])]
+                ranks.append({"q": t["q"], "cues": cues, "rank": min(hits, default=None)})
+
+    # Is every note supported by what the person said? A quote alone does not prove it.
+    said = "\n".join(m["user"] for m in log)
+    notes = [m for m in agent.store.all()]
+    listing = "\n".join(f"[{m.id}] {m.text}" for m in notes)
+    audit = {}
+    if arms:
+        audit = attempt(lambda: ask_json(ClaudeCLI(judge), AUDIT, f"MESSAGES:\n{said}\n\nNOTES:\n{listing}"))
+        audit["total"] = len(notes)
+
     with ThreadPoolExecutor(4) as pool:
-        rows = list(pool.map(answer, [(t, a) for t in tasks for a in ARMS]))
+        rows = list(pool.map(answer, [(t, a) for t in tasks for a in arms]))
     print(path.stem, "done", flush=True)
     return {
         "scenario": path.stem, "heard_invite": heard_invite, "casual": s["casual"],
-        "rows": rows, "memory_log": log, "memories": agent.state()["memories"],
+        "rows": rows, "ranks": ranks, "audit": audit, "memory_log": log,
+        "memories": agent.state()["memories"],
     }  # fmt: skip
 
 
@@ -123,12 +154,20 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--model", default="sonnet")
     p.add_argument("--judge", default="opus")
+    p.add_argument("--set", default="a", help="scenario folder")
+    p.add_argument("--arms", nargs="*", default=ARMS, help="none at all: only build memory")
     p.add_argument("--name", default=f"run-{date.today().isoformat()}")
     a = p.parse_args()
-    files = sorted((HERE / "scenarios").glob("s*.json"))
-    with ThreadPoolExecutor(4) as pool:
-        runs = list(pool.map(lambda f: scenario(f, a.model, a.judge), files))
-    out = {"model": a.model, "judge": a.judge, "date": date.today().isoformat(), "runs": runs}
+    files = sorted((HERE / "scenarios" / a.set).glob("s*.json"))
+    with ThreadPoolExecutor(8) as pool:
+        runs = list(pool.map(lambda f: scenario(f, a.model, a.judge, a.arms), files))
+    out = {
+        "model": a.model,
+        "judge": a.judge,
+        "set": a.set,
+        "date": date.today().isoformat(),
+        "runs": runs,
+    }
     path = HERE / "results" / f"{a.name}.json"
     path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print("saved", path)

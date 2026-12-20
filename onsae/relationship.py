@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 
-STAGES = [(0, "stranger"), (25, "getting to know"), (60, "close")]
+STAGES = [(0, "stranger"), (25, "getting to know"), (70, "close")]
 DAILY_CAP = 18  # nobody becomes a close friend in one evening
 MOOD_REST = 0.2
 
@@ -52,11 +52,12 @@ class Relationship:
             self.casual = False
 
     def new_day(self, days_passed: int) -> None:
+        talked = self.gained_today > 0  # opening the app and leaving is not friendship
         self.gained_today = 0.0
-        self.days_met += 1
+        self.days_met += talked
         # A long silence cools things a little, but not back to strangers.
         cooling = max(0, days_passed - 14) * 0.5
-        self.closeness = max(min(self.closeness, 25.0), self.closeness - cooling) + 4
+        self.closeness = max(min(self.closeness, 25.0), self.closeness - cooling) + 4 * talked
         self.closeness = min(self.closeness, 100.0)
         self.mood = MOOD_REST + (self.mood - MOOD_REST) * 0.5**days_passed
 

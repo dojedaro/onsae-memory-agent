@@ -45,6 +45,9 @@ button { cursor: pointer; }
 @keyframes talk { from { stroke-width: 3.4; } to { stroke-width: 10; } }
 .band { fill: none; stroke: #c4512d; stroke-width: 9; stroke-linecap: round; }
 .cup { fill: #c4512d; }
+#ring { fill: none; stroke: #ffc79b; stroke-width: 2.5; opacity: 0; transition: opacity .6s; }
+.beating #ring { opacity: .9; }
+#song { opacity: .9; }
 #who { transform-origin: 203px 560px; }
 .beating #who { animation: nod var(--beat, .8s) ease-in-out infinite; }
 @keyframes nod { 0%, 100% { transform: none; } 50% { transform: translateY(4px) rotate(.5deg); } }
@@ -79,7 +82,8 @@ h1 span { font: 400 15px var(--sans); margin-left: 10px; opacity: .85; }
 .msg.person .bubble { background: var(--me); border-color: var(--me); color: #fff; border-bottom-right-radius: 5px; }
 .en { font-size: 13px; color: var(--dim); margin: 4px 6px 0; }
 body:not([data-lang=en]) .en { display: none; }
-.why { font-size: 13px; color: var(--accent); margin: 4px 6px 0; }
+.why { display: flex; flex-direction: column; gap: 3px; margin: 6px 6px 0; font-size: 13px; color: var(--accent); }
+.why span { border-left: 2px solid var(--accent); padding-left: 8px; }
 .without { display: none; margin: 8px 0 0 10px; padding: 8px 13px; border: 1px dashed #a89a83; border-radius: 14px; color: var(--dim); font-size: 14px; }
 .without b { display: block; font-size: 12px; font-weight: 600; }
 .without .en { margin-left: 0; }
@@ -96,7 +100,19 @@ body:not([data-lang=en]) .en { display: none; }
 .compare { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-left: auto; font-size: 14px; cursor: pointer; }
 .compare input { width: 18px; height: 18px; accent-color: var(--accent); }
 
+.when { font-size: 13px; color: var(--dim); }
+.intro { flex: 1; min-height: 0; overflow-y: auto; padding: 24px clamp(20px, 5vw, 64px); display: flex; flex-direction: column; justify-content: safe center; gap: 26px; }
+.big { font: 400 clamp(27px, 3.1vw, 44px)/1.32 var(--serif); margin: 0; text-wrap: balance; }
+.thread { display: flex; flex-direction: column; gap: 8px; border-left: 3px solid var(--accent); padding-left: 20px; max-width: 36em; }
+.thread .msg { align-self: flex-start; max-width: 100%; animation: in .6s .3s backwards; }
+.thread .msg.person { margin-bottom: 14px; }
+.thread .msg.onsae { animation-delay: 1.3s; }
+.thread .msg.person .bubble { border-radius: 18px 18px 18px 5px; }
+.start { align-self: flex-start; min-height: 60px; padding: 10px 30px; border: 0; border-radius: 30px; background: var(--accent); color: #fff; text-align: left; font-size: 17px; font-weight: 600; line-height: 1.35; }
+.start small { display: block; font-size: 13px; font-weight: 400; }
+
 /* the memory */
+.count { margin: 0 0 6px; font-size: 14px; color: var(--accent); font-weight: 600; }
 .mind { border-left: 1px solid var(--line); padding: 20px 22px; overflow-y: auto; background: #f1ebe0; }
 h2 { font-size: 17px; margin: 0 0 4px; }
 .note { margin: 0 0 14px; font-size: 13px; color: var(--dim); }
@@ -120,7 +136,7 @@ footer a { color: inherit; }
   main { display: block; }
   .stage { height: 290px; }
   #scene { height: 430px; top: -96px; inset-block-end: auto; }
-  #who { translate: 74px 0; } .sun { opacity: 0; }
+  #who, #ring { translate: 74px 0; } .sun { opacity: 0; }
   .stage header { padding: 16px 18px 0; }
   h1 { font-size: 32px; }
   .stage header p { max-width: 11.5em; font-size: 13px; margin-top: 6px; }

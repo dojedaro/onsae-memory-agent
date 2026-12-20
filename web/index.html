@@ -24,6 +24,7 @@
       <g class="lights"><rect x="34" y="398" width="4" height="5"/><rect x="84" y="388" width="4" height="5"/><rect x="92" y="404" width="4" height="5"/><rect x="316" y="390" width="4" height="5"/><rect x="372" y="406" width="4" height="5"/></g>
       <g id="rain"></g>
       <path class="mullion" d="M0 196H400M200 0V560"/>
+      <path id="ring" d=""/>
       <g id="who">
         <path class="hair back" d="M122 338c-8-92 34-132 80-132s90 40 82 134c-2 40 8 70 20 92H98c16-24 26-54 24-94z"/>
         <path class="skin" d="M178 384h48v50c0 14-48 14-48 0z"/>
@@ -46,8 +47,8 @@
       <p data-t="tagline"></p>
     </header>
     <div class="bond">
-      <div class="bond-row"><span id="stage-name"></span><span id="level"></span></div>
-      <div class="meter" role="meter" aria-label="Closeness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter"><i></i><b style="left:25%"></b><b style="left:60%"></b></div>
+      <div class="bond-row"><span id="stage-name"></span><span id="song"></span><span id="level"></span></div>
+      <div class="meter" role="meter" aria-label="Closeness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter"><i></i><b style="left:25%"></b><b style="left:70%"></b></div>
       <div class="sound">
         <button id="beat" aria-pressed="false"><i></i><span data-t="beat"></span></button>
         <button id="voice" aria-pressed="false"><i></i><span data-t="voice"></span></button>
@@ -58,6 +59,16 @@
 
   <section class="talk" aria-label="Chat">
     <div class="days" id="days"></div>
+    <div class="intro" id="intro" hidden>
+      <h2 class="big" data-t="headline"></h2>
+      <div class="thread">
+        <div class="when" id="intro-day-a"></div>
+        <div class="msg person"><div class="bubble" id="intro-a" lang="ko"></div><div class="en" id="intro-a-en"></div></div>
+        <div class="when" id="intro-day-b"></div>
+        <div class="msg onsae"><div class="bubble" id="intro-b" lang="ko"></div><div class="en" id="intro-b-en"></div></div>
+      </div>
+      <button class="start" id="begin"><span data-t="begin"></span><small data-t="beginnote"></small></button>
+    </div>
     <div class="log" id="log" aria-live="polite" tabindex="0"></div>
     <div class="controls" id="replay-controls">
       <button id="play" class="primary"></button>
@@ -74,6 +85,7 @@
 
   <aside class="mind" aria-label="Memory" tabindex="0">
     <h2 data-t="mind"></h2>
+    <p class="count" id="count"></p>
     <p class="note" data-t="mindnote"></p>
     <ol id="memories"></ol>
   </aside>

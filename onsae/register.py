@@ -33,6 +33,10 @@ def speech_level(text: str) -> str | None:
         s = re.sub(r"[^가-힣]+$", "", s).strip()
         # "반가워요, 민지 씨": the name called at the end is not the sentence ending.
         s = re.sub(r"(?<=[가-힣]),\s*[가-힣]{1,5}(\s?(씨|님)|아|야)$", "", s)
+        s = re.sub(r"(?<=[요다까죠])\s+[가-힣]{1,5}\s?(씨|님)$", "", s)
+        # A noun phrase ("첫 싱글 준비 중!") has no verb ending to judge.
+        if re.search(r"(\s중|완료|\s끝)$", s):
+            continue
         # A short fragment ("진짜?", "면접!") carries no speech level of its own.
         if not re.search(r"[가-힣]", s) or s in NEUTRAL:
             continue

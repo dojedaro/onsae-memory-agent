@@ -14,11 +14,16 @@ KOREAN_NAME = {"formal": "존댓말 (해요체)", "casual": "반말 (해체)"}
 
 
 class Onsae:
-    def __init__(self, llm: LLM, today: date, store: MemoryStore | None = None, k: int = 8):
+    def __init__(self, llm: LLM, today: date, store: MemoryStore | None = None, k: int = 40):
         self.llm, self.today, self.k = llm, today, k
+        self.first_day = today
         self.store = store or MemoryStore()
         self.rel = Relationship()
         self.chat: list[dict] = []  # today's conversation only; older days live in memory
+
+    @property
+    def days_known(self) -> int:
+        return (self.today - self.first_day).days + 1
 
     def next_day(self, today: date) -> None:
         if today <= self.today:
@@ -28,7 +33,7 @@ class Onsae:
 
     def remember(self, message: str) -> dict:
         """Update memory and relationship from one message. Failing here never blocks the reply."""
-        known = self.store.search(message, self.today, k=20)
+        known = self.store.search(message, self.today, k=60)
         try:
             prompt = memory_prompt(known, self.chat, message, self.today)
             out = ask_json(self.llm, MEMORY_SYSTEM, prompt)
@@ -45,10 +50,13 @@ class Onsae:
         `done` is what memory just did, so the reply can confirm a deletion or a refusal truthfully.
         """
         query = message or " ".join(c["text"] for c in self.chat[-2:])
-        due = self.store.due(self.today)
+        # Asked about when the chat opens, so an old event never hijacks the answer to a question.
+        due = self.store.due(self.today) if message is None else []
         recalled = self.store.search(query, self.today, self.k)
         recalled += [m for m in due if m.id not in {r.id for r in recalled}]
-        prompt = reply_prompt(self.rel, recalled, due, self.chat, message, self.today)
+        prompt = reply_prompt(
+            self.rel, recalled, due, self.chat, message, self.today, days_known=self.days_known
+        )
         prompt += outcome_note(done or [])
         asked = self.rel.may_ask_casual
         out, check = self.write(prompt)

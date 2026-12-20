@@ -43,6 +43,8 @@ class FakeLLM:
         ("감사합니다.", "formal"),
         ("내가 너무 바쁘니까.", "casual"),
         ("정말 축하해요. 나도 진짜 기뻐.", "mixed"),
+        ("안녕하세요 민지 씨!", "formal"),
+        ("저는 온새예요. 첫 싱글 준비 중!", "formal"),
         ("hello", None),
         ("진짜? 저도 좋아해요.", "formal"),
     ],
@@ -74,11 +76,26 @@ def test_update_replaces_and_old_fact_is_not_recalled():
 def test_forget_deletes_the_history_too():
     s = MemoryStore()
     s.apply([add("상대는 부산에 산다.", "부산 살아요")], "부산 살아요", D)
-    s.apply(
-        [{**add("상대는 서울에 산다.", "서울로 이사"), "op": "update", "id": 1}], "서울로 이사", D
-    )
+    s.apply([{**add("상대는 서울에 산다.", "서울로 이사"), "op": "update", "id": 1}], "서울로 이사", D)
     s.apply([{"op": "forget", "id": 2, "quote": "잊어줘"}], "사는 곳은 잊어줘", D)
     assert s.all() == []
+
+
+def test_forget_reaches_every_earlier_version():
+    s = MemoryStore()
+    s.apply([add("상대는 부산에 산다.", "부산")], "부산", D)
+    s.apply([{**add("상대는 서울에 산다.", "서울"), "op": "update", "id": 1}], "서울", D)
+    s.apply([{**add("상대는 대전에 산다.", "대전"), "op": "update", "id": 2}], "대전", D)
+    s.apply([{"op": "forget", "id": 3, "quote": "잊어줘"}], "잊어줘", D)
+    assert s.all() == []
+
+
+def test_private_number_in_any_field_is_refused():
+    s = MemoryStore()
+    for field in ("en", "cues", "quote"):
+        op = {**add("상대는 번호를 알려 줬다.", "번호"), field: "+82 10-1234-5678"}
+        log = s.apply([op], "번호는 비밀", D)
+        assert s.all() == [] and "1234" not in json.dumps(log)
 
 
 @pytest.mark.parametrize("secret", ["010-1234-5678", "900101-1234567", "1234 5678 9012 3456"])
@@ -108,6 +125,17 @@ def test_search_survives_particles():
     assert "언니" in s.search("우리 언니가 왔어요", D, k=1)[0].text
 
 
+def test_cues_find_a_paraphrase_that_shares_no_word():
+    s = MemoryStore()
+    msg = "높은 데는 못 올라가요 노래 좋아해요"
+    s.apply(
+        [add("상대는 높은 데를 무서워한다.", "높은 데는 못 올라가요", cues="놀이공원, 등산, 전망대"),
+         add("상대는 노래를 좋아한다.", "노래 좋아해요", cues=["음악", "공연"])], msg, D,
+    )  # fmt: skip
+    assert "높은 데" in s.search("우리 같이 놀이공원 갈까?", D, k=1)[0].text
+    assert "노래" in s.search("우리 같이 놀이공원 갈까?", D, k=1, cues=False)[0].text
+
+
 def test_due_events_until_followed_up():
     s = MemoryStore()
     s.apply([add("상대는 면접이 있다.", "면접", event_date="2027-01-08")], "면접", D)
@@ -131,6 +159,13 @@ def test_closeness_is_capped_per_day_and_signals_are_bounded():
     assert r.closeness > DAILY_CAP
 
 
+def test_skipping_days_without_talking_earns_nothing():
+    r = Relationship()
+    for _ in range(15):
+        r.new_day(1)
+    assert r.closeness == 0 and r.days_met == 1
+
+
 def test_casual_needs_an_invitation():
     r = Relationship(closeness=80)
     assert r.level == "formal" and r.may_ask_casual
@@ -141,7 +176,7 @@ def test_casual_needs_an_invitation():
 
 
 def test_long_absence_cools_but_not_to_strangers():
-    r = Relationship(closeness=70)
+    r = Relationship(closeness=70, gained_today=5)
     r.new_day(365)
     assert r.stage == "getting to know"
 
@@ -150,9 +185,7 @@ def test_long_absence_cools_but_not_to_strangers():
 
 
 def test_wrong_speech_level_is_rewritten_once():
-    llm = FakeLLM(
-        {"reply": "나도 정말 반가워.", "used": []}, {"reply": "저도 반가워요.", "used": []}
-    )
+    llm = FakeLLM({"reply": "나도 정말 반가워.", "used": []}, {"reply": "저도 반가워요.", "used": []})
     out = Onsae(llm, D).respond("안녕하세요")
     assert out["reply"] == "저도 반가워요."
     assert out["speech"] == {
@@ -196,6 +229,19 @@ def test_yesterday_reaches_the_prompt_only_through_memory():
     a.next_day(date(2027, 1, 6))
     assert a.open()["used"] == [1]
     assert "콩이" in llm.prompts[-1] and "하늘이 파래요" not in llm.prompts[-1]
+
+
+def test_no_third_question_in_a_row_and_own_story_moves_on():
+    llm = FakeLLM(*[{"reply": "그래요?", "used": []}] * 3)
+    a = Onsae(llm, D)
+    for _ in range(2):
+        a.chat.append({"who": "onsae", "text": a.respond("네")["reply"]})
+    assert "Do not ask one" not in llm.prompts[1]
+    a.next_day(date(2027, 2, 2))
+    a.chat = [{"who": "onsae", "text": "그래요?"}] * 2
+    a.respond("네")
+    assert "Do not ask one" in llm.prompts[2]
+    assert "37 drafts" in llm.prompts[0] and "The song is done" in llm.prompts[2]
 
 
 def test_parse_json():

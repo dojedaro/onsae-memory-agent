@@ -5,21 +5,27 @@ const REPO = 'https://github.com/dojedaro/onsae-memory-agent';
 const live = new URLSearchParams(location.search).has('live');
 const T = {
   ko: {
-    tagline: '당신을 기억하는 가상의 AI 싱어송라이터. 시간이 지날수록 가까워집니다.',
+    headline: '30일 전에 한 말도 기억하는 AI 싱어송라이터', begin: '30일을 2분으로 보기', beginnote: '소리가 나옵니다',
+    count: (a, b) => `기억 ${a}개${b ? ` · 바뀐 정보 ${b}개` : ''}`,
+    parts: ['코드만 있는 곡', '리듬이 생긴 곡', '반쯤 쓴 멜로디', '완성된 ‘첫 페이지’'],
+    tagline: '내 이야기를 기억하는 가상의 AI 싱어송라이터. 이야기할수록 조금씩 가까워집니다.',
     beat: '비트', voice: '목소리', next: '다음', compare: '기억이 없다면?', send: '보내기',
     skip1: '하루 뒤', skip7: '일주일 뒤', mind: '온새가 기억하는 것',
     mindnote: '직접 한 말만 저장합니다. 방금 답장에 쓴 기억은 주황색으로 표시됩니다.',
     play: '재생', pause: '일시정지', again: '처음부터', say: '온새에게 말 걸기',
-    stranger: '처음 만난 사이', 'getting to know': '알아가는 사이', close: '가까운 사이',
-    formal: '존댓말', casual: '반말', day: (n) => `${n}일째`, used: (n) => `기억 ${n}개 사용`,
-    learned: (n) => `${n}일째에 들음`, event: '날짜', replaced: '바뀐 정보', refused: '저장 안 함',
-    forgot: '요청대로 삭제함', without: '기억이 없을 때의 답', empty: '아직 아는 것이 없어요.',
-    'private number': '개인 번호는 저장하지 않습니다', 'the user never said this': '하지 않은 말입니다',
-    foot: `사용자 대사는 대본이고, 온새의 답장은 실제 실행 결과를 수정 없이 기록한 것입니다. 온새는 가상의 인물이며 실제 아티스트나 회사와 관련이 없습니다. <a href="${REPO}">코드와 평가 결과</a>`,
+    stranger: '처음 만난 사이', 'getting to know': '조금 친해진 사이', close: '편한 사이',
+    formal: '존댓말', casual: '반말', day: (n) => `${n}일째`, used: (n) => `${n}일째`,
+    learned: (n) => `${n}일째에 들은 이야기`, event: '일정', replaced: '바뀐 정보', refused: '저장 안 함',
+    forgot: '요청해서 지운 기억', without: '기억이 없을 때의 답', empty: '아직 기억하는 이야기가 없어요.',
+    'private number': '개인 번호는 저장하지 않습니다', 'the user never said this': '직접 한 말이 아니라서 저장하지 않았습니다',
+    foot: `사용자 대사는 대본이고, 온새의 답장은 AI가 실제로 생성한 답을 수정 없이 담았습니다. 온새는 가상의 인물이며 실제 아티스트나 회사와 관련이 없습니다. <a href="${REPO}">코드와 평가 결과</a>`,
     footlive: '이 컴퓨터에서 실시간으로 실행 중입니다. 온새는 가상의 AI이며 실제 아티스트와 관련이 없습니다.',
     error: '답장을 받지 못했어요. 다시 보내 주세요.',
   },
   en: {
+    headline: 'An AI singer-songwriter who remembers what you said 30 days ago', begin: 'Watch 30 days in 2 minutes', beginnote: 'With sound',
+    count: (a, b) => `${a} ${a === 1 ? 'memory' : 'memories'}${b ? ` · ${b} out of date` : ''}`,
+    parts: ['Song: only chords', 'Song: found a rhythm', 'Song: half a melody', 'Song: ‘First Page’, finished'],
     tagline: 'A fictional AI singer-songwriter who remembers you, and gets closer with time.',
     beat: 'Beat', voice: 'Voice', next: 'Next', compare: 'What if no memory?', send: 'Send',
     skip1: 'Next day', skip7: 'Next week', mind: 'What Onsae remembers',
@@ -27,7 +33,7 @@ const T = {
     play: 'Play', pause: 'Pause', again: 'Start over', say: 'Say something to Onsae',
     stranger: 'Just met', 'getting to know': 'Getting to know each other', close: 'Close',
     formal: 'Polite speech', casual: 'Casual speech', day: (n) => `Day ${n}`,
-    used: (n) => `Used ${n} ${n === 1 ? 'memory' : 'memories'}`, learned: (n) => `Heard on day ${n}`,
+    used: (n) => `Day ${n}`, learned: (n) => `Heard on day ${n}`,
     event: 'date', replaced: 'Out of date', refused: 'Not stored', forgot: 'Deleted on request',
     without: 'The reply without memory', empty: 'Nothing yet.',
     'private number': 'private numbers are never kept',
@@ -74,6 +80,12 @@ function paintState() {
   $('meter').firstElementChild.style.width = `${r.closeness}%`;
   $('meter').setAttribute('aria-valuenow', Math.round(r.closeness));
   paintMood(r.mood);
+  const known = start && shown.today ? dayNo(shown.today) : 1;
+  const part = known >= 25 ? 4 : known >= 10 ? 3 : known >= 4 ? 2 : 1; // same days as WEEKS in persona.py
+  audio.setPart(part);
+  $('song').textContent = t('parts')[part - 1];
+  const old = shown.memories.filter((m) => m.status === 'replaced').length;
+  $('count').textContent = shown.memories.length ? t('count')(shown.memories.length - old, old) : '';
   list.replaceChildren();
   for (const n of notes) {
     const li = el('li', 'refused');
@@ -152,9 +164,16 @@ function arrive(out) {
   usedNow = out.used;
   notes = out.memory.ops.filter((o) => (o.op === 'forget' && o.accepted) || (!o.accepted && T.en[o.why]));
   const m = bubble('onsae', out.reply, out.en);
-  if (out.used.length) {
-    const w = el('div', 'why', t('used')(out.used.length));
-    w.dataset.used = out.used.length;
+  // Show the person's own earlier words behind this reply. Today's words need no proof.
+  const proof = shown.memories.filter((x) => out.used.includes(x.id) && x.learned < shown.today).slice(-2);
+  if (proof.length) {
+    const w = el('div', 'why');
+    for (const x of proof) {
+      const line = el('span'), day = el('b', '', t('used')(dayNo(x.learned)));
+      day.dataset.used = dayNo(x.learned);
+      line.append(day, ` “${x.quote}”`);
+      w.append(line);
+    }
     m.append(w);
   }
   if (out.without) {
@@ -187,6 +206,7 @@ async function show(i, quick, token) {
   arrive(s);
 }
 async function play() {
+  enter();
   if (index >= steps.length) jump(0);
   playing = true;
   const token = ++run;
@@ -201,6 +221,18 @@ async function play() {
     await wait(spoke ? 900 : 1500 + steps[i].reply.length * 55);
   }
   if (token === run) { playing = false; paintPlay(); }
+}
+function enter() { $('intro').hidden = true; $('log').hidden = false; $('replay-controls').hidden = false; }
+function intro() {
+  // The opening screen quotes the recording itself: one early line, and the reply that used it.
+  const b = steps.findLast((s) => /살|서울/.test(s.user ?? s.reply) && s.without && dayNo(s.date) >= 25) ?? steps.at(-1);
+  const a = steps.find((s) => s.user && /서울/.test(s.user)) ?? steps[1];
+  $('intro-day-a').dataset.day = dayNo(a.date);
+  $('intro-day-b').dataset.day = dayNo(b.date);
+  $('intro-a').textContent = a.user; $('intro-a-en').textContent = a.user_en;
+  $('intro-b').textContent = b.reply; $('intro-b-en').textContent = b.en;
+  $('intro').hidden = false; $('log').hidden = true; $('replay-controls').hidden = true;
+  $('begin').onclick = () => { if ($('beat').getAttribute('aria-pressed') !== 'true') $('beat').click(); play(); };
 }
 function halt() {
   run++;
@@ -231,7 +263,9 @@ async function startReplay() {
   $('play').onclick = () => { if (playing) jump(index); else play(); };
   $('next').onclick = () => { halt(); show(index, true); talk(steps[index++].reply); paintPlay(); };
   $('compare').onchange = (e) => { document.body.classList.toggle('comparing', e.target.checked); scroll(); };
-  jump(Math.min(+new URLSearchParams(location.search).get('step') || 0, steps.length));
+  const at = Math.min(+new URLSearchParams(location.search).get('step') || 0, steps.length);
+  jump(at);
+  if (!at) intro();
 }
 
 // ---- live conversation, when the local server is running
@@ -283,6 +317,20 @@ async function startLive() {
 }
 
 // ---- sound, language, rain
+function drawRing() {
+  const now = document.body.classList.contains('beating') && audio.listen();
+  if (now) {
+    const points = [];
+    for (let i = 0; i <= 96; i++) {
+      const a = (i / 96) * 2 * Math.PI, side = i > 48 ? 96 - i : i; // mirror left and right
+      const r = 126 + 7 * now.kick + (now.wave[2 + side] / 255) * 34;
+      points.push(`${(203 + r * Math.sin(a)).toFixed(1)} ${(300 + r * Math.cos(a)).toFixed(1)}`);
+    }
+    $('ring').setAttribute('d', `M${points.join('L')}Z`);
+  }
+  requestAnimationFrame(drawRing);
+}
+requestAnimationFrame(drawRing);
 function toggle(b) {
   const on = b.getAttribute('aria-pressed') !== 'true';
   b.setAttribute('aria-pressed', on);

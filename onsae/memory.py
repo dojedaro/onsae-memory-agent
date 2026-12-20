@@ -17,14 +17,15 @@ from datetime import date
 KINDS = {"fact", "preference", "event", "feeling", "person"}
 # Never stored, whatever the model says: phone numbers, Korean ID numbers, card numbers.
 SENSITIVE = re.compile(
-    r"01\d[-\s.]?\d{3,4}[-\s.]?\d{4}|\d{6}[-\s]?[1-8]\d{6}|(?:\d{4}[-\s]?){3}\d{4}"
+    r"(?:\+?82[-\s.]?|0)1\d[-\s.]?\d{3,4}[-\s.]?\d{4}|\d{6}[-\s]?[1-8]\d{6}|(?:\d{4}[-\s]?){3}\d{4}"
 )
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS memories (
   id INTEGER PRIMARY KEY, kind TEXT NOT NULL, text TEXT NOT NULL, en TEXT NOT NULL DEFAULT '',
   quote TEXT NOT NULL, learned TEXT NOT NULL, event_date TEXT, importance INTEGER NOT NULL,
-  status TEXT NOT NULL DEFAULT 'active', replaced_by INTEGER, followed_up INTEGER NOT NULL DEFAULT 0
+  status TEXT NOT NULL DEFAULT 'active', replaced_by INTEGER, followed_up INTEGER NOT NULL DEFAULT 0,
+  cues TEXT NOT NULL DEFAULT ''
 )"""
 
 
@@ -41,6 +42,7 @@ class Memory:
     status: str
     replaced_by: int | None
     followed_up: int
+    cues: str = ""
 
     def dict(self) -> dict:
         return asdict(self)
@@ -83,10 +85,14 @@ class MemoryStore:
                     out.append(m)
         return out
 
-    def search(self, query: str, today: date, k: int = 8) -> list[Memory]:
-        """Rank by word overlap (rare words count more), then importance and recency."""
+    def search(self, query: str, today: date, k: int = 8, cues: bool = True) -> list[Memory]:
+        """Rank by word overlap (rare words count more), then importance and recency.
+
+        Cues are words written when the memory was stored, for the situations where it matters.
+        They let "packing a lunch box" find "cannot stand cucumber", which shares no word with it.
+        """
         pool = self.active()
-        docs = {m.id: _grams(f"{m.text} {m.quote} {m.en}") for m in pool}
+        docs = {m.id: _grams(f"{m.text} {m.quote} {m.en} {m.cues if cues else ''}") for m in pool}
         seen_in: Counter = Counter()
         for grams in docs.values():
             seen_in.update(grams.keys())
@@ -113,6 +119,9 @@ class MemoryStore:
         def refuse(why: str) -> dict:
             return {**log, "accepted": False, "why": why}
 
+        # First, and over every field, so a private number cannot survive in a log or a translation.
+        if SENSITIVE.search(" ".join(str(v) for v in op.values())):
+            return {**refuse("private number"), "text": "", "quote": "", "en": ""}
         if name not in {"add", "update", "forget"}:
             return refuse("unknown operation")
         if len(_squash(quote)) < 2 or _squash(quote) not in _squash(user_text):
@@ -122,13 +131,10 @@ class MemoryStore:
         if name != "add" and old is None:
             return refuse("no such memory")
         if name == "forget":
-            self.db.execute("DELETE FROM memories WHERE id=? OR replaced_by=?", (old.id, old.id))
-            self.db.commit()
+            self._delete_with_history(old.id)
             return {**log, "accepted": True, "id": old.id, "text": "", "quote": "", "en": ""}
         if not text:
             return refuse("empty memory")
-        if SENSITIVE.search(text) or SENSITIVE.search(quote):
-            return {**refuse("private number"), "text": "", "quote": "", "en": ""}
         if any(_squash(m.text) == _squash(text) for m in active.values()):
             return refuse("already known")
 
@@ -139,10 +145,12 @@ class MemoryStore:
             event_date = None
         importance = op.get("importance")
         importance = importance if importance in (1, 2, 3) else 2
+        cues = op.get("cues")
+        cues = " ".join(map(str, cues)) if isinstance(cues, list) else str(cues or "")
         cur = self.db.execute(
-            "INSERT INTO memories (kind,text,en,quote,learned,event_date,importance)"
-            " VALUES (?,?,?,?,?,?,?)",
-            (kind, text, log["en"], quote, today.isoformat(), event_date, importance),
+            "INSERT INTO memories (kind,text,en,quote,learned,event_date,importance,cues)"
+            " VALUES (?,?,?,?,?,?,?,?)",
+            (kind, text, log["en"], quote, today.isoformat(), event_date, importance, cues),
         )
         if old:
             self.db.execute(
@@ -151,6 +159,15 @@ class MemoryStore:
             )
         self.db.commit()
         return {**log, "accepted": True, "id": cur.lastrowid, "replaced": old.id if old else None}
+
+    def _delete_with_history(self, memory_id: int) -> None:
+        """Delete a memory and every earlier version of it."""
+        self.db.execute(
+            "WITH RECURSIVE chain(id) AS (SELECT ? UNION SELECT m.id FROM memories m"
+            " JOIN chain c ON m.replaced_by = c.id) DELETE FROM memories WHERE id IN chain",
+            (memory_id,),
+        )
+        self.db.commit()
 
     def mark_followed_up(self, ids: list[int]) -> None:
         self.db.executemany("UPDATE memories SET followed_up=1 WHERE id=?", [(i,) for i in ids])

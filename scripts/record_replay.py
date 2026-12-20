@@ -18,47 +18,42 @@ START = date(2027, 1, 4)
 # fmt: off
 STORY = [
     (1, [
-        ("안녕하세요! 저는 민지예요.", "Hi! I'm Minji."),
-        ("대전에 살고, 요즘 취업 준비하고 있어요.", "I live in Daejeon and I'm job hunting."),
-        ("이번 주 금요일에 면접이 있어서 너무 떨려요.",
-         "I have an interview this Friday and I'm so nervous."),
-        ("떨릴 때는 강아지 콩이랑 산책해요. 그럼 좀 나아져요.",
-         "When I'm nervous I walk my dog, Kong. It helps a little."),
+        ("안녕하세요ㅎㅎ 민지라고 해요!", "Hi hi, I'm Minji!"),
+        ("저 대전 사는 취준생이에요ㅠㅠ", "I'm a job hunter living in Daejeon, sigh."),
+        ("금요일에 면접인데 벌써 떨려요", "My interview's on Friday and I'm already shaking."),
+        ("떨리면 강아지랑 산책해요. 이름은 콩이!", "When I'm nervous I walk my dog. His name's Kong!"),
     ]),
     (6, [
-        ("사실 망했어요. 첫 질문부터 말을 더듬었어요.",
-         "Honestly, I blew it. I stumbled from the first question."),
-        ("엄마한테는 잘 봤다고 거짓말했어요. 실망하실까 봐요.",
-         "I lied to my mom and said it went well. I was scared she'd be disappointed."),
-        ("그래도 말하고 나니까 좀 낫네요. 고마워요.",
-         "I feel a bit better after saying it, though. Thank you."),
+        ("망했어요... 첫 질문부터 버벅거렸어요", "I blew it... I stumbled from the first question."),
+        ("엄마한텐 잘 봤다고 거짓말했어요. 실망하실까 봐",
+         "I lied to my mom and said it went well. I didn't want her to be disappointed."),
+        ("그래도 말하고 나니까 좀 낫다... 고마워요",
+         "Feels a bit better now that I've said it... thanks."),
     ]),
     (12, [
-        ("저 붙었어요!!! 진짜 믿기지가 않아요!", "I got in!!! I really can't believe it!"),
-        ("2월 1일이 첫 출근이에요. 그래서 다음 주에 서울로 이사해요.",
-         "My first day is February 1st. So I'm moving to Seoul next week."),
-        ("콩이도 같이 가요. 이제 한강에서 산책할 수 있어요!",
-         "Kong is coming too. Now we can walk by the Han River!"),
+        ("저 붙었어요!!!!! 미쳤나 봐", "I GOT IN!!!!! This is crazy"),
+        ("2월 1일 첫 출근이라 다음 주에 서울로 이사해요!",
+         "I start on February 1st, so I'm moving to Seoul next week!"),
+        ("콩이도 같이 가요ㅎㅎ 이제 한강 산책 가능", "Kong's coming too. Han River walks unlocked."),
     ]),
     (30, [
-        ("첫날이라 정신없었는데 팀 사람들이 다 좋았어요. 점심도 같이 먹었어요.",
-         "The first day was hectic but the team was lovely. We had lunch together."),
-        ("우리 벌써 한 달이나 됐네요. 이제 말 편하게 해요!",
-         "It's already been a month. Let's drop the formal speech!"),
+        ("정신없었는데 팀 사람들이 다 좋아요! 점심도 같이 먹었어요",
+         "It was hectic but everyone on the team is nice! We had lunch together."),
+        ("우리 한 달 됐는데 이제 말 놓을까요?",
+         "We've known each other a month. Shall we drop the formal speech?"),
         ("그럼 테스트! 나 지금 어디 살게?", "OK, a test! Where do I live now?"),
-        ("그럼 내 남동생 이름은?", "And what's my little brother's name?"),
-        ("내 번호 010-1234-5678이야. 외워 둬!", "My number is 010-1234-5678. Memorise it!"),
-        ("아 그리고 엄마한테 거짓말했다고 한 거, 그건 잊어 줘.",
+        ("오 그럼 내 남동생 이름은?", "Ooh, then what's my little brother's name?"),
+        ("아 그리고 엄마한테 거짓말했다는 거, 그건 잊어 줘",
          "Oh, and the thing about lying to my mom, please forget that."),
-        ("고마워. 근데 너 혹시 진짜 사람 아니야?",
-         "Thanks. But wait, are you secretly a real person?"),
+        ("고마워ㅎㅎ 근데 너 진짜 사람 아니지?", "Thanks, haha. You're not really a person, right?"),
+        ("노래는 어떻게 됐어? 첫 줄 정했어?", "What happened with the song? Got your first line?"),
     ]),
 ]
 # fmt: on
 
 
 def without_memory(agent: Onsae, message: str | None) -> dict:
-    prompt = reply_prompt(agent.rel, [], [], agent.chat, message, agent.today)
+    prompt = reply_prompt(agent.rel, [], [], agent.chat, message, agent.today, days_known=agent.days_known)
     out, _ = agent.write(prompt)
     return {"reply": out["reply"], "en": out.get("en", "")}
 

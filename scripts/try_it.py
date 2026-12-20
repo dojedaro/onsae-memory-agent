@@ -39,6 +39,4 @@ for off, lines in script:
         print(f"나: {line}\n온새: {t['reply']} | {t['en']} | used {t['used']} {t['speech']}")
         for op in t["memory"]["ops"]:
             print("   ", op["op"], op["accepted"], op.get("why", ""), op["text"], "|", op["quote"])
-        print(
-            "   ", t["memory"]["signals"], round(a.rel.closeness), a.rel.stage, round(a.rel.mood, 2)
-        )
+        print("   ", t["memory"]["signals"], round(a.rel.closeness), a.rel.stage, round(a.rel.mood, 2))
